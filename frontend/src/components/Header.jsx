@@ -1,7 +1,9 @@
 
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { ShieldCheck, Menu, X, LogIn } from "lucide-react";
+import { Menu, X, LogIn } from "lucide-react";
+import Brand from "./common/Brand";
+import ThemeToggle from "./ThemeToggle";
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -57,31 +59,15 @@ export default function Header() {
           : "bg-surface/60 backdrop-blur-sm border-border/40 py-4"
       }`}
     >
-      <div className="container flex items-center justify-between">
+      <div className="container flex items-center justify-between gap-4">
 
         {/* Brand */}
-        <Link
-          to="/"
-          className="flex items-center gap-3 group"
-        >
-          <div className="w-10 h-10 rounded-xl bg-accent/10 border border-accent/30 flex items-center justify-center text-accent group-hover:bg-accent/20 transition-colors">
-            <ShieldCheck className="w-5 h-5" />
-          </div>
-
-          <div>
-            <span className="font-extrabold text-lg tracking-wider text-text flex items-center gap-1.5">
-              N.E.T.R.A.
-              <span className="w-2 h-2 rounded-full bg-success animate-pulse" />
-            </span>
-
-            <span className="block text-[10px] font-mono tracking-widest text-secondary uppercase">
-              Zero-Trust Exam Infrastructure
-            </span>
-          </div>
+        <Link to="/">
+          <Brand tagline="Zero-Trust Exam Infrastructure" live />
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-1 bg-surface-elevated/40 px-4 py-1.5 rounded-full border border-border/60">
+        <nav className="hidden lg:flex items-center gap-1 bg-surface-elevated/40 px-4 py-1.5 rounded-full border border-border/60">
           {navItems.map((item) => {
             const isActive = isActiveRoute(item.href);
 
@@ -89,10 +75,10 @@ export default function Header() {
               <Link
                 key={item.id}
                 to={item.href}
-                className={`px-3 py-1.5 text-sm font-semibold rounded-full transition-colors ${
+                className={`px-3 py-1.5 text-sm font-semibold whitespace-nowrap rounded-full transition-colors ${
                   isActive
                     ? "text-accent bg-accent/10"
-                    : "text-secondary hover:text-text hover:bg-surface/5"
+                    : "text-secondary hover:text-text hover:bg-accent/5"
                 }`}
                 aria-current={isActive ? "page" : undefined}
               >
@@ -102,36 +88,38 @@ export default function Header() {
           })}
         </nav>
 
-        {/* Desktop Login */}
-        <div className="hidden md:flex items-center gap-3">
+        <div className="flex items-center gap-3">
+          <ThemeToggle iconOnly />
+
+          {/* Desktop Login */}
           <Link
             to="/login"
-            className="button button--primary text-sm"
+            className="button button--primary hidden whitespace-nowrap lg:inline-flex"
           >
             <LogIn className="w-4 h-4" />
             Authorized Login
           </Link>
-        </div>
 
-        {/* Mobile Menu Toggle */}
-        <button
-          type="button"
-          onClick={() => setMobileMenuOpen((prev) => !prev)}
-          className="md:hidden p-2 rounded-lg border border-border text-secondary hover:text-text hover:bg-surface/5"
-          aria-label="Toggle Navigation Menu"
-          aria-expanded={mobileMenuOpen}
-        >
-          {mobileMenuOpen ? (
-            <X className="w-6 h-6" />
-          ) : (
-            <Menu className="w-6 h-6" />
-          )}
-        </button>
+          {/* Mobile Menu Toggle */}
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            className="icon-button icon-button--outline lg:hidden"
+            aria-label="Toggle Navigation Menu"
+            aria-expanded={mobileMenuOpen}
+          >
+            {mobileMenuOpen ? (
+              <X className="w-6 h-6" />
+            ) : (
+              <Menu className="w-6 h-6" />
+            )}
+          </button>
+        </div>
       </div>
 
       {/* Mobile Navigation */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-surface border-b border-border px-6 py-4 space-y-3">
+        <div className="lg:hidden bg-surface border-b border-border px-6 py-4 space-y-1">
           {navItems.map((item) => {
             const isActive = isActiveRoute(item.href);
 
@@ -139,11 +127,8 @@ export default function Header() {
               <Link
                 key={item.id}
                 to={item.href}
-                className={`block text-base font-medium py-2 border-b border-border/40 ${
-                  isActive
-                    ? "text-accent font-bold"
-                    : "text-secondary"
-                }`}
+                onClick={() => setMobileMenuOpen(false)}
+                className={`nav-item ${isActive ? "nav-item--active" : ""}`}
                 aria-current={isActive ? "page" : undefined}
               >
                 {item.label}
@@ -154,7 +139,7 @@ export default function Header() {
           <div className="pt-2">
             <Link
               to="/login"
-              className="button button--primary w-full justify-center"
+              className="button button--primary w-full"
             >
               <LogIn className="w-4 h-4" />
               Authorized Login

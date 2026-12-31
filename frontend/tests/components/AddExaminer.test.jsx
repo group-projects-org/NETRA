@@ -27,6 +27,27 @@ describe("AddExaminer", () => {
     expect(screen.getByRole("combobox")).toBeInTheDocument();
   });
 
+  it("shows its own page header when used as a standalone page", () => {
+    render(
+      <MemoryRouter>
+        <AddExaminer />
+      </MemoryRouter>
+    );
+
+    expect(screen.getByRole("button", { name: /back to dashboard/i })).toBeInTheDocument();
+  });
+
+  it("hides its page header when embedded in the admin dashboard", () => {
+    render(
+      <MemoryRouter>
+        <AddExaminer embedded />
+      </MemoryRouter>
+    );
+
+    expect(screen.queryByRole("button", { name: /back to dashboard/i })).not.toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /add new examiner/i })).toBeInTheDocument();
+  });
+
   it("validates empty fields on submission", () => {
     render(
       <MemoryRouter>
@@ -147,4 +168,40 @@ it("handles successful examiner creation and confirms credentials email", async 
     screen.getByRole("button", { name: /create examiner/i })
   ).toBeInTheDocument();
 });
+
+  it.each([
+    [new TypeError("Failed to fetch"), "Unable to connect to the server."],
+    [new SyntaxError("Unexpected token '<'"), "The server sent an unexpected reply. Please try again."],
+  ])("explains a failed request in plain words (%s)", async (error, message) => {
+    globalThis.fetch.mockRejectedValue(error);
+    render(
+      <MemoryRouter>
+        <AddExaminer />
+      </MemoryRouter>
+    );
+    fireEvent.change(screen.getByPlaceholderText(/enter full name/i), { target: { value: "Dr. Smith" } });
+    fireEvent.change(screen.getByPlaceholderText(/name@organization\.com/i), { target: { value: "smith@example.com" } });
+    fireEvent.change(screen.getByPlaceholderText(/enter phone number/i), { target: { value: "9876543210" } });
+    fireEvent.change(screen.getByRole("combobox"), { target: { value: "Computer Science" } });
+    fireEvent.submit(screen.getByRole("button", { name: /create examiner/i }).closest("form"));
+
+    expect(await screen.findByText(message)).toBeInTheDocument();
+  });
+
+  it("accepts a phone number typed with a country code and spaces", async () => {
+    globalThis.fetch.mockResolvedValue({ ok: true, json: async () => ({ success: true, data: {} }) });
+    render(
+      <MemoryRouter>
+        <AddExaminer />
+      </MemoryRouter>
+    );
+    fireEvent.change(screen.getByPlaceholderText(/enter full name/i), { target: { value: "Dr. Smith" } });
+    fireEvent.change(screen.getByPlaceholderText(/name@organization\.com/i), { target: { value: "smith@example.com" } });
+    fireEvent.change(screen.getByPlaceholderText(/enter phone number/i), { target: { value: "+91 98765-43210" } });
+    fireEvent.change(screen.getByRole("combobox"), { target: { value: "Computer Science" } });
+    fireEvent.submit(screen.getByRole("button", { name: /create examiner/i }).closest("form"));
+
+    await waitFor(() => expect(globalThis.fetch).toHaveBeenCalled());
+    expect(JSON.parse(globalThis.fetch.mock.calls[0][1].body).phone).toBe("919876543210");
+  });
 });

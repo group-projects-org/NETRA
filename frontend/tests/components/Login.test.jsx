@@ -399,4 +399,30 @@ describe("Login", () => {
       screen.getByText("Forgot password functionality is not available yet."),
     ).toBeInTheDocument();
   });
+
+  it("submits the form when Enter is pressed in the password field", async () => {
+    globalThis.fetch.mockReturnValue(new Promise(() => {}));
+    renderLogin();
+    const password = screen.getByLabelText(/^password$/i);
+    fireEvent.change(screen.getByLabelText(/official id/i), { target: { value: "EX001" } });
+    fireEvent.change(password, { target: { value: "secret123" } });
+    fireEvent.click(screen.getByLabelText(/i'm not a robot/i));
+
+    // Browsers turn Enter into a click on the form's submit button; jsdom doesn't.
+    expect(screen.getByRole("button", { name: /^sign in$/i })).toHaveAttribute("type", "submit");
+    fireEvent.submit(password.form);
+
+    await waitFor(() => expect(globalThis.fetch).toHaveBeenCalledTimes(1));
+  });
+
+  it("explains a lost connection in plain words", async () => {
+    globalThis.fetch.mockRejectedValue(new TypeError("Failed to fetch"));
+    renderLogin();
+    fireEvent.change(screen.getByLabelText(/official id/i), { target: { value: "EX001" } });
+    fireEvent.change(screen.getByLabelText(/^password$/i), { target: { value: "pass123" } });
+    fireEvent.click(screen.getByLabelText(/i'm not a robot/i));
+    fireEvent.click(screen.getByRole("button", { name: /sign in/i }));
+
+    expect(await screen.findByText("Unable to connect to the server.")).toBeInTheDocument();
+  });
 });

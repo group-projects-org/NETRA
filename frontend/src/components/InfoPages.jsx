@@ -74,25 +74,16 @@ function Layout({ children }) {
 
 function SectionLabel({ children }) {
   return (
-    <p className="mb-4 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.22em] text-sky-300">
-      <span className="h-px w-7 bg-sky-300/70" />
-      {children}
-    </p>
+    <p className="section-label mb-4">{children}</p>
   );
 }
 
 function PageIntro({ index, label, title, description }) {
   return (
-    <div className="grid gap-8 border-b border-white/10 pb-10 md:grid-cols-[150px_minmax(0,1fr)] md:gap-12 md:pb-12">
-      <div className="flex items-start gap-3 text-xs tracking-[0.16em] text-muted md:block">
-        <span className="text-sky-300">{index}</span>
-        <span className="hidden md:inline">/</span>
-        <span>{label}</span>
-      </div>
-      <div className="max-w-4xl">
-        <h1 className="text-3xl font-semibold leading-tight tracking-[-0.035em] text-text sm:text-4xl lg:text-5xl">{title}</h1>
-        <p className="mt-5 max-w-3xl text-base leading-7 text-muted sm:text-lg sm:leading-8">{description}</p>
-      </div>
+    <div className="border-b border-border/60 pb-10 md:pb-12">
+      <p className="section-label">{index} / {label}</p>
+      <h1 className="mt-4 max-w-4xl text-3xl font-extrabold leading-tight tracking-tight text-text sm:text-4xl lg:text-5xl">{title}</h1>
+      <p className="mt-5 max-w-3xl text-base leading-relaxed text-secondary sm:text-lg">{description}</p>
     </div>
   );
 }
@@ -100,49 +91,49 @@ function PageIntro({ index, label, title, description }) {
 export function About() {
   return (
     <Layout>
-      <section className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20">
+      <section className="container pt-32 pb-20">
         <PageIntro
           index="01"
           label="ABOUT THE PROJECT"
           title={<>A controlled route for sensitive examination material.</>}
-          description="N.E.T.R.A. â€” Nodal Encrypted Transmission & Retrieval for Assessments â€” is a project focused on protecting examination-paper handling through access control, secure retrieval and forensic traceability."
+          description="N.E.T.R.A. — Nodal Encrypted Transmission & Retrieval for Assessments — is a project focused on protecting examination-paper handling through access control, secure retrieval and forensic traceability."
         />
 
         <div className="grid gap-12 py-12 md:grid-cols-[1.05fr_0.95fr] md:gap-20 md:py-16">
           <div>
             <SectionLabel>Why this matters</SectionLabel>
-            <h2 className="max-w-xl text-2xl font-medium leading-snug tracking-tight sm:text-3xl">Examination security is a process, not a single feature.</h2>
-            <p className="mt-5 max-w-2xl leading-7 text-muted">
+            <h2 className="max-w-xl text-2xl font-extrabold leading-snug tracking-tight sm:text-3xl">Examination security is a process, not a single feature.</h2>
+            <p className="mt-5 max-w-2xl leading-7 text-secondary">
               Question papers pass through several stages before an examination begins. Each hand-off creates a need to control who can access the material, when it becomes available and how activity can be reviewed later.
             </p>
-            <p className="mt-4 max-w-2xl leading-7 text-muted">
+            <p className="mt-4 max-w-2xl leading-7 text-secondary">
               NETRA brings these concerns into one proposed workflow. Its effectiveness depends on the implemented modules, deployment configuration and the procedures followed by the people using it.
             </p>
           </div>
 
-          <div className="border-y border-white/10">
+          <div className="border-y border-border/60">
             {[
               ["01", "Confidentiality", "Limit exposure of paper content during handling and transfer."],
               ["02", "Controlled access", "Make authorised access and release timing explicit."],
               ["03", "Traceability", "Support later review with available records and forensic markings."],
             ].map(([number, title, text]) => (
-              <div key={number} className="grid grid-cols-[42px_1fr] gap-4 border-b border-white/10 py-5 last:border-b-0">
-                <span className="pt-1 text-xs tracking-widest text-sky-300">{number}</span>
+              <div key={number} className="grid grid-cols-[42px_1fr] gap-4 border-b border-border/60 py-5 last:border-b-0">
+                <span className="pt-1 font-mono text-xs font-bold text-accent">{number}</span>
                 <div>
-                  <h3 className="font-medium text-text">{title}</h3>
-                  <p className="mt-1.5 text-sm leading-6 text-muted">{text}</p>
+                  <h3 className="font-bold text-text">{title}</h3>
+                  <p className="mt-1.5 text-sm leading-6 text-secondary">{text}</p>
                 </div>
               </div>
             ))}
           </div>
         </div>
 
-        <div className="flex flex-col justify-between gap-6 border-t border-white/10 pt-7 sm:flex-row sm:items-center">
+        <div className="flex flex-col justify-between gap-6 border-t border-border/60 pt-7 sm:flex-row sm:items-center">
           <div>
             <p className="text-sm font-medium text-text">Explore the system workflow</p>
-            <p className="mt-1 text-sm text-muted">See how the stages fit together.</p>
+            <p className="mt-1 text-sm text-secondary">See how the stages fit together.</p>
           </div>
-          <Link to="/how-it-works" className="inline-flex items-center gap-2 self-start border border-white/20 px-4 py-3 text-sm text-text transition hover:border-sky-300/50 hover:text-sky-200 sm:self-auto">
+          <Link to="/how-it-works" className="button button--outline self-start sm:self-auto">
             View workflow <ChevronRight size={16} />
           </Link>
         </div>
@@ -198,31 +189,18 @@ export function HowItWorks() {
 
   return (
     <Layout>
-      <section className="px-6 py-16 sm:px-10 sm:py-24">
-        <div className="mx-auto max-w-6xl">
-          <div className="max-w-3xl">
-            <p className="mb-5 text-xs font-semibold uppercase tracking-[0.2em] text-sky-300">
-              NETRA / SYSTEM WORKFLOW
-            </p>
+      <section className="container pt-32 pb-20">
+        <div>
+          <PageIntro
+            index="02"
+            label="SYSTEM WORKFLOW"
+            title={<>Five stages.<br /><span className="text-gradient">One accountable workflow.</span></>}
+            description="NETRA is designed to support the secure handling of examination papers, from preparation and controlled distribution to traceability when a potential leak needs investigation."
+          />
 
-            <h1 className="text-4xl font-semibold leading-tight tracking-tight text-text sm:text-6xl">
-              Five stages.
-              <br />
-              <span className="text-muted">
-                One accountable workflow.
-              </span>
-            </h1>
-
-            <p className="mt-7 max-w-2xl text-base leading-8 text-secondary">
-              NETRA is designed to support the secure handling of examination
-              papers, from preparation and controlled distribution to
-              traceability when a potential leak needs investigation.
-            </p>
-          </div>
-
-          <div className="mt-14 grid gap-3 border-y border-white/15 py-5 sm:grid-cols-3">
+          <div className="grid gap-3 border-b border-border/60 py-6 sm:grid-cols-3">
             <div>
-              <p className="text-xs uppercase tracking-wider text-muted">
+              <p className="eyebrow">
                 Process
               </p>
               <p className="mt-2 text-sm font-medium text-text">
@@ -230,7 +208,7 @@ export function HowItWorks() {
               </p>
             </div>
             <div>
-              <p className="text-xs uppercase tracking-wider text-muted">
+              <p className="eyebrow">
                 Primary focus
               </p>
               <p className="mt-2 text-sm font-medium text-text">
@@ -238,7 +216,7 @@ export function HowItWorks() {
               </p>
             </div>
             <div>
-              <p className="text-xs uppercase tracking-wider text-muted">
+              <p className="eyebrow">
                 Supporting evidence
               </p>
               <p className="mt-2 text-sm font-medium text-text">
@@ -251,32 +229,32 @@ export function HowItWorks() {
             {stages.map((stage) => (
               <article
                 key={stage.number}
-                className="grid gap-4 border-b border-white/10 py-8 sm:grid-cols-[80px_1fr_220px] sm:gap-8 sm:py-10"
+                className="grid gap-4 border-b border-border/60 py-8 sm:grid-cols-[80px_1fr_220px] sm:gap-8 sm:py-10"
               >
                 <div>
-                  <span className="text-2xl font-light tabular-nums text-sky-300">
+                  <span className="font-mono text-xl font-bold tabular-nums text-accent">
                     {stage.number}
                   </span>
                 </div>
 
                 <div>
-                  <p className="text-[11px] font-semibold tracking-[0.18em] text-muted">
+                  <p className="eyebrow">
                     {stage.label}
                   </p>
-                  <h2 className="mt-3 text-xl font-semibold text-text sm:text-2xl">
+                  <h2 className="mt-3 text-xl font-extrabold tracking-tight text-text">
                     {stage.title}
                   </h2>
-                  <p className="mt-3 max-w-2xl text-sm leading-7 text-muted">
+                  <p className="mt-3 max-w-2xl text-sm leading-7 text-secondary">
                     {stage.description}
                   </p>
                 </div>
 
                 <div className="flex items-start sm:justify-end">
-                  <div className="border-l-2 border-sky-300/40 py-1 pl-4">
-                    <p className="text-[10px] uppercase tracking-wider text-muted">
+                  <div className="border-l-2 border-accent/40 py-1 pl-4">
+                    <p className="eyebrow">
                       Stage outcome
                     </p>
-                    <p className="mt-2 text-sm text-slate-200">
+                    <p className="mt-2 text-sm text-text">
                       {stage.output}
                     </p>
                   </div>
@@ -285,12 +263,12 @@ export function HowItWorks() {
             ))}
           </div>
 
-          <div className="mt-10 flex flex-col justify-between gap-5 border border-white/15 p-6 sm:flex-row sm:items-center sm:p-8">
+          <div className="panel mt-10 flex flex-col justify-between gap-5 p-6 sm:flex-row sm:items-center sm:p-8">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.15em] text-sky-300">
+              <p className="section-label">
                 Implementation note
               </p>
-              <p className="mt-3 max-w-2xl text-sm leading-7 text-muted">
+              <p className="mt-3 max-w-2xl text-sm leading-7 text-secondary">
                 This is the intended high-level workflow. Actual steps and
                 security controls depend on the modules implemented and
                 configured in the deployed system.
@@ -299,7 +277,7 @@ export function HowItWorks() {
 
             <Link
               to="/features"
-              className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-text transition hover:text-sky-300"
+              className="button button--outline shrink-0"
             >
               Explore features <ArrowRight size={17} />
             </Link>
@@ -314,7 +292,7 @@ export function HowItWorks() {
 export function FeaturesPage() {
   return (
     <Layout>
-      <section className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20">
+      <section className="container pt-32 pb-20">
         <PageIntro
           index="03"
           label="CAPABILITIES"
@@ -323,25 +301,25 @@ export function FeaturesPage() {
         />
 
         <div className="py-8 sm:py-12">
-          <div className="hidden grid-cols-[64px_minmax(180px,0.8fr)_150px_minmax(0,1.4fr)] gap-6 border-b border-white/15 pb-3 text-[10px] uppercase tracking-[0.18em] text-muted md:grid">
+          <div className="hidden grid-cols-[64px_minmax(180px,0.8fr)_150px_minmax(0,1.4fr)] gap-6 eyebrow border-b border-border pb-3 md:grid">
             <span>No.</span><span>Capability</span><span>Focus</span><span>Purpose</span>
           </div>
           {features.map(({ number, icon: Icon, title, tag, text }) => (
-            <article key={number} className="grid gap-3 border-b border-white/10 py-6 md:grid-cols-[64px_minmax(180px,0.8fr)_150px_minmax(0,1.4fr)] md:items-start md:gap-6">
-              <span className="text-xs tracking-widest text-sky-300">{number}</span>
+            <article key={number} className="grid gap-3 border-b border-border/60 py-6 md:grid-cols-[64px_minmax(180px,0.8fr)_150px_minmax(0,1.4fr)] md:items-start md:gap-6">
+              <span className="font-mono text-xs font-bold text-accent">{number}</span>
               <div className="flex items-start gap-3">
-                <Icon size={19} strokeWidth={1.6} className="mt-0.5 shrink-0 text-sky-300" />
-                <h2 className="font-medium text-text">{title}</h2>
+                <Icon size={19} strokeWidth={1.6} className="mt-0.5 shrink-0 text-accent" />
+                <h2 className="font-bold text-text">{title}</h2>
               </div>
-              <p className="text-[10px] font-medium tracking-[0.16em] text-muted">{tag}</p>
-              <p className="text-sm leading-7 text-muted">{text}</p>
+              <p className="eyebrow">{tag}</p>
+              <p className="text-sm leading-7 text-secondary">{text}</p>
             </article>
           ))}
         </div>
 
-        <div className="flex flex-col justify-between gap-5 border-t border-white/10 pt-7 sm:flex-row sm:items-center">
-          <p className="max-w-2xl text-sm leading-6 text-muted">The capabilities shown describe the project's intended design; their availability depends on the modules implemented and configured.</p>
-          <Link to="/contact" className="inline-flex items-center gap-2 self-start border border-white/20 px-4 py-3 text-sm text-text transition hover:border-sky-300/50 hover:text-sky-200 sm:self-auto">
+        <div className="flex flex-col justify-between gap-5 border-t border-border/60 pt-7 sm:flex-row sm:items-center">
+          <p className="max-w-2xl text-sm leading-6 text-secondary">The capabilities shown describe the project's intended design; their availability depends on the modules implemented and configured.</p>
+          <Link to="/contact" className="button button--outline self-start sm:self-auto">
             Contact the project team <ArrowRight size={15} />
           </Link>
         </div>
@@ -361,6 +339,7 @@ export function Contact() {
 
   const [submitted, setSubmitted] = useState(false);
   const [feedback, setFeedback] = useState("");
+  const [error, setError] = useState("");
 
   function updateField(event) {
     setForm((current) => ({
@@ -370,11 +349,18 @@ export function Contact() {
 
     setSubmitted(false);
     setFeedback("");
+    setError("");
   }
 
   function handleSubmit(event) {
     event.preventDefault();
 
+    if (Object.values(form).some((value) => !value.trim())) {
+      setError("Please fill in every field.");
+      return;
+    }
+
+    setError("");
     setSubmitted(true);
     setFeedback(
       "Your message is ready. Choose Copy message or Open email app to send it."
@@ -382,7 +368,7 @@ export function Contact() {
   }
 
   const formattedMessage = [
-    "NETRA â€” Project Enquiry",
+    "NETRA — Project Enquiry",
     "",
     `Name: ${form.name}`,
     `Email: ${form.email}`,
@@ -414,12 +400,11 @@ export function Contact() {
     );
   }
 
-  const inputClass =
-    "mt-2 w-full border border-white/15 bg-accent px-3.5 py-3 text-sm text-text outline-none transition placeholder:text-secondary focus:border-sky-300/70";
+  const inputClass = "field mt-1.5 font-normal";
 
   return (
     <Layout>
-      <section className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20">
+      <section className="container pt-32 pb-20">
         <PageIntro
           index="04"
           label="CONTACT"
@@ -431,27 +416,27 @@ export function Contact() {
           <aside>
             <SectionLabel>Before you write</SectionLabel>
 
-            <h2 className="text-xl font-medium">
+            <h2 className="text-xl font-extrabold tracking-tight">
               A useful message starts with context.
             </h2>
 
-            <p className="mt-4 text-sm leading-7 text-muted">
+            <p className="mt-4 text-sm leading-7 text-secondary">
               Tell us which part of the project your question relates to and
               what you expected to happen. That makes it easier to understand
               the issue.
             </p>
 
-            <div className="mt-8 space-y-4 border-t border-white/10 pt-5">
+            <div className="mt-8 space-y-4 border-t border-border/60 pt-5">
               <div className="flex gap-3">
                 <MessageSquare
                   size={18}
-                  className="mt-0.5 shrink-0 text-sky-300"
+                  className="mt-0.5 shrink-0 text-accent"
                 />
                 <div>
                   <p className="text-sm font-medium text-text">
                     Project feedback
                   </p>
-                  <p className="mt-1 text-xs leading-5 text-muted">
+                  <p className="mt-1 text-xs leading-5 text-secondary">
                     UI, navigation or workflow suggestions.
                   </p>
                 </div>
@@ -460,11 +445,11 @@ export function Contact() {
               <div className="flex gap-3">
                 <ClipboardCheck
                   size={18}
-                  className="mt-0.5 shrink-0 text-sky-300"
+                  className="mt-0.5 shrink-0 text-accent"
                 />
                 <div>
                   <p className="text-sm font-medium text-text">Issue report</p>
-                  <p className="mt-1 text-xs leading-5 text-muted">
+                  <p className="mt-1 text-xs leading-5 text-secondary">
                     Include the page and steps that reproduce the issue.
                   </p>
                 </div>
@@ -473,13 +458,13 @@ export function Contact() {
               <div className="flex gap-3">
                 <Mail
                   size={18}
-                  className="mt-0.5 shrink-0 text-sky-300"
+                  className="mt-0.5 shrink-0 text-accent"
                 />
                 <div>
                   <p className="text-sm font-medium text-text">
                     Email delivery
                   </p>
-                  <p className="mt-1 text-xs leading-5 text-muted">
+                  <p className="mt-1 text-xs leading-5 text-secondary">
                     Prepare the message here, then send it using your email app.
                   </p>
                 </div>
@@ -489,23 +474,23 @@ export function Contact() {
 
           <form
             onSubmit={handleSubmit}
-            className="border border-white/10 p-5 sm:p-8"
+            className="panel p-5 sm:p-8"
           >
-            <div className="mb-7 flex items-start justify-between gap-4 border-b border-white/10 pb-5">
+            <div className="mb-7 flex items-start justify-between gap-4 border-b border-border/60 pb-5">
               <div>
-                <h2 className="text-lg font-medium">Contact form</h2>
-                <p className="mt-1 text-xs text-muted">
+                <h2 className="text-lg font-bold">Contact form</h2>
+                <p className="mt-1 text-xs text-secondary">
                   All fields are required.
                 </p>
               </div>
 
-              <span className="border border-white/10 px-2.5 py-1 text-[10px] tracking-wider text-muted">
+              <span className="badge font-mono">
                 NETRA / MESSAGE
               </span>
             </div>
 
             <div className="grid gap-5 sm:grid-cols-2">
-              <label className="block text-sm text-secondary">
+              <label className="field-label mb-0">
                 Full name
                 <input
                   required
@@ -521,7 +506,7 @@ export function Contact() {
                 />
               </label>
 
-              <label className="block text-sm text-secondary">
+              <label className="field-label mb-0">
                 Email address
                 <input
                   required
@@ -536,7 +521,7 @@ export function Contact() {
               </label>
             </div>
 
-            <label className="mt-5 block text-sm text-secondary">
+            <label className="field-label mt-5 mb-0">
               Subject
               <input
                 required
@@ -550,7 +535,7 @@ export function Contact() {
               />
             </label>
 
-            <label className="mt-5 block text-sm text-secondary">
+            <label className="field-label mt-5 mb-0">
               Message
               <textarea
                 required
@@ -563,14 +548,16 @@ export function Contact() {
                 placeholder="Describe your question or feedback..."
                 className={`${inputClass} resize-y`}
               />
-              <span className="mt-1 block text-right text-xs text-muted">
+              <span className="field-hint block text-right font-normal">
                 {form.message.length}/5000
               </span>
             </label>
 
+            {error && <p role="alert" className="field-error">{error}</p>}
+
             <button
               type="submit"
-              className="mt-6 inline-flex items-center gap-2 border border-sky-300/50 bg-sky-300/[0.08] px-5 py-3 text-sm font-medium text-text transition hover:bg-sky-300/[0.15]"
+              className="button button--primary mt-6"
             >
               Prepare message <ArrowRight size={15} />
             </button>
@@ -578,18 +565,18 @@ export function Contact() {
             {submitted && (
               <div
                 role="status"
-                className="mt-6 border border-white/15 bg-surface/[0.03] p-5"
+                className="inset mt-6 p-5"
               >
                 <div className="flex items-start gap-3">
                   <CheckCircle2
                     size={19}
-                    className="mt-0.5 shrink-0 text-sky-300"
+                    className="mt-0.5 shrink-0 text-accent"
                   />
                   <div>
                     <p className="text-sm font-medium text-text">
                       Message prepared
                     </p>
-                    <p className="mt-2 text-sm leading-6 text-muted">
+                    <p className="mt-2 text-sm leading-6 text-secondary">
                       {feedback}
                     </p>
                   </div>
@@ -599,7 +586,7 @@ export function Contact() {
                   <button
                     type="button"
                     onClick={copyMessage}
-                    className="border border-white/20 px-4 py-2.5 text-sm text-text transition hover:bg-surface/[0.06]"
+                    className="button button--outline button--sm"
                   >
                     Copy message
                   </button>
@@ -607,13 +594,13 @@ export function Contact() {
                   <button
                     type="button"
                     onClick={openEmailApp}
-                    className="inline-flex items-center gap-2 border border-sky-300/40 bg-sky-300/[0.08] px-4 py-2.5 text-sm text-text transition hover:bg-sky-300/[0.15]"
+                    className="button button--primary button--sm"
                   >
                     Open email app <ArrowRight size={14} />
                   </button>
                 </div>
 
-                <p className="mt-4 text-xs leading-5 text-muted">
+                <p className="mt-4 text-xs leading-5 text-secondary">
                   No message is sent or stored by this page. Add the project's
                   actual email address before sending. Delivery is not confirmed
                   by opening your email app.
@@ -622,6 +609,24 @@ export function Contact() {
             )}
           </form>
         </div>
+      </section>
+    </Layout>
+  );
+}
+
+export function NotFound() {
+  return (
+    <Layout>
+      <section className="container pt-32 pb-20">
+        <PageIntro
+          index="404"
+          label="NOT FOUND"
+          title="Page not found"
+          description="This page doesn't exist or hasn't been published yet."
+        />
+        <Link to="/" className="button button--primary mt-8">
+          Back to home <ArrowRight size={15} />
+        </Link>
       </section>
     </Layout>
   );

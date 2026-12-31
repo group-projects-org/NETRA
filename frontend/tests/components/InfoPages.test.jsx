@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it, vi } from "vitest";
 import { About, HowItWorks, FeaturesPage, Contact } from "../../src/components/InfoPages";
+import { ThemeProvider } from "../../src/context/ThemeContext";
 
 describe("InfoPages", () => {
   describe("About", () => {
@@ -9,7 +10,8 @@ describe("InfoPages", () => {
       render(
         <MemoryRouter>
           <About />
-        </MemoryRouter>
+        </MemoryRouter>,
+        { wrapper: ThemeProvider }
       );
 
       expect(
@@ -30,7 +32,8 @@ describe("InfoPages", () => {
       render(
         <MemoryRouter>
           <HowItWorks />
-        </MemoryRouter>
+        </MemoryRouter>,
+        { wrapper: ThemeProvider }
       );
 
       expect(
@@ -49,7 +52,8 @@ describe("InfoPages", () => {
       render(
         <MemoryRouter>
           <FeaturesPage />
-        </MemoryRouter>
+        </MemoryRouter>,
+        { wrapper: ThemeProvider }
       );
 
       expect(
@@ -78,7 +82,8 @@ describe("InfoPages", () => {
       render(
         <MemoryRouter>
           <Contact />
-        </MemoryRouter>
+        </MemoryRouter>,
+        { wrapper: ThemeProvider }
       );
 
       expect(
@@ -105,6 +110,23 @@ describe("InfoPages", () => {
 
       const emailBtn = screen.getByRole("button", { name: /open email app/i });
       fireEvent.click(emailBtn);
+    });
+
+    it("does not accept fields that contain only spaces", () => {
+      render(
+        <MemoryRouter>
+          <Contact />
+        </MemoryRouter>,
+        { wrapper: ThemeProvider }
+      );
+      for (const field of [/your name/i, /what is this about\?/i, /describe your question/i]) {
+        fireEvent.change(screen.getByPlaceholderText(field), { target: { value: "            " } });
+      }
+      fireEvent.change(screen.getByPlaceholderText(/you@example\.com/i), { target: { value: "test@example.com" } });
+      fireEvent.click(screen.getByRole("button", { name: /prepare message/i }));
+
+      expect(screen.queryByText(/message prepared/i)).not.toBeInTheDocument();
+      expect(screen.getByRole("alert")).toHaveTextContent(/fill in every field/i);
     });
   });
 });

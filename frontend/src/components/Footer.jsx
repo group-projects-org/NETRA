@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ShieldCheck } from "lucide-react";
+import Brand from "./common/Brand";
 
 const productLinks = [
   ["Home", "/#home"],
@@ -8,8 +8,8 @@ const productLinks = [
 ];
 
 const companyLinks = [
-  ["About Us", "/#about-us"],
-  ["Contact", "/#contact"],
+  ["About Us", "/about"],
+  ["Contact", "/contact"],
 ];
 
 const accessLinks = [
@@ -42,20 +42,12 @@ export default function Footer() {
     <footer className="bg-surface border-t border-border/80 text-text">
       <div className="container py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
         <div className="space-y-4 md:col-span-1">
-          <Link className="flex items-center gap-3 group" to="/" aria-label="NETRA home">
-            <div className="w-9 h-9 rounded-lg bg-accent/10 border border-accent/30 flex items-center justify-center text-accent">
-              <ShieldCheck className="w-5 h-5" />
-            </div>
-            <div>
-              <span className="font-extrabold text-base tracking-wider text-text block">N.E.T.R.A.</span>
-              <span className="text-[9px] font-mono text-secondary tracking-tight block">
-                Nodal Encrypted Transmission &amp; Retrieval
-              </span>
-            </div>
+          <Link className="block w-fit" to="/" aria-label="NETRA home">
+            <Brand tagline="Nodal Encrypted Transmission & Retrieval" />
           </Link>
           <p className="text-xs text-secondary leading-relaxed max-w-xs">
             Secure examination infrastructure designed to protect question-paper delivery,
-            controlled printing, and forensic traceability across the examination lifecycle[cite: 9].
+            controlled printing, and forensic traceability across the examination lifecycle.
           </p>
         </div>
 

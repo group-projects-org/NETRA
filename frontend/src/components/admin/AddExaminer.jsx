@@ -1,5 +1,8 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import Brand from "../common/Brand";
+import describeError from "../common/describeError";
 
 const departments = [
   "Computer Science",
@@ -18,7 +21,10 @@ const initialFormData = {
   department: "",
 };
 
-export default function AddExaminer() {
+// The API accepts digits only, so drop the "+", spaces and dashes people type.
+const cleanPhone = (phone) => phone.replace(/[\s()+-]/g, "");
+
+export default function AddExaminer({ embedded = false }) {
   const navigate = useNavigate();
 
   const [formData, setFormData] = useState(initialFormData);
@@ -57,7 +63,7 @@ export default function AddExaminer() {
 
     if (!formData.phone.trim()) {
       next.phone = "Phone number is required.";
-    } else if (!/^\d{10,15}$/.test(formData.phone.trim())) {
+    } else if (!/^\d{10,15}$/.test(cleanPhone(formData.phone))) {
       next.phone = "Enter a valid phone number.";
     }
 
@@ -90,7 +96,7 @@ export default function AddExaminer() {
             ...formData,
             fullName: formData.fullName.trim(),
             email: formData.email.trim(),
-            phone: formData.phone.trim(),
+            phone: cleanPhone(formData.phone),
           }),
         }
       );
@@ -111,7 +117,7 @@ export default function AddExaminer() {
     } catch (error) {
       setErrors((prev) => ({
         ...prev,
-        submit: error.message || "Something went wrong.",
+        submit: describeError(error, "Something went wrong."),
       }));
     } finally {
       setLoading(false);
@@ -125,77 +131,62 @@ export default function AddExaminer() {
     setSuccessData(null);
   };
 
-  const inputStyle =
-    "w-full rounded-md border border-border bg-surface px-3.5 py-3 text-sm text-text outline-none transition placeholder:text-muted hover:border-slate-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-100";
-
-  const labelStyle =
-    "mb-2 block text-sm font-medium text-secondary";
+  const fieldClass = (name) =>
+    `field ${errors[name] ? "field--invalid" : ""}`;
 
   const fieldError = (name) =>
     errors[name] ? (
-      <p className="mt-1.5 text-xs text-error">
+      <p className="field-error">
         {errors[name]}
       </p>
     ) : null;
 
   return (
-    <div className="min-h-screen bg-bg text-text">
+    <div className={embedded ? "text-text" : "min-h-screen bg-bg text-text"}>
 
-      {/* Minimal Header */}
-      <header className="border-b border-border bg-surface">
-        <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 sm:px-8">
-          <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-accent text-lg font-bold text-text">
-              N
-            </div>
+      {/* Standalone page header; the admin dashboard supplies its own */}
+      {!embedded && (
+        <header className="topbar px-0">
+          <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+            <Brand tagline="Secure Examination System" />
 
-            <div>
-              <h1 className="text-lg font-bold tracking-wide text-accent">
-                NETRA
-              </h1>
-              <p className="text-[9px] font-medium tracking-[2px] text-muted">
-                SECURE EXAMINATION SYSTEM
-              </p>
-            </div>
+            <button
+              type="button"
+              onClick={() => navigate("/admin/dashboard")}
+              className="button button--outline button--sm"
+            >
+              <ArrowLeft size={16} />
+              <span className="hidden sm:inline">
+                Back to Dashboard
+              </span>
+              <span className="sm:hidden">Back</span>
+            </button>
           </div>
+        </header>
+      )}
 
-          <button
-            type="button"
-            onClick={() => navigate("/admin/dashboard")}
-            className="flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-secondary transition hover:bg-surface-elevated hover:text-text"
-          >
-            <span>â†</span>
-            <span className="hidden sm:inline">
-              Back to Dashboard
-            </span>
-            <span className="sm:hidden">Back</span>
-          </button>
-        </div>
-      </header>
-
-      <main className="mx-auto max-w-7xl px-5 py-9 sm:px-8 sm:py-12">
+      <main className={embedded ? "w-full" : "mx-auto w-full max-w-7xl px-4 py-9 sm:px-6 sm:py-12 lg:px-8"}>
 
         {/* Breadcrumb */}
-        <div className="mb-7 flex items-center gap-2 text-xs text-muted">
+        <div className="mb-5 flex items-center gap-2 text-xs text-secondary">
           <span>Administration</span>
-          <span className="text-secondary">/</span>
+          <span>/</span>
           <span className="font-medium text-accent">
             Add Examiner
           </span>
         </div>
 
         {/* Page Heading */}
-        <div className="mb-9">
-          <div className="mb-3 inline-flex items-center gap-2 rounded border border-accent/30 bg-accent/10 px-2.5 py-1.5 text-[10px] font-semibold tracking-[1.3px] text-accent">
-            <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+        <div className="mb-7">
+          <div className="section-label mb-3">
             EXAMINER MANAGEMENT
           </div>
 
-          <h2 className="text-2xl font-semibold tracking-tight text-text sm:text-3xl">
+          <h1 className="page-title">
             Add New Examiner
-          </h2>
+          </h1>
 
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">
+          <p className="page-subtitle max-w-2xl leading-6">
             Create an examiner account by providing their basic
             information. NETRA will take care of account credentials
             automatically.
@@ -203,42 +194,42 @@ export default function AddExaminer() {
         </div>
 
         {/* Main Content */}
-        <div className="grid grid-cols-1 items-start gap-7 lg:grid-cols-[minmax(0,1fr)_310px]">
+        <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1fr)_310px]">
 
           {/* Form Section */}
-          <section className="overflow-hidden rounded-lg border border-border bg-surface shadow-[0_2px_8px_rgba(15,23,42,0.03)]">
+          <section className="panel overflow-hidden">
 
-            <div className="border-b border-border px-6 py-5 sm:px-8">
-              <h3 className="text-base font-semibold text-text">
+            <div className="panel__header">
+              <h3 className="panel__title">
                 Examiner Details
               </h3>
 
-              <p className="mt-1 text-xs text-muted">
+              <p className="text-xs text-secondary">
                 Fields marked with * are mandatory.
               </p>
             </div>
 
             {/* SUCCESS SCREEN */}
             {successData ? (
-              <div className="px-6 py-12 sm:px-8">
+              <div className="px-5 py-12">
                 <div className="mx-auto max-w-md text-center">
 
-                  <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-success/10 text-3xl text-success">
+                  <div className="icon-tile icon-tile--success mx-auto mb-5 h-16 w-16 rounded-full text-2xl">
                     ✓
                   </div>
 
-                  <h3 className="text-xl font-semibold text-text">
+                  <h3 className="text-xl font-extrabold tracking-tight text-text">
                     Examiner Created Successfully
                   </h3>
 
-                  <p className="mt-2 text-sm leading-6 text-muted">
+                  <p className="mt-2 text-sm leading-6 text-secondary">
                     {successData.message}
                   </p>
 
-                  <div className="mt-8 space-y-5 rounded-lg border border-border bg-surface p-5 text-left">
+                  <div className="inset mt-8 space-y-5 p-5 text-left">
 
                     <div>
-                      <p className="text-xs font-medium uppercase tracking-wider text-muted">
+                      <p className="eyebrow">
                         Examiner Name
                       </p>
                       <p className="mt-1.5 text-sm font-semibold text-text">
@@ -246,35 +237,35 @@ export default function AddExaminer() {
                       </p>
                     </div>
 
-                    <div className="border-t border-slate-200 pt-4">
-                      <p className="text-xs font-medium uppercase tracking-wider text-muted">
+                    <div className="border-t border-border/60 pt-4">
+                      <p className="eyebrow">
                         Credentials Sent To
                       </p>
-                      <p className="mt-1.5 break-all text-sm font-semibold text-[#174b85]">
+                      <p className="mt-1.5 break-all text-sm font-semibold text-accent">
                         {successData.email}
                       </p>
                     </div>
 
-                    <div className="flex items-center justify-between border-t border-slate-200 pt-4">
-                      <span className="text-xs text-slate-500">Account Status</span>
-                      <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700">
+                    <div className="flex items-center justify-between border-t border-border/60 pt-4">
+                      <span className="text-xs text-secondary">Account Status</span>
+                      <span className="badge badge--success">
                         Active
                       </span>
                     </div>
 
                     <div className="flex items-center justify-between">
-                      <span className="text-xs text-slate-500">Password Change</span>
-                      <span className="rounded-full bg-amber-50 px-3 py-1 text-xs font-medium text-amber-700">
+                      <span className="text-xs text-secondary">Password Change</span>
+                      <span className="badge badge--warning">
                         Required at first login
                       </span>
                     </div>
                   </div>
 
-                  <div className="mt-5 rounded-md border border-emerald-200 bg-emerald-50 p-4 text-left">
-                    <p className="text-xs font-semibold text-emerald-800">
+                  <div className="alert alert--success mt-5 block text-left">
+                    <p className="text-xs font-semibold">
                       Email Notification
                     </p>
-                    <p className="mt-1 text-xs leading-5 text-emerald-700">
+                    <p className="mt-1 text-xs leading-5">
                       The Examiner ID and temporary password are sent directly to the examiner's email address. For security, these credentials are not displayed here.
                     </p>
                   </div>
@@ -283,7 +274,7 @@ export default function AddExaminer() {
                     <button
                       type="button"
                       onClick={handleAddAnother}
-                      className="w-full rounded-md bg-[#174b85] px-5 py-3 text-sm font-medium text-white transition hover:bg-[#123c6b]"
+                      className="button button--primary w-full"
                     >
                       Add Another Examiner
                     </button>
@@ -295,19 +286,19 @@ export default function AddExaminer() {
               /* EXAMINER FORM */
               <form noValidate onSubmit={handleSubmit}>
 
-                <div className="px-6 py-7 sm:px-8">
+                <div className="p-5 sm:p-6">
 
                   {/* Personal Information */}
                   <div className="mb-7">
 
-                    <h4 className="mb-5 text-sm font-semibold text-text">
+                    <h4 className="mb-4 text-sm font-bold text-text">
                       Personal Information
                     </h4>
 
                     <div className="grid grid-cols-1 gap-x-6 gap-y-5 sm:grid-cols-2">
 
                       <div className="sm:col-span-2">
-                        <label className={labelStyle}>
+                        <label className="field-label">
                           Full Name <span className="text-error">*</span>
                         </label>
 
@@ -317,7 +308,7 @@ export default function AddExaminer() {
                           value={formData.fullName}
                           onChange={handleChange}
                           placeholder="Enter full name"
-                          className={inputStyle}
+                          className={fieldClass("fullName")}
                           autoComplete="name"
                         />
 
@@ -325,7 +316,7 @@ export default function AddExaminer() {
                       </div>
 
                       <div>
-                        <label className={labelStyle}>
+                        <label className="field-label">
                           Email Address <span className="text-error">*</span>
                         </label>
 
@@ -335,7 +326,7 @@ export default function AddExaminer() {
                           value={formData.email}
                           onChange={handleChange}
                           placeholder="name@organization.com"
-                          className={inputStyle}
+                          className={fieldClass("email")}
                           autoComplete="email"
                         />
 
@@ -343,7 +334,7 @@ export default function AddExaminer() {
                       </div>
 
                       <div>
-                        <label className={labelStyle}>
+                        <label className="field-label">
                           Phone Number <span className="text-error">*</span>
                         </label>
 
@@ -353,7 +344,7 @@ export default function AddExaminer() {
                           value={formData.phone}
                           onChange={handleChange}
                           placeholder="Enter phone number"
-                          className={inputStyle}
+                          className={fieldClass("phone")}
                           autoComplete="tel"
                         />
 
@@ -361,7 +352,7 @@ export default function AddExaminer() {
                       </div>
 
                       <div className="sm:col-span-2">
-                        <label className={labelStyle}>
+                        <label className="field-label">
                           Department <span className="text-error">*</span>
                         </label>
 
@@ -369,7 +360,7 @@ export default function AddExaminer() {
                           name="department"
                           value={formData.department}
                           onChange={handleChange}
-                          className={`${inputStyle} ${
+                          className={`${fieldClass("department")} ${
                             !formData.department
                               ? "text-muted"
                               : ""
@@ -395,15 +386,15 @@ export default function AddExaminer() {
                   {/* Account Settings */}
                   <div className="border-t border-border/60 pt-7">
 
-                    <h4 className="mb-4 text-sm font-semibold text-text">
+                    <h4 className="mb-4 text-sm font-bold text-text">
                       Account Settings
                     </h4>
 
-                    <div className="rounded-md border border-border bg-surface p-4 sm:p-5">
+                    <div className="inset p-4 sm:p-5">
 
                       <div className="flex gap-3">
 
-                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-surface text-accent shadow-sm">
+                        <div className="icon-tile">
                           <svg
                             viewBox="0 0 24 24"
                             width="19"
@@ -428,7 +419,7 @@ export default function AddExaminer() {
                             Automatic account credentials
                           </p>
 
-                          <p className="mt-1 text-xs leading-5 text-muted">
+                          <p className="mt-1 text-xs leading-5 text-secondary">
                             A unique Examiner ID and temporary password
                             will be generated automatically after
                             submission. The password will be securely
@@ -437,10 +428,10 @@ export default function AddExaminer() {
                         </div>
                       </div>
 
-                      <div className="mt-4 grid grid-cols-2 gap-4 border-t border-border pt-4">
+                      <div className="mt-4 grid grid-cols-2 gap-4 border-t border-border/60 pt-4">
 
                         <div>
-                          <p className="text-[10px] font-semibold tracking-wider text-muted">
+                          <p className="eyebrow">
                             EXAMINER ID
                           </p>
 
@@ -450,7 +441,7 @@ export default function AddExaminer() {
                         </div>
 
                         <div>
-                          <p className="text-[10px] font-semibold tracking-wider text-muted">
+                          <p className="eyebrow">
                             INITIAL STATUS
                           </p>
 
@@ -467,7 +458,7 @@ export default function AddExaminer() {
                   {errors.submit && (
                     <div
                       role="alert"
-                      className="mt-6 rounded-md border border-error/40 bg-error/10 px-4 py-3 text-sm text-red-700"
+                      className="alert alert--error mt-6"
                     >
                       {errors.submit}
                     </div>
@@ -476,9 +467,9 @@ export default function AddExaminer() {
                 </div>
 
                 {/* Form Footer */}
-                <div className="flex flex-col-reverse gap-3 border-t border-border bg-surface/70 px-6 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+                <div className="flex flex-col-reverse gap-3 border-t border-border/60 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
 
-                  <p className="text-xs text-muted">
+                  <p className="text-xs text-secondary">
                     <span className="text-error">*</span> Required information
                   </p>
 
@@ -491,7 +482,7 @@ export default function AddExaminer() {
                         setFormData(initialFormData);
                         setErrors({});
                       }}
-                      className="rounded-md border border-border bg-surface px-5 py-2.5 text-sm font-medium text-secondary transition hover:bg-surface-elevated disabled:opacity-50"
+                      className="button button--outline"
                     >
                       Clear Form
                     </button>
@@ -499,16 +490,16 @@ export default function AddExaminer() {
                     <button
                       type="submit"
                       disabled={loading}
-                      className="rounded-md bg-accent px-6 py-2.5 text-sm font-medium text-text transition hover:bg-accent focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+                      className="button button--primary"
                     >
                       {loading ? (
                         <span className="flex items-center justify-center gap-2">
-                          <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />
+                          <span className="h-4 w-4 animate-spin rounded-full border-2 border-accent-text/30 border-t-accent-text" />
                           Creating...
                         </span>
                       ) : (
                         <>
-                          Create Examiner <span className="ml-1">â†’</span>
+                          Create Examiner <ArrowRight size={16} />
                         </>
                       )}
                     </button>
@@ -523,13 +514,13 @@ export default function AddExaminer() {
           {/* Information Panel */}
           <aside className="space-y-5">
 
-            <section className="rounded-lg border border-border bg-surface p-5">
+            <section className="panel p-5">
 
-              <h3 className="text-sm font-semibold text-text">
+              <h3 className="panel__title">
                 What happens next?
               </h3>
 
-              <p className="mt-1 text-xs text-muted">
+              <p className="mt-1 text-xs text-secondary">
                 Account creation workflow
               </p>
 
@@ -554,7 +545,7 @@ export default function AddExaminer() {
                 ].map(([number, title, description]) => (
                   <div key={number} className="flex gap-3">
 
-                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-surface-elevated text-xs font-semibold text-secondary">
+                    <div className="icon-tile h-8 w-8 rounded-lg font-mono text-xs font-semibold">
                       {number}
                     </div>
 
@@ -563,7 +554,7 @@ export default function AddExaminer() {
                         {title}
                       </p>
 
-                      <p className="mt-1 text-xs leading-5 text-muted">
+                      <p className="mt-1 text-xs leading-5 text-secondary">
                         {description}
                       </p>
                     </div>
@@ -573,23 +564,23 @@ export default function AddExaminer() {
               </div>
             </section>
 
-            <section className="rounded-lg border border-accent/30 bg-accent p-5">
+            <section className="panel panel--accent p-5">
 
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 text-accent">
 
                 <svg
                   viewBox="0 0 24 24"
                   width="19"
                   height="19"
                   fill="none"
-                  stroke="#174b85"
+                  stroke="currentColor"
                   strokeWidth="1.8"
                 >
                   <path d="M12 3 4 6v5c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V6l-8-3Z" />
                   <path d="m9 12 2 2 4-4" />
                 </svg>
 
-                <h3 className="text-sm font-semibold text-accent">
+                <h3 className="text-base font-bold">
                   Data Security
                 </h3>
 
@@ -602,8 +593,8 @@ export default function AddExaminer() {
               </p>
             </section>
 
-            <p className="px-1 text-[11px] leading-5 text-muted">
-              NETRA Â· Secure Examination Management System
+            <p className="px-1 text-2xs leading-5 text-secondary">
+              NETRA · Secure Examination Management System
             </p>
 
           </aside>

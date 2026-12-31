@@ -2,6 +2,7 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter, useLocation } from "react-router-dom";
 import { describe, expect, it } from "vitest";
 import Home from "../../src/components/Home";
+import { ThemeProvider } from "../../src/context/ThemeContext";
 
 function CurrentPath() {
   const location = useLocation();
@@ -14,6 +15,7 @@ describe("Home", () => {
       <MemoryRouter>
         <Home />
       </MemoryRouter>,
+      { wrapper: ThemeProvider }
     );
 
     const header = screen.getByRole("banner");
@@ -28,6 +30,7 @@ describe("Home", () => {
         <Home />
         <CurrentPath />
       </MemoryRouter>,
+      { wrapper: ThemeProvider }
     );
 
     const header = screen.getByRole("banner");

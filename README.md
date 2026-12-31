@@ -28,7 +28,7 @@ Copy-Item .env.example .env
 npm run dev
 ```
 
-Vite prints the local URL when it starts (normally `http://localhost:5173`). Set `VITE_NODE_API_URL` and `VITE_FASTAPI_API_URL` in `frontend/.env` to the deployed API origins; the example uses the local development addresses.
+Vite prints the local URL when it starts (normally `http://localhost:5173`). Set `VITE_NODE_API_URL` and `VITE_FASTAPI_API_URL` in `frontend/.env` to the deployed API origins; the example uses the local development addresses. Also set `VITE_RECAPTCHA_SITE_KEY` to a Google reCAPTCHA v2 site key; without it the login page keeps **Sign In** disabled. The matching secret key goes in `RECAPTCHA_SECRET_KEY` for the FastAPI server.
 
 ### Node.js API Server
 

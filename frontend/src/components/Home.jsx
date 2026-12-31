@@ -92,7 +92,7 @@ function LifecycleVisual({ spotlight, radius }) {
           <span className="font-mono text-xs font-semibold tracking-wider text-secondary uppercase">
             <CipherText text="SECURE PAPER LIFECYCLE" spotlight={spotlight} radius={radius} />
           </span>
-          <span className="flex items-center gap-2 font-mono text-[11px] text-success">
+          <span className="flex items-center gap-2 font-mono text-2xs text-success">
             <span className="w-2 h-2 rounded-full bg-success shadow-[0_0_8px_var(--color-success)]" />
             <CipherText text="SECURITY FLOW" spotlight={spotlight} radius={radius} accentCipher={false} />
           </span>
@@ -110,7 +110,7 @@ function LifecycleVisual({ spotlight, radius }) {
                       : "border-border/60 bg-surface/40"
                   }`}
                 >
-                  <div className="w-10 h-10 flex-shrink-0 rounded-lg bg-accent/10 flex items-center justify-center text-accent border border-accent/20">
+                  <div className="icon-tile">
                     <Icon className="w-5 h-5" />
                   </div>
                   <div className="flex-1 min-w-0">
@@ -121,13 +121,13 @@ function LifecycleVisual({ spotlight, radius }) {
                       <CipherText text={node.subtitle} spotlight={spotlight} radius={radius} />
                     </p>
                   </div>
-                  <span className="px-2 py-1 font-mono text-[10px] font-medium rounded border border-accent/30 text-accent bg-accent/5">
+                  <span className="badge badge--accent font-mono">
                     <CipherText text={node.tag} spotlight={spotlight} radius={radius} accentCipher={false} />
                   </span>
                 </div>
 
                 {index < nodes.length - 1 && (
-                  <div className="flex items-center gap-2 pl-6 font-mono text-[10px] text-muted">
+                  <div className="flex items-center gap-2 pl-6 font-mono text-2xs text-secondary">
                     <div className="w-px h-3 bg-gradient-to-b from-accent to-transparent" />
                     <span>
                       <CipherText
@@ -144,7 +144,7 @@ function LifecycleVisual({ spotlight, radius }) {
           })}
         </div>
 
-        <div className="pt-3 border-t border-border/60 flex items-center justify-between font-mono text-[11px] text-muted">
+        <div className="pt-3 border-t border-border/60 flex items-center justify-between font-mono text-2xs text-secondary">
           <span>
             <CipherText text="ZERO-TRUST PRINCIPLE" spotlight={spotlight} radius={radius} accentCipher={false} />
           </span>
@@ -259,7 +259,7 @@ function HeroSection() {
       className="hero-cipher-area relative pt-32 pb-20 overflow-hidden bg-bg select-none"
     >
       <div
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-20 pointer-events-none"
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-(--hero-photo-opacity) pointer-events-none"
         style={{ backgroundImage: `url(${NETRA_Home})` }}
       />
       <div className="hero-cipher-lens" />
@@ -267,7 +267,7 @@ function HeroSection() {
       <div className="absolute bottom-10 left-10 w-80 h-80 bg-surface-elevated/40 rounded-full blur-3xl pointer-events-none" />
 
       <div className="container relative z-10">
-        <div className="grid lg:grid-cols-12 gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-7 space-y-6">
             <div className="flex flex-wrap items-center gap-3">
               <div className="section-label">
@@ -280,7 +280,7 @@ function HeroSection() {
               </div>
 
               {/* Plaintext status indicator so the interaction is always self-explanatory */}
-              <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-accent border border-accent/35 bg-surface/80 backdrop-blur-sm px-2.5 py-0.5 rounded-full">
+              <span className="badge badge--accent font-mono">
                 {spotlight.userControlled ? (
                   <>
                     <Unlock className="w-3 h-3 text-success" />
@@ -387,9 +387,9 @@ function ProblemSection() {
   return (
     <section className="section bg-paper text-paper-text">
       <div className="container space-y-12">
-        <div className="grid lg:grid-cols-12 gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-5 space-y-3">
-            <span className="section-label !text-accent-strong">The Challenge</span>
+            <span className="section-label text-paper-accent">The Challenge</span>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-paper-text tracking-tight">
               An examination's security should not depend on a sealed envelope.
             </h2>
@@ -405,10 +405,10 @@ function ProblemSection() {
               const Icon = problem.icon;
               return (
                 <article
-                  className="flex gap-4 p-5 rounded-xl border border-paper-text/15 bg-white text-paper-text shadow-sm transition-all duration-300 hover:border-accent-strong/50 hover:shadow-md"
+                  className="paper-card paper-card--interactive flex gap-4 p-5"
                   key={problem.title}
                 >
-                  <div className="w-10 h-10 flex-shrink-0 rounded-lg bg-accent/15 flex items-center justify-center text-accent-strong">
+                  <div className="icon-tile icon-tile--paper">
                     <Icon className="w-5 h-5" />
                   </div>
                   <div>
@@ -422,8 +422,8 @@ function ProblemSection() {
         </div>
 
         <div className="grid md:grid-cols-2 gap-6 pt-4">
-          <article className="p-6 rounded-xl border border-paper-text/15 bg-white text-paper-text shadow-sm">
-            <span className="font-mono text-xs font-bold text-paper-text/60 uppercase tracking-wider">
+          <article className="paper-card p-6">
+            <span className="font-mono text-xs font-bold text-paper-text/75 uppercase tracking-wider">
               TRADITIONAL MODEL
             </span>
             <h4 className="text-lg font-extrabold text-paper-text mt-2">Physical Paper Movement</h4>
@@ -432,12 +432,12 @@ function ProblemSection() {
             </p>
           </article>
 
-          <article className="p-6 rounded-xl border border-accent-strong/40 bg-white text-paper-text shadow-sm">
-            <span className="font-mono text-xs font-bold text-accent-strong uppercase tracking-wider">
+          <article className="paper-card paper-card--accent p-6">
+            <span className="font-mono text-xs font-bold text-paper-accent uppercase tracking-wider">
               NETRA MODEL
             </span>
             <h4 className="text-lg font-extrabold text-paper-text mt-2">Encrypted Digital Movement</h4>
-            <p className="text-xs text-accent-strong font-semibold font-mono mt-2">
+            <p className="text-xs text-paper-accent font-semibold font-mono mt-2">
               Encrypt → Deliver to authorized node → Release → Print
             </p>
           </article>
@@ -495,7 +495,7 @@ function SecurityHighlights() {
     <section id="features" className="section bg-paper text-paper-text">
       <div className="container space-y-10">
         <div className="max-w-2xl">
-          <span className="section-label !text-accent-strong">Security Through The Paper Lifecycle</span>
+          <span className="section-label text-paper-accent">Security Through The Paper Lifecycle</span>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-paper-text mt-2 tracking-tight">
             Protection does not stop at encryption.
           </h2>
@@ -510,11 +510,11 @@ function SecurityHighlights() {
             const Icon = feature.icon;
             return (
               <article
-                className="p-6 rounded-xl border border-paper-text/15 bg-white text-paper-text shadow-sm flex flex-col justify-between hover:-translate-y-1 hover:border-accent-strong/50 hover:shadow-md transition-all duration-300"
+                className="paper-card paper-card--interactive flex flex-col justify-between p-6 hover:-translate-y-1"
                 key={feature.title}
               >
                 <div>
-                  <div className="w-10 h-10 rounded-lg bg-accent/15 flex items-center justify-center text-accent-strong">
+                  <div className="icon-tile icon-tile--paper">
                     <Icon className="w-5 h-5" />
                   </div>
                   <h3 className="font-bold text-base text-paper-text mt-4">{feature.title}</h3>
