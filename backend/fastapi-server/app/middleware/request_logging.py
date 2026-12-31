@@ -9,7 +9,7 @@ from starlette.middleware.base import BaseHTTPMiddleware, RequestResponseEndpoin
 from starlette.requests import Request
 from starlette.responses import Response
 
-from config.logging import logger
+from app.core.logging import logger
 
 
 class RequestLoggingMiddleware(BaseHTTPMiddleware):

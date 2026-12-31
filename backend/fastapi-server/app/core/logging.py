@@ -8,11 +8,9 @@ import logging
 import os
 import sys
 from datetime import datetime, timezone
-from pathlib import Path
 from typing import Optional
 
-# Path to the fastapi-server root directory
-root_path = Path(__file__).resolve().parent.parent
+from app.core.config import settings
 
 
 class ColoredConsoleFormatter(logging.Formatter):
@@ -68,8 +66,6 @@ def setup_logging(
     """
     Configures and initializes logging for the entire FastAPI application.
     """
-    from settings import settings
-
     level_name = (log_level or settings.LOG_LEVEL or "INFO").upper()
     level = getattr(logging, level_name, logging.INFO)
     format_type = (log_format or settings.LOG_FORMAT or "text").lower()

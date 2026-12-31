@@ -196,7 +196,7 @@ class TestRouterInclusion:
         mock_conn.__exit__ = MagicMock(return_value=False)
         mock_conn.execute.return_value = mock_result
 
-        with patch("routes.health.engine") as mock_engine:
+        with patch("app.db.database.engine") as mock_engine:
             mock_engine.connect.return_value = mock_conn
             response = client.get("/health/db")
 
@@ -213,17 +213,14 @@ class TestRouterInclusion:
         mock_conn.__exit__ = MagicMock(return_value=False)
         mock_conn.execute.return_value = mock_result
 
-        with patch("routes.health.engine") as mock_engine:
+        with patch("app.repositories.examiners.engine") as mock_engine:
             mock_engine.connect.return_value = mock_conn
             response = client.get("/health/examiners")
 
         assert response.status_code != 404
 
     def test_registered_routes_contain_expected_paths(self):
-        from routes.health import router as health_router
-        route_paths = [route.path for route in app.routes if hasattr(route, "path")]
-        assert "/" in route_paths
-        assert "/health" in route_paths
-        health_paths = [route.path for route in health_router.routes]
-        assert "/db" in health_paths or "/health/db" in health_paths
-        assert "/examiners" in health_paths or "/health/examiners" in health_paths
+        paths = app.openapi()["paths"]
+        assert {"/", "/health", "/health/db", "/health/examiners"} <= paths.keys()
+        for path in ("/captcha/new", "/captcha_otp/validate", "/captcha_otp/recaptcha", "/send-email-otp"):
+            assert path in paths and f"/api{path}" in paths
