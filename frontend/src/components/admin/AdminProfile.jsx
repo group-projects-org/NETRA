@@ -1,7 +1,7 @@
 import { useState } from "react";
 import {UserRound, Mail,Phone,Building2,MapPin,Camera,Save,X,CheckCircle2,ShieldCheck,LockKeyhole,} from "lucide-react";
-export default function AdminProfile({ admin }) {
-  const initialProfile = {
+export default function AdminProfile({ admin, saved, onSave }) {
+  const savedProfile = saved?.profile ?? {
     name: admin.name || "",
     email: admin.email || "",
     phone: admin.phone || "",
@@ -13,15 +13,15 @@ export default function AdminProfile({ admin }) {
     address: "",
   };
 
-  const [profile, setProfile] = useState(initialProfile);
-  const [savedProfile, setSavedProfile] = useState(initialProfile);
-  const [photo, setPhoto] = useState("");
-  const [savedPhoto, setSavedPhoto] = useState("");
-  const [message, setMessage] = useState("");
+  const savedPhoto = saved?.photo ?? "";
+
+  const [profile, setProfile] = useState(savedProfile);
+  const [photo, setPhoto] = useState(savedPhoto);
+  const [message, setMessage] = useState(null);
 
   const update = (field, value) => {
     setProfile((prev) => ({ ...prev, [field]: value }));
-    setMessage("");
+    setMessage(null);
   };
   const allFields = [
   "name",
@@ -42,36 +42,38 @@ const filledFields = allFields.filter(
 const completion = Math.round(
   (filledFields / allFields.length) * 100
 );
+const requiredFieldsComplete = ["name", "email", "phone", "organization", "department"].every(
+  (field) => profile[field].trim()
+);
   const saveProfile = (e) => {
     e.preventDefault();
-    if (!profile.name.trim() || !profile.email.trim() || !profile.phone.trim() || !profile.organization.trim() || !profile.department.trim()) {
-      setMessage("Please complete all required fields.");
+    if (!requiredFieldsComplete) {
+      setMessage({ type: "error", text: "Please complete all required fields." });
       return;
     }
 
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(profile.email)) {
-      setMessage("Please enter a valid email address.");
+      setMessage({ type: "error", text: "Please enter a valid email address." });
       return;
     }
 
-    setSavedProfile({ ...profile });
-    setSavedPhoto(photo);
-    setMessage("Profile changes saved in this session.");
+    onSave({ profile, photo });
+    setMessage({ type: "success", text: "Profile changes saved in this session." });
   };
 
   const cancelChanges = () => {
-    setProfile({ ...savedProfile });
+    setProfile(savedProfile);
     setPhoto(savedPhoto);
-    setMessage("");
+    setMessage(null);
   };
 
   const field = (label, key, Icon, required = false, type = "text") => (
     <label className="block">
-      <span className="mb-1.5 block text-xs font-semibold text-secondary dark:text-secondary">
+      <span className="field-label">
         {label}{required && <span className="text-error"> *</span>}
       </span>
-      <div className="flex items-center overflow-hidden rounded-lg border border-border bg-surface transition focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-100 dark:border-slate-700 dark:bg-slate-800 dark:focus-within:ring-blue-950">
-        <span className="border-r border-border/60 px-3 py-2.5 text-muted dark:border-slate-700">
+      <div className="field-group">
+        <span className="border-r border-border/60 px-3 py-2.5 text-muted">
           <Icon size={17} />
         </span>
         <input
@@ -80,7 +82,6 @@ const completion = Math.round(
           onChange={(e) => update(key, e.target.value)}
           required={required}
           maxLength={key === "phone" ? 20 : 150}
-          className="min-w-0 flex-1 bg-transparent px-3 py-2.5 text-sm text-text outline-none dark:text-slate-100"
           placeholder={`Enter ${label.toLowerCase()}`}
         />
       </div>
@@ -89,12 +90,12 @@ const completion = Math.round(
 
   const readOnlyField = (label, value, Icon) => (
     <div>
-      <span className="mb-1.5 block text-xs font-semibold text-muted dark:text-muted">
+      <span className="field-label">
         {label}
       </span>
-      <div className="flex items-center gap-3 rounded-lg border border-border bg-surface px-3 py-2.5 dark:border-slate-700 dark:bg-slate-800">
+      <div className="inset flex items-center gap-3 rounded-lg px-3 py-2.5">
         <Icon size={17} className="shrink-0 text-muted" />
-        <span className="truncate text-sm font-medium text-secondary dark:text-secondary">
+        <span className="truncate text-sm font-medium text-secondary">
           {value || "Not available"}
         </span>
       </div>
@@ -103,10 +104,10 @@ const completion = Math.round(
 
   const sectionTitle = (title, subtitle) => (
     <div className="mb-5">
-      <h2 className="text-base font-bold text-text dark:text-text">
+      <h2 className="panel__title">
         {title}
       </h2>
-      <p className="mt-1 text-xs text-muted dark:text-muted">
+      <p className="mt-1 text-xs text-secondary">
         {subtitle}
       </p>
     </div>
@@ -117,54 +118,54 @@ const completion = Math.round(
       {/* Heading and completion */}
       <div className="flex flex-col justify-between gap-4 xl:flex-row xl:items-center">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-text dark:text-text">
+          <h1 className="page-title">
             My Profile
           </h1>
-          <p className="mt-1 text-sm text-muted dark:text-muted">
+          <p className="page-subtitle">
             Manage your personal information and account details.
           </p>
         </div>
 
-        <div className="flex items-center gap-3 rounded-xl border border-border bg-surface px-4 py-3 dark:border-slate-700 dark:bg-slate-900">
+        <div className="panel flex items-center gap-3 px-4 py-3">
           <div
-            className="flex h-12 w-12 items-center justify-center rounded-full border-4 border-accent/30 text-sm font-bold text-accent dark:border-blue-950 dark:text-blue-300"
+            className="flex h-12 w-12 items-center justify-center rounded-full text-xs font-bold text-accent"
             style={{
-              background: `conic-gradient(#2563eb ${completion}%, #e2e8f0 ${completion}%)`,
+              background: `conic-gradient(var(--color-accent) ${completion}%, var(--color-surface-elevated) ${completion}%)`,
             }}
           >
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-surface dark:bg-slate-900">
+            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-surface">
               {completion}%
             </span>
           </div>
           <div>
-            <p className="text-sm font-bold text-text dark:text-text">
+            <p className="text-sm font-bold text-text">
               Profile completion
             </p>
-            <p className="text-xs text-muted dark:text-muted">
-              {completion === 100 ? "Required fields complete" : "Complete required fields"}
+            <p className="text-xs text-secondary">
+              {requiredFieldsComplete ? "Required fields complete" : "Complete required fields"}
             </p>
           </div>
           {completion === 100 && (
-            <CheckCircle2 size={19} className="text-emerald-500" />
+            <CheckCircle2 size={19} className="text-success" />
           )}
         </div>
       </div>
 
       {/* Personal information */}
-      <section className="rounded-2xl border border-border bg-surface p-5 shadow-sm sm:p-6 dark:border-slate-700 dark:bg-slate-900">
+      <section className="panel p-5 sm:p-6">
         {sectionTitle("Personal Information", "Your name and contact details.")}
 
         <div className="grid gap-6 lg:grid-cols-[180px_minmax(0,1fr)]">
-          <div className="flex flex-col items-center border-b border-border/60 pb-5 lg:border-b-0 lg:border-r lg:pb-0 lg:pr-5 dark:border-slate-800">
+          <div className="flex flex-col items-center border-b border-border/60 pb-5 lg:border-b-0 lg:border-r lg:pb-0 lg:pr-5">
             <div className="relative">
-              <div className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-full bg-accent text-2xl font-bold text-text ring-4 ring-blue-50 dark:ring-slate-800">
+              <div className="avatar h-24 w-24 text-2xl">
                 {photo ? (
                   <img src={photo} alt="Profile" className="h-full w-full object-cover" />
                 ) : (
                   profile.name.split(" ").map((n) => n[0]).join("").slice(0, 2).toUpperCase() || "EX"
                 )}
               </div>
-              <label title="Upload profile photo" className="absolute bottom-0 right-0 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border-2 border-white bg-bg text-text dark:border-slate-900">
+              <label title="Upload profile photo" className="absolute bottom-0 right-0 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border-2 border-surface text-accent-text bg-accent transition-colors hover:bg-accent-strong">
                 <Camera size={16} />
                 <input
                   type="file"
@@ -174,24 +175,24 @@ const completion = Math.round(
                     const file = e.target.files?.[0];
                     if (!file) return;
                     if (file.size > 2 * 1024 * 1024) {
-                      setMessage("Profile photo must be smaller than 2 MB.");
+                      setMessage({ type: "error", text: "Profile photo must be smaller than 2 MB." });
                       e.target.value = "";
                       return;
                     }
                     setPhoto(URL.createObjectURL(file));
-                    setMessage("");
+                    setMessage(null);
                   }}
                 />
               </label>
             </div>
-            <p className="mt-3 text-sm font-semibold text-text dark:text-text">
+            <p className="mt-3 text-sm font-semibold text-text">
               {profile.name || "Your name"}
             </p>
-            <p className="mt-1 text-xs text-muted">
-              Administrator Â· {admin.id}
+            <p className="mt-1 text-center text-xs text-secondary">
+              Administrator · {admin.id}
             </p>
-            <p className="mt-3 text-center text-[11px] text-muted">
-              JPG, PNG or WEBP Â· Max 2 MB
+            <p className="mt-3 text-center text-2xs text-secondary">
+              JPG, PNG or WEBP · Max 2 MB
             </p>
           </div>
 
@@ -206,7 +207,7 @@ const completion = Math.round(
 
       {/* Organization and account */}
       <div className="grid gap-5 xl:grid-cols-2">
-        <section className="rounded-2xl border border-border bg-surface p-5 shadow-sm sm:p-6 dark:border-slate-700 dark:bg-slate-900">
+        <section className="panel p-5 sm:p-6">
           {sectionTitle("Organization Details", "Your official work information.")}
           <div className="space-y-4">
             {field("Organization", "organization", Building2, true)}
@@ -219,7 +220,7 @@ const completion = Math.round(
           </div>
         </section>
 
-        <section className="rounded-2xl border border-border bg-surface p-5 shadow-sm sm:p-6 dark:border-slate-700 dark:bg-slate-900">
+        <section className="panel p-5 sm:p-6">
           {sectionTitle("Account Information", "System-managed details that cannot be edited here.")}
           <div className="space-y-4">
             {readOnlyField("Administrator ID", admin.id, ShieldCheck)}
@@ -233,22 +234,22 @@ const completion = Math.round(
 
       {/* Feedback and actions */}
       {message && (
-        <p role="status" className="text-sm font-medium text-accent dark:text-blue-300">
-          {message}
+        <p role="status" className={`alert alert--${message.type}`}>
+          {message.text}
         </p>
       )}
 
-      <div className="flex flex-wrap justify-end gap-3 border-t border-border pt-4 dark:border-slate-700">
+      <div className="flex flex-wrap justify-end gap-3 border-t border-border/60 pt-4">
         <button
           type="button"
           onClick={cancelChanges}
-          className="flex items-center gap-2 rounded-lg border border-border bg-surface px-4 py-2.5 text-sm font-semibold text-secondary hover:bg-surface dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+          className="button button--outline"
         >
           <X size={16} /> Cancel
         </button>
         <button
           type="submit"
-          className="flex items-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-text shadow-sm hover:bg-accent-strong"
+          className="button button--primary"
         >
           <Save size={16} /> Save Changes
         </button>

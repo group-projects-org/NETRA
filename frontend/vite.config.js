@@ -4,6 +4,9 @@ import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  server: {
+    allowedHosts: ['histiocytic-kiley-unluxuriously.ngrok-free.dev']
+  },
   test: {
     environment: "jsdom",
     setupFiles: "./tests/setup.js",
@@ -13,5 +16,6 @@ export default defineConfig({
       include: ["src/**/*.{js,jsx}"],
       exclude: ["src/main.jsx"],
     },
+    
   },
 });

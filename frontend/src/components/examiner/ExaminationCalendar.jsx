@@ -1,26 +1,11 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { CalendarDays, ChevronLeft, ChevronRight, Clock, Plus, Trash2, X, MapPin } from "lucide-react";
+import { formatTime12Hr, toISODate } from "../common/dates";
+import describeError from "../common/describeError";
 
-const toISODate = (date) => {
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  const day = String(date.getDate()).padStart(2, "0");
-  return `${year}-${month}-${day}`;
-};
-
-const formatTime12Hr = (timeStr) => {
-  if (!timeStr) return "";
-  const [hours, minutes] = timeStr.split(":");
-  const h = Number(hours);
-  const ampm = h >= 12 ? "PM" : "AM";
-  const hour12 = h % 12 || 12;
-  return `${hour12}:${minutes} ${ampm}`;
-};
-
-export default function ExaminationCalendar({ officialEvents = [], loading = false, error = "", onFetchEventDetail }) {
+export default function ExaminationCalendar({ officialEvents = [], loading = false, error = "", onFetchEventDetail, reminders = [], onRemindersChange }) {
   const [month, setMonth] = useState(() => new Date());
   const [selectedDate, setSelectedDate] = useState(() => toISODate(new Date()));
-  const [personalEvents, setPersonalEvents] = useState([]);
   const [showForm, setShowForm] = useState(false);
   const [title, setTitle] = useState("");
 
@@ -28,17 +13,20 @@ export default function ExaminationCalendar({ officialEvents = [], loading = fal
   const [activeEventDetail, setActiveEventDetail] = useState(null);
   const [detailLoading, setDetailLoading] = useState(false);
   const [detailError, setDetailError] = useState("");
+  const latestDetailRequest = useRef(0);
 
-  // Automatically jump calendar month to the earliest upcoming official event if available
+  // Open on the next official event, unless the examiner has already picked a date or month.
+  const viewChosen = useRef(false);
   useEffect(() => {
-    if (officialEvents.length > 0) {
-      const firstDateStr = officialEvents[0].event_date;
-      if (firstDateStr) {
-        const [y, m] = firstDateStr.split("-").map(Number);
-        setMonth(new Date(y, m - 1, 1));
-        setSelectedDate(firstDateStr);
-      }
-    }
+    if (viewChosen.current) return;
+    const today = toISODate(new Date());
+    const nextDate = officialEvents.map((event) => event.event_date).filter((date) => date >= today).sort()[0];
+    if (!nextDate) return;
+
+    viewChosen.current = true;
+    const [y, m] = nextDate.split("-").map(Number);
+    setMonth(new Date(y, m - 1, 1));
+    setSelectedDate(nextDate);
   }, [officialEvents]);
 
   const allEvents = useMemo(() => {
@@ -53,8 +41,8 @@ export default function ExaminationCalendar({ officialEvents = [], loading = fal
       type: "exam",
       owner: "admin",
     }));
-    return [...mappedOfficial, ...personalEvents];
-  }, [officialEvents, personalEvents]);
+    return [...mappedOfficial, ...reminders];
+  }, [officialEvents, reminders]);
 
   const year = month.getFullYear();
   const monthIndex = month.getMonth();
@@ -76,19 +64,25 @@ export default function ExaminationCalendar({ officialEvents = [], loading = fal
 
   const selectedEvents = allEvents.filter((event) => event.date === selectedDate);
 
+  const closeEventDetail = () => {
+    latestDetailRequest.current += 1;
+    setActiveEventDetail(null);
+  };
+
   const changeMonth = (offset) => {
+    viewChosen.current = true;
     setMonth(new Date(year, monthIndex + offset, 1));
     setSelectedDate("");
     setShowForm(false);
-    setActiveEventDetail(null);
+    closeEventDetail();
   };
 
   const addReminder = (event) => {
     event.preventDefault();
     if (!title.trim() || !selectedDate) return;
 
-    setPersonalEvents((current) => [
-      ...current,
+    onRemindersChange([
+      ...reminders,
       {
         id: crypto.randomUUID(),
         title: title.trim(),
@@ -103,18 +97,21 @@ export default function ExaminationCalendar({ officialEvents = [], loading = fal
   };
 
   const removeReminder = (id) => {
-    setPersonalEvents((current) => current.filter((event) => event.id !== id));
+    onRemindersChange(reminders.filter((event) => event.id !== id));
   };
 
   const handleOpenOfficialEvent = async (eventItem) => {
-    if (eventItem.owner !== "admin" || !onFetchEventDetail) return;
+    if (!onFetchEventDetail) return;
+    const request = latestDetailRequest.current += 1;
+    // False once the examiner has closed this event or opened another one.
+    const isCurrent = () => request === latestDetailRequest.current;
     setDetailLoading(true);
     setDetailError("");
     setActiveEventDetail(eventItem);
 
     try {
       const fullDetails = await onFetchEventDetail(eventItem.rawId);
-      if (fullDetails) {
+      if (fullDetails && isCurrent()) {
         setActiveEventDetail({
           ...eventItem,
           title: fullDetails.title,
@@ -126,35 +123,35 @@ export default function ExaminationCalendar({ officialEvents = [], loading = fal
         });
       }
     } catch (err) {
-      setDetailError(err.message || "Unable to load event details.");
+      if (isCurrent()) setDetailError(describeError(err, "Unable to load event details."));
     } finally {
-      setDetailLoading(false);
+      if (isCurrent()) setDetailLoading(false);
     }
   };
 
   return (
     <>
-    <section className="overflow-hidden rounded-xl border border-border bg-surface shadow-[0_2px_10px_rgba(15,23,42,0.03)]">
-      <div className="flex items-center justify-between border-b border-border/60 px-5 py-4">
-        <div className="flex items-center gap-2.5">
-          <CalendarDays size={19} className="text-accent" />
-          <h2 className="text-[15px] font-semibold text-text">Examination Calendar</h2>
-        </div>
-        {loading && <span className="text-[11px] text-muted">Syncing...</span>}
+    <section className="panel overflow-hidden">
+      <div className="panel__header">
+        <h2 className="panel__title">
+          <CalendarDays size={18} />
+          Examination Calendar
+        </h2>
+        {loading && <span className="text-2xs text-secondary">Syncing...</span>}
       </div>
 
       <div className="p-4">
         {error && (
-          <p className="mb-3 rounded-lg bg-error/10 px-3 py-2 text-xs text-error">{error}</p>
+          <p className="alert alert--error mb-3 text-xs">{error}</p>
         )}
 
         <div className="mb-4 flex items-center justify-between">
           <h3 className="text-sm font-semibold text-text">{monthLabel}</h3>
           <div className="flex gap-1">
-            <button type="button" aria-label="Previous month" onClick={() => changeMonth(-1)} className="rounded-lg border border-border p-1.5 hover:bg-surface">
+            <button type="button" aria-label="Previous month" onClick={() => changeMonth(-1)} className="icon-button icon-button--outline">
               <ChevronLeft size={16} />
             </button>
-            <button type="button" aria-label="Next month" onClick={() => changeMonth(1)} className="rounded-lg border border-border p-1.5 hover:bg-surface">
+            <button type="button" aria-label="Next month" onClick={() => changeMonth(1)} className="icon-button icon-button--outline">
               <ChevronRight size={16} />
             </button>
           </div>
@@ -162,7 +159,7 @@ export default function ExaminationCalendar({ officialEvents = [], loading = fal
 
         <div className="grid grid-cols-7 gap-y-2">
           {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((day) => (
-            <div key={day} className="py-1 text-center text-[10px] font-medium text-muted">{day}</div>
+            <div key={day} className="py-1 text-center font-mono text-2xs font-medium text-secondary">{day}</div>
           ))}
 
           {days.map((day, index) => {
@@ -177,14 +174,15 @@ export default function ExaminationCalendar({ officialEvents = [], loading = fal
                 key={date}
                 type="button"
                 onClick={() => {
+                  viewChosen.current = true;
                   setSelectedDate(date);
                   setShowForm(false);
-                  setActiveEventDetail(null);
+                  closeEventDetail();
                 }}
-                className={`relative mx-auto flex h-8 w-8 items-center justify-center rounded-lg text-xs transition ${selected ? "bg-accent font-semibold text-text" : "text-secondary hover:bg-accent/10"}`}
+                className={`relative mx-auto flex h-8 w-8 items-center justify-center rounded-lg text-xs transition ${selected ? "bg-accent font-bold text-accent-text" : "text-secondary hover:bg-accent/10 hover:text-accent"}`}
               >
                 {day}
-                {hasEvents && <span className={`absolute bottom-1 h-1 w-1 rounded-full ${selected ? "bg-surface" : "bg-accent/100"}`} />}
+                {hasEvents && <span className={`absolute bottom-1 h-1 w-1 rounded-full ${selected ? "bg-accent-text" : "bg-accent"}`} />}
               </button>
             );
           })}
@@ -195,52 +193,54 @@ export default function ExaminationCalendar({ officialEvents = [], loading = fal
             <h4 className="text-xs font-semibold text-text">
               {selectedDate ? new Date(`${selectedDate}T12:00:00`).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : "Select a date"}
             </h4>
-            <button type="button" disabled={!selectedDate} onClick={() => setShowForm((current) => !current)} className="inline-flex items-center gap-1 text-[11px] font-semibold text-accent disabled:opacity-40">
+            <button type="button" disabled={!selectedDate} onClick={() => { viewChosen.current = true; setShowForm((current) => !current); }} className="link">
               <Plus size={13} /> Add reminder
             </button>
           </div>
 
           {showForm && (
             <form onSubmit={addReminder} className="mb-3 flex gap-2">
-              <input value={title} onChange={(event) => setTitle(event.target.value)} placeholder="Reminder title" maxLength={100} required className="h-9 min-w-0 flex-1 rounded-lg border border-border px-3 text-xs outline-none focus:border-blue-400" />
-              <button type="submit" className="rounded-lg bg-accent px-3 text-xs font-semibold text-text hover:bg-accent">Save</button>
+              <input value={title} onChange={(event) => setTitle(event.target.value)} placeholder="Reminder title" maxLength={100} required className="field min-w-0 flex-1 py-2 text-xs" />
+              <button type="submit" className="button button--primary button--sm">Save</button>
             </form>
           )}
 
           <div className="space-y-3">
-            {selectedEvents.map((event) => (
-              <div
+            {selectedEvents.map((event) => event.owner === "admin" ? (
+              <button
                 key={event.id}
+                type="button"
                 onClick={() => handleOpenOfficialEvent(event)}
-                className={`flex items-start gap-2.5 rounded-lg p-1.5 transition ${event.owner === "admin" ? "cursor-pointer hover:bg-surface" : ""}`}
+                className="flex w-full items-start gap-2.5 rounded-lg p-1.5 text-left hover:bg-accent/5"
               >
-                <span className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${event.type === "exam" ? "bg-accent" : event.type === "deadline" ? "bg-amber-500" : "bg-emerald-500"}`} />
+                <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-accent" />
+                <span className="min-w-0 flex-1">
+                  <span className="block text-xs font-medium text-text">{event.title}</span>
+                  <span className="mt-1 block text-2xs capitalize text-secondary">
+                    {`Official event${event.startTime ? ` · ${formatTime12Hr(event.startTime)}` : ""}`}
+                  </span>
+                </span>
+              </button>
+            ) : (
+              <div key={event.id} className="flex items-start gap-2.5 rounded-lg p-1.5">
+                <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-success" />
                 <div className="min-w-0 flex-1">
                   <p className="text-xs font-medium text-text">{event.title}</p>
-                  <p className="mt-1 text-[10px] capitalize text-muted">
-                    {event.owner === "admin"
-                      ? `Official event${event.startTime ? ` Â· ${formatTime12Hr(event.startTime)}` : ""}`
-                      : `${event.type} Â· Personal reminder`}
-                  </p>
+                  <p className="mt-1 text-2xs capitalize text-secondary">{event.type} · Personal reminder</p>
                 </div>
-                {event.owner === "examiner" && (
-                  <button
-                    type="button"
-                    aria-label="Delete reminder"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      removeReminder(event.id);
-                    }}
-                    className="rounded p-1 text-muted hover:bg-error/10 hover:text-error"
-                  >
-                    <Trash2 size={14} />
-                  </button>
-                )}
+                <button
+                  type="button"
+                  aria-label="Delete reminder"
+                  onClick={() => removeReminder(event.id)}
+                  className="icon-button icon-button--danger h-7 w-7"
+                >
+                  <Trash2 size={14} />
+                </button>
               </div>
             ))}
 
             {selectedEvents.length === 0 && (
-              <p className="rounded-lg bg-surface px-3 py-4 text-center text-xs text-muted">No events scheduled for this date.</p>
+              <p className="inset px-3 py-4 text-center text-xs text-secondary">No events scheduled for this date.</p>
             )}
           </div>
         </div>
@@ -248,36 +248,36 @@ export default function ExaminationCalendar({ officialEvents = [], loading = fal
     </section>
 
     {activeEventDetail && (
-      <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/50 p-4 backdrop-blur-[2px]" onClick={() => setActiveEventDetail(null)}>
-        <div role="dialog" aria-modal="true" aria-labelledby="event-detail-title" className="w-full max-w-lg overflow-hidden rounded-2xl border border-border bg-surface shadow-2xl" onClick={(event) => event.stopPropagation()}>
-          <div className="flex items-start justify-between border-b border-border/60 px-5 py-4 sm:px-6">
+      <div className="modal-overlay" onClick={closeEventDetail}>
+        <div role="dialog" aria-modal="true" aria-labelledby="event-detail-title" className="modal max-w-lg" onClick={(event) => event.stopPropagation()}>
+          <div className="modal__header">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wide text-accent">Official examination event</p>
-              <h3 id="event-detail-title" className="mt-1.5 pr-3 text-lg font-semibold leading-snug text-text">{activeEventDetail.title}</h3>
+              <p className="section-label">Official examination event</p>
+              <h3 id="event-detail-title" className="modal__title mt-1.5">{activeEventDetail.title}</h3>
             </div>
-            <button type="button" aria-label="Close event details" onClick={() => setActiveEventDetail(null)} className="rounded-lg p-1.5 text-muted transition hover:bg-surface-elevated hover:text-secondary">
+            <button type="button" aria-label="Close event details" onClick={closeEventDetail} className="icon-button">
               <X size={19} />
             </button>
           </div>
 
-          <div className="space-y-4 px-5 py-5 sm:px-6">
+          <div className="min-h-0 space-y-4 overflow-y-auto px-5 py-5 sm:px-6">
             {detailLoading ? (
-              <div className="py-8 text-center text-sm text-muted">Loading event details...</div>
+              <div className="py-8 text-center text-sm text-secondary">Loading event details...</div>
             ) : detailError ? (
-              <p className="rounded-lg bg-error/10 px-3 py-2.5 text-sm text-error">{detailError}</p>
+              <p className="alert alert--error">{detailError}</p>
             ) : (
               <>
                 <div className="grid gap-3 sm:grid-cols-2">
-                  <div className="rounded-xl bg-surface p-3.5">
-                    <div className="flex items-center gap-2 text-xs font-medium text-muted"><CalendarDays size={15} className="text-accent" /> Event date</div>
+                  <div className="inset p-3.5">
+                    <div className="eyebrow flex items-center gap-2"><CalendarDays size={15} className="text-accent" /> Event date</div>
                     <p className="mt-2 text-sm font-semibold text-text">{activeEventDetail.date ? new Date(`${activeEventDetail.date}T12:00:00`).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" }) : "Date not available"}</p>
                   </div>
-                  <div className="rounded-xl bg-surface p-3.5">
-                    <div className="flex items-center gap-2 text-xs font-medium text-muted"><Clock size={15} className="text-accent" /> Event time</div>
+                  <div className="inset p-3.5">
+                    <div className="eyebrow flex items-center gap-2"><Clock size={15} className="text-accent" /> Event time</div>
                     <p className="mt-2 text-sm font-semibold text-text">{activeEventDetail.startTime || activeEventDetail.endTime ? `${formatTime12Hr(activeEventDetail.startTime)} → ${formatTime12Hr(activeEventDetail.endTime)}` : "Time not available"}</p>
                   </div>
                 </div>
-                <div className="rounded-xl border border-accent/30 bg-accent p-4">
+                <div className="panel panel--accent p-4">
                   <div className="flex items-center gap-2 text-xs font-semibold text-accent"><MapPin size={15} /> Instructions / Venue</div>
                   <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-secondary">{activeEventDetail.message || "No additional instructions provided."}</p>
                 </div>
@@ -285,8 +285,8 @@ export default function ExaminationCalendar({ officialEvents = [], loading = fal
             )}
           </div>
 
-          <div className="flex justify-end border-t border-border/60 px-5 py-3.5 sm:px-6">
-            <button type="button" onClick={() => setActiveEventDetail(null)} className="rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-text transition hover:bg-accent">Close</button>
+          <div className="modal__footer">
+            <button type="button" onClick={closeEventDetail} className="button button--primary button--sm">Close</button>
           </div>
         </div>
       </div>

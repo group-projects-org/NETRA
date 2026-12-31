@@ -2,9 +2,17 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/NETRA-Logo-background.jpeg" />
+    <link rel="icon" type="image/jpeg" href="/NETRA-Logo-background.jpeg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>N.E.T.R.A.</title>
+    <script>
+      // Apply a saved dark theme before the page is drawn, so it doesn't flash light first.
+      try {
+        if (localStorage.getItem("netra_theme") === "dark") {
+          document.documentElement.classList.add("dark");
+        }
+      } catch {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

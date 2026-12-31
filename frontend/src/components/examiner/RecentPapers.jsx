@@ -21,9 +21,9 @@ export default function RecentPapers({
       />
 
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[850px] text-left">
+        <table className="data-table min-w-[850px]">
           <thead>
-            <tr className="border-b border-border/60 bg-accent text-[11px] text-muted">
+            <tr>
               {[
                 "Paper ID",
                 "Examination",
@@ -34,7 +34,7 @@ export default function RecentPapers({
                 "Last Updated",
                 "Actions",
               ].map((heading) => (
-                <th key={heading} className="px-4 py-3 font-medium">
+                <th key={heading}>
                   {heading}
                 </th>
               ))}
@@ -43,41 +43,39 @@ export default function RecentPapers({
 
           <tbody>
             {papers.slice(0, 5).map((paper) => (
-              <tr
-                key={paper.id}
-                className="border-b border-border/60 last:border-0 hover:bg-accent"
-              >
-                <td className="px-4 py-3 text-xs font-medium text-text">
+              <tr key={paper.id}>
+                <td className="font-medium text-text">
                   {paper.id}
                 </td>
-                <td className="max-w-[150px] px-4 py-3 text-xs text-secondary">
+                <td className="max-w-[150px]">
                   {paper.examination}
                 </td>
-                <td className="px-4 py-3 text-xs text-secondary">
+                <td>
                   {paper.subject}
                 </td>
-                <td className="px-4 py-3 text-xs text-secondary">
+                <td>
                   {paper.set}
                 </td>
-                <td className="px-4 py-3 text-xs text-secondary">
+                <td>
                   <div>{paper.date}</div>
-                  <div className="mt-0.5 text-[10px] text-muted">
-                    {paper.shift} â€¢ {paper.time}
+                  <div className="mt-0.5 text-2xs">
+                    {paper.shift} • {paper.time}
                   </div>
                 </td>
-                <td className="px-4 py-3">
+                <td>
                   <StatusBadge stage={paper.stage} />
                 </td>
-                <td className="px-4 py-3 text-xs text-muted">
+                <td>
                   <div>{paper.updated}</div>
-                  <div className="mt-0.5 text-[10px] text-muted">
+                  <div className="mt-0.5 text-2xs">
                     {paper.updatedTime}
                   </div>
                 </td>
-                <td className="px-4 py-3">
+                <td>
                   <button
                     onClick={() => openPaper(paper)}
-                    className="rounded-md p-1.5 text-muted hover:bg-surface-elevated hover:text-text"
+                    aria-label="Open paper"
+                    className="icon-button"
                   >
                     <MoreVertical size={17} />
                   </button>
