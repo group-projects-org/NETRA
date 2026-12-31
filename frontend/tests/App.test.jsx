@@ -6,7 +6,7 @@ describe("App Routes", () => {
   it("renders the Home route at /", () => {
     window.history.pushState({}, "Home", "/");
     render(<App />);
-    expect(screen.getByRole("heading", { name: /ensuring confidentiality/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /the question paper's journey/i })).toBeInTheDocument();
   });
 
   it("renders the Login route at /login", () => {

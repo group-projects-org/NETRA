@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter, useLocation } from "react-router-dom";
 import { describe, expect, it } from "vitest";
 import Home from "../../src/components/Home";
@@ -16,12 +16,13 @@ describe("Home", () => {
       </MemoryRouter>,
     );
 
-    expect(screen.getByRole("heading", { name: /ensuring confidentiality/i })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Features" })).toHaveAttribute("href", "/features");
-    expect(screen.getByRole("button", { name: /login/i })).toBeInTheDocument();
+    const header = screen.getByRole("banner");
+    expect(screen.getByRole("heading", { name: /the question paper's journey/i })).toBeInTheDocument();
+    expect(within(header).getByRole("link", { name: "Features" })).toHaveAttribute("href", "/features");
+    expect(within(header).getByRole("link", { name: /authorized login/i })).toHaveAttribute("href", "/login");
   });
 
-  it("navigates to login when the login button is selected", () => {
+  it("navigates to login when the login link is selected", () => {
     render(
       <MemoryRouter>
         <Home />
@@ -29,7 +30,8 @@ describe("Home", () => {
       </MemoryRouter>,
     );
 
-    fireEvent.click(screen.getByRole("button", { name: /login/i }));
+    const header = screen.getByRole("banner");
+    fireEvent.click(within(header).getByRole("link", { name: /authorized login/i }));
 
     expect(screen.getByText("/login")).toBeInTheDocument();
   });

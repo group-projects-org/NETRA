@@ -83,7 +83,7 @@ const initialNotifications = [
 function Card({ children, className = "" }) {
   return (
     <div
-      className={`rounded-xl border border-slate-200 bg-white shadow-[0_2px_10px_rgba(15,23,42,0.03)] ${className}`}
+      className={`rounded-xl border border-border bg-surface shadow-[0_2px_10px_rgba(15,23,42,0.03)] ${className}`}
     >
       {children}
     </div>
@@ -92,9 +92,9 @@ function Card({ children, className = "" }) {
 
 function SectionHeader({ icon: Icon, title }) {
   return (
-    <div className="flex items-center gap-2.5 border-b border-slate-100 px-5 py-4">
-      <Icon size={19} className="text-[#1d5b88]" />
-      <h2 className="text-[15px] font-semibold text-slate-900">
+    <div className="flex items-center gap-2.5 border-b border-border/60 px-5 py-4">
+      <Icon size={19} className="text-accent" />
+      <h2 className="text-[15px] font-semibold text-text">
         {title}
       </h2>
     </div>
@@ -103,20 +103,20 @@ function SectionHeader({ icon: Icon, title }) {
 
 function StatCard({ icon: Icon, count, title, subtitle }) {
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-[0_2px_10px_rgba(15,23,42,0.025)]">
-      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-50 text-blue-600">
+    <div className="rounded-xl border border-border bg-surface p-4 shadow-[0_2px_10px_rgba(15,23,42,0.025)]">
+      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-accent/10 text-accent">
         <Icon size={20} />
       </div>
 
-      <div className="mt-3 text-[28px] font-semibold leading-none text-slate-900">
+      <div className="mt-3 text-[28px] font-semibold leading-none text-text">
         {count}
       </div>
 
-      <div className="mt-2 text-sm font-semibold text-slate-900">
+      <div className="mt-2 text-sm font-semibold text-text">
         {title}
       </div>
 
-      <div className="mt-1 text-xs text-slate-500">
+      <div className="mt-1 text-xs text-muted">
         {subtitle}
       </div>
     </div>
@@ -371,14 +371,14 @@ export default function AdminDashboard() {
       {mobileSidebar && (
         <button aria-label="Close sidebar" onClick={() => setMobileSidebar(false)} className="fixed inset-0 z-40 bg-slate-950/40 lg:hidden" />
       )}
-      <aside className={`fixed inset-y-0 left-0 z-50 flex w-[248px] flex-col bg-[#071c2f] text-white transition-transform duration-200 lg:static lg:translate-x-0 ${mobileSidebar ? "translate-x-0" : "-translate-x-full"
+      <aside className={`fixed inset-y-0 left-0 z-50 flex w-[248px] flex-col bg-bg text-text transition-transform duration-200 lg:static lg:translate-x-0 ${mobileSidebar ? "translate-x-0" : "-translate-x-full"
         }`}
       >
         {/* Brand */}
         <div className="px-6 pb-6 pt-7">
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-[#16456b] shadow-lg">
-              <Shield size={24} className="text-[#8fc9e8]" />
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-accent shadow-lg">
+              <Shield size={24} className="text-accent" />
             </div>
 
             <div>
@@ -386,7 +386,7 @@ export default function AdminDashboard() {
                 N.E.T.R.A.
               </div>
 
-              <div className="mt-0.5 max-w-[145px] text-[9px] leading-3 text-slate-300">
+              <div className="mt-0.5 max-w-[145px] text-[9px] leading-3 text-secondary">
                 Nodal Encrypted Transmission
                 <br />
                 & Retrieval for Assessments
@@ -406,7 +406,7 @@ export default function AdminDashboard() {
           ].map((item) => {
             const Icon = item.icon;
             return (
-              <button key={item.id} onClick={() => navigate(item.id)} className={`mb-1 flex w-full items-center gap-3 rounded-lg px-4 py-3 text-sm transition ${view === item.id ? "bg-[#164e7b] text-white shadow-sm" : "text-slate-300 hover:bg-white/5 hover:text-white"
+              <button key={item.id} onClick={() => navigate(item.id)} className={`mb-1 flex w-full items-center gap-3 rounded-lg px-4 py-3 text-sm transition ${view === item.id ? "bg-bg text-text shadow-sm" : "text-secondary hover:bg-surface/5 hover:text-text"
                 }`}
               >
                 <Icon size={19} strokeWidth={1.8} />
@@ -415,15 +415,15 @@ export default function AdminDashboard() {
             );
           })}
 
-          <div className="my-5 h-px bg-white/10" />
+          <div className="my-5 h-px bg-surface/10" />
 
           <button onClick={() => navigate("profile")}
-            className="mb-1 flex w-full items-center gap-3 rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-white/5 hover:text-white">
+            className="mb-1 flex w-full items-center gap-3 rounded-lg px-4 py-3 text-sm text-secondary hover:bg-surface/5 hover:text-text">
             <Users size={19} />
             <span>Admin Profile</span>
           </button>
 
-          <button onClick={handleLogout} className="mt-1 flex w-full items-center gap-3 rounded-lg px-4 py-3 text-sm text-slate-300 transition hover:bg-white/5 hover:text-white">
+          <button onClick={handleLogout} className="mt-1 flex w-full items-center gap-3 rounded-lg px-4 py-3 text-sm text-secondary transition hover:bg-surface/5 hover:text-text">
             <LogOut size={19} strokeWidth={1.8} />
             <span>Logout</span>
           </button>
@@ -433,8 +433,8 @@ export default function AdminDashboard() {
           <div className="text-[12px] font-semibold tracking-[0.28em]">
             N.E.T.R.A.
           </div>
-          <div className="mt-1 text-[10px] text-slate-400">
-            Secure • Transparent • Trusted
+          <div className="mt-1 text-[10px] text-muted">
+            Secure â€¢ Transparent â€¢ Trusted
           </div>
         </div>
       </aside>
@@ -442,34 +442,34 @@ export default function AdminDashboard() {
   );
 
   const Header = () => (
-    <header className="flex h-[80px] shrink-0 items-center border-b border-slate-200 bg-white px-4 sm:px-6 lg:px-8">
-      <button onClick={() => setMobileSidebar(true)} className="mr-4 rounded-lg p-2 text-slate-600 hover:bg-slate-100 lg:hidden">
+    <header className="flex h-[80px] shrink-0 items-center border-b border-border bg-surface px-4 sm:px-6 lg:px-8">
+      <button onClick={() => setMobileSidebar(true)} className="mr-4 rounded-lg p-2 text-secondary hover:bg-surface-elevated lg:hidden">
         <Menu size={21} />
       </button>
 
       <div>
-        <h1 className="text-lg font-semibold text-slate-900">
+        <h1 className="text-lg font-semibold text-text">
           Admin Portal
         </h1>
 
-        <p className="text-xs text-slate-500">
+        <p className="text-xs text-muted">
           Examination Administration
         </p>
       </div>
 
       <div className="ml-auto flex items-center gap-3">
         <ThemeToggle />
-        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#3e6484] text-sm font-semibold text-white">
+        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-accent text-sm font-semibold text-text">
           AD
         </div>
 
         <div className="hidden sm:block">
-          <div className="text-sm font-semibold text-slate-900">
+          <div className="text-sm font-semibold text-text">
             {admin.name}
           </div>
 
-          <div className="text-xs text-slate-500">
-            {admin.role} • {admin.id}
+          <div className="text-xs text-muted">
+            {admin.role} â€¢ {admin.id}
           </div>
         </div>
       </div>
@@ -569,7 +569,7 @@ export default function AdminDashboard() {
         setNotifications((current) => [{
           id: notificationId,
           title: newEvent.title.trim(),
-          message: `${newEvent.message.trim() || "Event scheduled"} · ${dateLabel} · Recipients: ${recipientsLabel}`,
+          message: `${newEvent.message.trim() || "Event scheduled"} Â· ${dateLabel} Â· Recipients: ${recipientsLabel}`,
           time: "Just now",
         }, ...current]);
         setCalendarMonth(new Date(eventYear, eventMonth - 1, 1));
@@ -595,28 +595,28 @@ export default function AdminDashboard() {
 
     return (
       <div className="space-y-5">
-        <div className="flex flex-col gap-4 rounded-xl border border-[#dce8f2] bg-gradient-to-r from-white to-[#edf6fc] px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-4 rounded-xl border border-border bg-gradient-to-r from-white to-[#edf6fc] px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h1 className="text-2xl font-semibold tracking-tight text-[#071a3d]">Welcome back, {admin.name}</h1>
-            <p className="mt-1 text-sm text-slate-500">Manage examinations, schedules and examiner access securely through N.E.T.R.A.</p>
+            <h1 className="text-2xl font-semibold tracking-tight text-accent">Welcome back, {admin.name}</h1>
+            <p className="mt-1 text-sm text-muted">Manage examinations, schedules and examiner access securely through N.E.T.R.A.</p>
           </div>
-          <button onClick={openNotificationModal} className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-[#176bb0] px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#125b95]">
+          <button onClick={openNotificationModal} className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-accent px-4 py-3 text-sm font-semibold text-text shadow-sm transition hover:bg-accent">
             <Bell size={17} /> Send Notification
           </button>
         </div>
         <div className="grid items-start gap-5 xl:grid-cols-2">
           <div className="space-y-5">
             <Card className="overflow-hidden">
-              <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
+              <div className="flex items-center justify-between border-b border-border/60 px-5 py-4">
                 <div className="flex items-center gap-2.5">
-                  <CalendarDays size={19} className="text-[#1d5b88]" />
-                  <h2 className="text-[15px] font-semibold text-slate-900">Upcoming Examinations</h2>
+                  <CalendarDays size={19} className="text-accent" />
+                  <h2 className="text-[15px] font-semibold text-text">Upcoming Examinations</h2>
                 </div>
-                <button onClick={() => navigate("schedules")} className="text-xs font-semibold text-blue-700 hover:text-blue-900">View all <span aria-hidden="true">→</span></button>
+                <button onClick={() => navigate("schedules")} className="text-xs font-semibold text-accent hover:text-blue-900">View all <span aria-hidden="true">â†’</span></button>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[530px] text-left">
-                  <thead className="bg-slate-50 text-[10px] uppercase tracking-wide text-slate-500">
+                  <thead className="bg-surface text-[10px] uppercase tracking-wide text-muted">
                     <tr>
                       <th className="px-5 py-3 font-semibold">Examination title</th>
                       <th className="px-3 py-3 font-semibold">Date & time</th>
@@ -626,11 +626,11 @@ export default function AdminDashboard() {
                   </thead>
                   <tbody>
                     {schedules.slice(0, 4).map((schedule) => (
-                      <tr key={schedule.id} className="border-t border-slate-100">
-                        <td className="px-5 py-4 text-xs font-semibold text-slate-800">{schedule.examination}</td>
-                        <td className="px-3 py-4 text-xs text-slate-500">{schedule.date}<br />{schedule.time}</td>
-                        <td className="px-3 py-4 text-xs text-slate-500">{schedule.slot}<br />{schedule.duration}</td>
-                        <td className="px-4 py-4"><span className="rounded-md bg-blue-50 px-2.5 py-1.5 text-[10px] font-semibold text-blue-700">Scheduled</span></td>
+                      <tr key={schedule.id} className="border-t border-border/60">
+                        <td className="px-5 py-4 text-xs font-semibold text-text">{schedule.examination}</td>
+                        <td className="px-3 py-4 text-xs text-muted">{schedule.date}<br />{schedule.time}</td>
+                        <td className="px-3 py-4 text-xs text-muted">{schedule.slot}<br />{schedule.duration}</td>
+                        <td className="px-4 py-4"><span className="rounded-md bg-accent/10 px-2.5 py-1.5 text-[10px] font-semibold text-accent">Scheduled</span></td>
                       </tr>
                     ))}
                   </tbody>
@@ -639,67 +639,67 @@ export default function AdminDashboard() {
             </Card>
 
             <Card className="overflow-hidden">
-              <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
-                <div className="flex items-center gap-2.5"><Bell size={19} className="text-[#1d5b88]" /><h2 className="text-[15px] font-semibold text-slate-900">Recent Notifications</h2></div>
+              <div className="flex items-center justify-between border-b border-border/60 px-5 py-4">
+                <div className="flex items-center gap-2.5"><Bell size={19} className="text-accent" /><h2 className="text-[15px] font-semibold text-text">Recent Notifications</h2></div>
 
               </div>
               <div className="divide-y divide-slate-100">
                 {notifications.slice(0, 5).map((notification) => (
                   <div key={notification.id} className="flex gap-3 px-5 py-3.5">
-                    <span className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full bg-blue-600" />
+                    <span className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full bg-accent" />
                     <div className="min-w-0 flex-1">
-                      <div className="text-xs font-semibold text-slate-800">{notification.title}</div>
-                      <p className="mt-1 text-xs leading-5 text-slate-500">{notification.message}</p>
-                      <p className="mt-1.5 text-[10px] text-slate-400">{notification.time}</p>
+                      <div className="text-xs font-semibold text-text">{notification.title}</div>
+                      <p className="mt-1 text-xs leading-5 text-muted">{notification.message}</p>
+                      <p className="mt-1.5 text-[10px] text-muted">{notification.time}</p>
                     </div>
                   </div>
                 ))}
-                {!notifications.length && <p className="p-6 text-sm text-slate-500">No notifications yet.</p>}
+                {!notifications.length && <p className="p-6 text-sm text-muted">No notifications yet.</p>}
               </div>
             </Card>
           </div>
 
           <div className="space-y-5">
             <Card className="overflow-hidden">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-5 py-4">
-                <div className="flex items-center gap-2.5"><CalendarDays size={19} className="text-[#1d5b88]" /><h2 className="text-[15px] font-semibold text-slate-900">Calendar</h2></div>
-                <button onClick={() => { setEventError(""); setEventDepartment(""); setEventDepartmentExaminers([]); setEventSelectedExaminerIds([]); setNewEvent({ title: "", date: `${year}-${String(month + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`, startTime: "10:00", endTime: "13:00", audienceType: "ALL_EXAMINERS", message: "" }); setShowEventModal(true); }} className="inline-flex items-center gap-2 rounded-lg bg-[#176bb0] px-3.5 py-2.5 text-xs font-semibold text-white transition hover:bg-[#125b95]"><Plus size={15} /> Create Event</button>
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/60 px-5 py-4">
+                <div className="flex items-center gap-2.5"><CalendarDays size={19} className="text-accent" /><h2 className="text-[15px] font-semibold text-text">Calendar</h2></div>
+                <button onClick={() => { setEventError(""); setEventDepartment(""); setEventDepartmentExaminers([]); setEventSelectedExaminerIds([]); setNewEvent({ title: "", date: `${year}-${String(month + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`, startTime: "10:00", endTime: "13:00", audienceType: "ALL_EXAMINERS", message: "" }); setShowEventModal(true); }} className="inline-flex items-center gap-2 rounded-lg bg-accent px-3.5 py-2.5 text-xs font-semibold text-text transition hover:bg-accent"><Plus size={15} /> Create Event</button>
               </div>
               <div className="p-4 sm:p-5">
                 <div className="mb-4 flex flex-wrap items-center gap-2">
-                  <button onClick={() => setCalendarMonth(new Date(today.getFullYear(), today.getMonth(), 1))} className="rounded-lg border border-slate-200 px-3 py-2 text-xs font-medium text-slate-600 hover:bg-slate-50">Today</button>
-                  <div className="flex overflow-hidden rounded-lg border border-slate-200">
-                    <button aria-label="Previous month" onClick={() => setCalendarMonth(new Date(year, month - 1, 1))} className="px-3 py-2 text-slate-500 hover:bg-slate-50"><ChevronLeft size={15} /></button>
-                    <button aria-label="Next month" onClick={() => setCalendarMonth(new Date(year, month + 1, 1))} className="border-l border-slate-200 px-3 py-2 text-slate-500 hover:bg-slate-50"><ChevronRight size={15} /></button>
+                  <button onClick={() => setCalendarMonth(new Date(today.getFullYear(), today.getMonth(), 1))} className="rounded-lg border border-border px-3 py-2 text-xs font-medium text-secondary hover:bg-surface">Today</button>
+                  <div className="flex overflow-hidden rounded-lg border border-border">
+                    <button aria-label="Previous month" onClick={() => setCalendarMonth(new Date(year, month - 1, 1))} className="px-3 py-2 text-muted hover:bg-surface"><ChevronLeft size={15} /></button>
+                    <button aria-label="Next month" onClick={() => setCalendarMonth(new Date(year, month + 1, 1))} className="border-l border-border px-3 py-2 text-muted hover:bg-surface"><ChevronRight size={15} /></button>
                   </div>
-                  <h3 className="ml-1 text-sm font-semibold text-slate-900">{monthName} {year}</h3>
+                  <h3 className="ml-1 text-sm font-semibold text-text">{monthName} {year}</h3>
                 </div>
-                <div className="grid grid-cols-7 overflow-hidden rounded-lg border border-slate-200">
-                  {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((day) => <div key={day} className="border-b border-r border-slate-200 bg-slate-50 py-2 text-center text-[10px] font-semibold text-slate-500 last:border-r-0">{day}</div>)}
+                <div className="grid grid-cols-7 overflow-hidden rounded-lg border border-border">
+                  {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((day) => <div key={day} className="border-b border-r border-border bg-surface py-2 text-center text-[10px] font-semibold text-muted last:border-r-0">{day}</div>)}
                   {Array.from({ length: firstDay + daysInMonth }, (_, i) => {
                     const day = i < firstDay ? null : i - firstDay + 1;
                     const dayEvents = calendarEvents.filter((event) => event.day === day && (event.month ?? 9) === month && (event.year ?? 2026) === year);
                     const isToday = day === today.getDate() && month === today.getMonth() && year === today.getFullYear();
-                    return <div key={i} className={`min-h-[58px] border-b border-r border-slate-100 p-1 sm:min-h-[66px] ${day ? "bg-white" : "bg-slate-50/50"}`}>
-                      {day && <><div className={`mb-1 flex h-5 w-5 items-center justify-center rounded-full text-[10px] ${isToday ? "bg-[#176bb0] font-bold text-white" : "text-slate-600"}`}>{day}</div><div className="space-y-1">{dayEvents.slice(0, 2).map((event) => <button key={event.id} title={`${event.title} · ${event.time || ""} · ${event.recipients || ""}`} onClick={() => setEventMessage(`Selected event: ${event.title}. Event editing is not available yet.`)} className="block w-full truncate rounded border-l-2 border-[#1d5b88] bg-[#edf4fa] px-1 py-1 text-left text-[9px] font-medium leading-tight text-[#183d5b]">{event.title}</button>)}{dayEvents.length > 2 && <span className="text-[9px] text-slate-500">+{dayEvents.length - 2} more</span>}</div></>}
+                    return <div key={i} className={`min-h-[58px] border-b border-r border-border/60 p-1 sm:min-h-[66px] ${day ? "bg-surface" : "bg-surface/50"}`}>
+                      {day && <><div className={`mb-1 flex h-5 w-5 items-center justify-center rounded-full text-[10px] ${isToday ? "bg-accent font-bold text-text" : "text-secondary"}`}>{day}</div><div className="space-y-1">{dayEvents.slice(0, 2).map((event) => <button key={event.id} title={`${event.title} Â· ${event.time || ""} Â· ${event.recipients || ""}`} onClick={() => setEventMessage(`Selected event: ${event.title}. Event editing is not available yet.`)} className="block w-full truncate rounded border-l-2 border-border bg-accent px-1 py-1 text-left text-[9px] font-medium leading-tight text-accent">{event.title}</button>)}{dayEvents.length > 2 && <span className="text-[9px] text-muted">+{dayEvents.length - 2} more</span>}</div></>}
                     </div>;
                   })}
                 </div>
-                <div className="mt-3 flex items-center gap-2 text-[10px] text-slate-500"><span className="h-2 w-2 rounded-sm bg-[#1d5b88]" /> Scheduled event <span className="ml-3 h-2 w-2 rounded-full bg-[#176bb0]" /> Today</div>
+                <div className="mt-3 flex items-center gap-2 text-[10px] text-muted"><span className="h-2 w-2 rounded-sm bg-accent" /> Scheduled event <span className="ml-3 h-2 w-2 rounded-full bg-accent" /> Today</div>
               </div>
             </Card>
 
             <Card className="overflow-hidden">
-              <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
-                <div className="flex items-center gap-2.5"><CalendarDays size={19} className="text-[#1d5b88]" /><h2 className="text-[15px] font-semibold text-slate-900">Upcoming Events</h2></div>
-                <button onClick={() => navigate("calendar")} className="text-xs font-semibold text-blue-700 hover:text-blue-900">View all <span aria-hidden="true">→</span></button>
+              <div className="flex items-center justify-between border-b border-border/60 px-5 py-4">
+                <div className="flex items-center gap-2.5"><CalendarDays size={19} className="text-accent" /><h2 className="text-[15px] font-semibold text-text">Upcoming Events</h2></div>
+                <button onClick={() => navigate("calendar")} className="text-xs font-semibold text-accent hover:text-blue-900">View all <span aria-hidden="true">â†’</span></button>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[450px] text-left">
-                  <thead className="bg-slate-50 text-[10px] uppercase tracking-wide text-slate-500"><tr><th className="px-4 py-3 font-semibold">Event title</th><th className="px-3 py-3 font-semibold">Date & time</th><th className="px-3 py-3 font-semibold">Recipients</th><th className="px-3 py-3 font-semibold">Status</th></tr></thead>
+                  <thead className="bg-surface text-[10px] uppercase tracking-wide text-muted"><tr><th className="px-4 py-3 font-semibold">Event title</th><th className="px-3 py-3 font-semibold">Date & time</th><th className="px-3 py-3 font-semibold">Recipients</th><th className="px-3 py-3 font-semibold">Status</th></tr></thead>
                   <tbody>
-                    {upcomingEvents.map((event) => <tr key={event.id} className="border-t border-slate-100"><td className="px-4 py-3 text-[11px] font-semibold text-slate-800">{event.title}</td><td className="px-3 py-3 text-[10px] text-slate-500">{String(event.day).padStart(2, "0")} {new Date(event.year ?? year, event.month ?? month, 1).toLocaleString("en-US", { month: "short", year: "numeric" })}<br />{event.time || "Time not set"}</td><td className="px-3 py-3 text-[10px] text-slate-500">{event.recipients || "All Examiners"}</td><td className="px-3 py-3"><span className="rounded-md bg-blue-50 px-2 py-1 text-[10px] font-semibold text-blue-700">Scheduled</span></td></tr>)}
-                    {!upcomingEvents.length && <tr><td colSpan="4" className="px-4 py-6 text-center text-xs text-slate-500">No upcoming events.</td></tr>}
+                    {upcomingEvents.map((event) => <tr key={event.id} className="border-t border-border/60"><td className="px-4 py-3 text-[11px] font-semibold text-text">{event.title}</td><td className="px-3 py-3 text-[10px] text-muted">{String(event.day).padStart(2, "0")} {new Date(event.year ?? year, event.month ?? month, 1).toLocaleString("en-US", { month: "short", year: "numeric" })}<br />{event.time || "Time not set"}</td><td className="px-3 py-3 text-[10px] text-muted">{event.recipients || "All Examiners"}</td><td className="px-3 py-3"><span className="rounded-md bg-accent/10 px-2 py-1 text-[10px] font-semibold text-accent">Scheduled</span></td></tr>)}
+                    {!upcomingEvents.length && <tr><td colSpan="4" className="px-4 py-6 text-center text-xs text-muted">No upcoming events.</td></tr>}
                   </tbody>
                 </table>
               </div>
@@ -707,7 +707,7 @@ export default function AdminDashboard() {
           </div>
         </div>
 
-        {eventMessage && <p role="status" className="text-xs text-emerald-700">{eventMessage}</p>}
+        {eventMessage && <p role="status" className="text-xs text-success">{eventMessage}</p>}
 
         {showNotificationModal && (
           <div
@@ -718,82 +718,82 @@ export default function AdminDashboard() {
               }
             }}
           >
-            <form onSubmit={handleSendNotification} className="my-auto flex max-h-[92vh] w-full max-w-[1050px] flex-col overflow-hidden rounded-2xl bg-white shadow-2xl">
-              <div className="flex shrink-0 items-center justify-between border-b border-slate-100 px-6 py-4 sm:px-7">
+            <form onSubmit={handleSendNotification} className="my-auto flex max-h-[92vh] w-full max-w-[1050px] flex-col overflow-hidden rounded-2xl bg-surface shadow-2xl">
+              <div className="flex shrink-0 items-center justify-between border-b border-border/60 px-6 py-4 sm:px-7">
                 <div>
-                  <h2 className="text-lg font-semibold text-slate-900">Create Notification</h2>
-                  <p className="mt-1 text-xs text-slate-500">Compose a message and choose the examiners who should receive it.</p>
+                  <h2 className="text-lg font-semibold text-text">Create Notification</h2>
+                  <p className="mt-1 text-xs text-muted">Compose a message and choose the examiners who should receive it.</p>
                 </div>
-                <button type="button" disabled={sendingNotification} onClick={() => setShowNotificationModal(false)} className="rounded-lg p-2 text-slate-500 transition hover:bg-slate-100 disabled:opacity-50" aria-label="Close notification modal">
+                <button type="button" disabled={sendingNotification} onClick={() => setShowNotificationModal(false)} className="rounded-lg p-2 text-muted transition hover:bg-surface-elevated disabled:opacity-50" aria-label="Close notification modal">
                   <X size={19} />
                 </button>
               </div>
 
               <div className="grid min-h-0 flex-1 grid-cols-1 overflow-y-auto md:grid-cols-[0.9fr_1.1fr]">
                 {/* Left panel: notification content */}
-                <section className="space-y-4 border-b border-slate-100 p-5 sm:p-6 md:border-b-0 md:border-r">
+                <section className="space-y-4 border-b border-border/60 p-5 sm:p-6 md:border-b-0 md:border-r">
                   <div>
-                    <h3 className="text-sm font-semibold text-slate-900">Notification Details</h3>
-                    <p className="mt-1 text-xs text-slate-500">Write the title and message for your examiners.</p>
+                    <h3 className="text-sm font-semibold text-text">Notification Details</h3>
+                    <p className="mt-1 text-xs text-muted">Write the title and message for your examiners.</p>
                   </div>
 
                   <label className="block">
-                    <span className="mb-1.5 block text-xs font-semibold text-slate-700">Notification Title <span className="text-red-500">*</span></span>
+                    <span className="mb-1.5 block text-xs font-semibold text-secondary">Notification Title <span className="text-error">*</span></span>
                     <input
                       required
                       maxLength={255}
                       value={notificationTitle}
                       onChange={(event) => setNotificationTitle(event.target.value)}
                       placeholder="e.g. Important Examination Update"
-                      className="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm outline-none transition placeholder:text-slate-400 focus:border-[#1d5b88] focus:ring-2 focus:ring-blue-100"
+                      className="w-full rounded-lg border border-border px-3 py-2.5 text-sm outline-none transition placeholder:text-muted focus:border-border focus:ring-2 focus:ring-blue-100"
                     />
                   </label>
 
                   <label className="block">
-                    <span className="mb-1.5 block text-xs font-semibold text-slate-700">Message <span className="text-red-500">*</span></span>
+                    <span className="mb-1.5 block text-xs font-semibold text-secondary">Message <span className="text-error">*</span></span>
                     <textarea
                       required
                       rows={8}
                       value={notificationMessage}
                       onChange={(event) => setNotificationMessage(event.target.value)}
                       placeholder="Write your notification message here..."
-                      className="w-full resize-y rounded-lg border border-slate-200 px-3 py-3 text-sm leading-6 outline-none transition placeholder:text-slate-400 focus:border-[#1d5b88] focus:ring-2 focus:ring-blue-100"
+                      className="w-full resize-y rounded-lg border border-border px-3 py-3 text-sm leading-6 outline-none transition placeholder:text-muted focus:border-border focus:ring-2 focus:ring-blue-100"
                     />
                   </label>
 
-                  <div className="rounded-xl border border-[#dce8f2] bg-[#f6faff] p-4">
-                    <div className="mb-2 flex items-center gap-2 text-xs font-semibold text-[#1d5b88]"><Bell size={15} /> Preview</div>
-                    <p className="break-words text-sm font-semibold text-slate-800">{notificationTitle.trim() || "Notification title will appear here"}</p>
-                    <p className="mt-1 whitespace-pre-wrap break-words text-xs leading-5 text-slate-600">{notificationMessage.trim() || "Your notification message preview will appear here."}</p>
+                  <div className="rounded-xl border border-border bg-accent p-4">
+                    <div className="mb-2 flex items-center gap-2 text-xs font-semibold text-accent"><Bell size={15} /> Preview</div>
+                    <p className="break-words text-sm font-semibold text-text">{notificationTitle.trim() || "Notification title will appear here"}</p>
+                    <p className="mt-1 whitespace-pre-wrap break-words text-xs leading-5 text-secondary">{notificationMessage.trim() || "Your notification message preview will appear here."}</p>
                   </div>
                 </section>
 
                 {/* Right panel: recipient selection */}
                 <section className="flex min-h-[360px] flex-col p-5 sm:p-6">
                   <div>
-                    <h3 className="text-sm font-semibold text-slate-900">Select Recipients</h3>
-                    <p className="mt-1 text-xs text-slate-500">Choose who should receive this notification.</p>
+                    <h3 className="text-sm font-semibold text-text">Select Recipients</h3>
+                    <p className="mt-1 text-xs text-muted">Choose who should receive this notification.</p>
                   </div>
 
                   <label className="mt-4 block">
-                    <span className="mb-1.5 block text-xs font-semibold text-slate-700">Notify Recipients <span className="text-red-500">*</span></span>
-                    <select value={notificationAudienceType} onChange={handleNotificationAudienceChange} className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-700 outline-none transition focus:border-[#1d5b88] focus:ring-2 focus:ring-blue-100">
+                    <span className="mb-1.5 block text-xs font-semibold text-secondary">Notify Recipients <span className="text-error">*</span></span>
+                    <select value={notificationAudienceType} onChange={handleNotificationAudienceChange} className="w-full rounded-lg border border-border bg-surface px-3 py-2.5 text-sm text-secondary outline-none transition focus:border-border focus:ring-2 focus:ring-blue-100">
                       <option value="ALL_EXAMINERS">All Examiners</option>
                       <option value="DEPARTMENT_WISE">Department Wise</option>
                     </select>
                   </label>
 
                   {notificationAudienceType === "ALL_EXAMINERS" ? (
-                    <div className="mt-5 flex flex-1 flex-col items-center justify-center rounded-xl border border-slate-200 bg-slate-50 px-4 py-8 text-center">
-                      <Bell size={24} className="mb-3 text-[#176bb0]" />
-                      <p className="text-sm font-semibold text-slate-800">All Examiners</p>
-                      <p className="mt-1 text-xs text-slate-500">This notification will be sent to all active examiners.</p>
+                    <div className="mt-5 flex flex-1 flex-col items-center justify-center rounded-xl border border-border bg-surface px-4 py-8 text-center">
+                      <Bell size={24} className="mb-3 text-accent" />
+                      <p className="text-sm font-semibold text-text">All Examiners</p>
+                      <p className="mt-1 text-xs text-muted">This notification will be sent to all active examiners.</p>
                     </div>
                   ) : (
                     <>
                       <label className="mt-4 block">
-                        <span className="mb-1.5 block text-xs font-semibold text-slate-700">Department <span className="text-red-500">*</span></span>
-                        <select value={selectedDepartment} onChange={handleDepartmentChange} className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-700 outline-none transition focus:border-[#1d5b88] focus:ring-2 focus:ring-blue-100">
+                        <span className="mb-1.5 block text-xs font-semibold text-secondary">Department <span className="text-error">*</span></span>
+                        <select value={selectedDepartment} onChange={handleDepartmentChange} className="w-full rounded-lg border border-border bg-surface px-3 py-2.5 text-sm text-secondary outline-none transition focus:border-border focus:ring-2 focus:ring-blue-100">
                           <option value="">Select department</option>
                           {DEPARTMENTS.map((department) => <option key={department} value={department}>{department}</option>)}
                         </select>
@@ -801,35 +801,35 @@ export default function AdminDashboard() {
 
                       <div className="mt-5 flex items-center justify-between gap-3">
                         <div>
-                          <h4 className="text-xs font-semibold text-slate-800">Available Examiners</h4>
-                          <p className="mt-0.5 text-[11px] text-slate-500">{departmentExaminers.length} examiner{departmentExaminers.length === 1 ? "" : "s"} found</p>
+                          <h4 className="text-xs font-semibold text-text">Available Examiners</h4>
+                          <p className="mt-0.5 text-[11px] text-muted">{departmentExaminers.length} examiner{departmentExaminers.length === 1 ? "" : "s"} found</p>
                         </div>
                         {departmentExaminers.length > 0 && (
-                          <button type="button" onClick={toggleSelectAllExaminers} className="text-xs font-semibold text-[#176bb0] hover:text-[#125b95]">
+                          <button type="button" onClick={toggleSelectAllExaminers} className="text-xs font-semibold text-accent hover:text-accent">
                             {departmentExaminers.every((examiner) => selectedExaminerIds.includes(Number(examiner.id))) ? "Deselect All" : "Select All"}
                           </button>
                         )}
                       </div>
 
-                      <div className="mt-3 min-h-[190px] flex-1 overflow-y-auto rounded-xl border border-slate-200">
+                      <div className="mt-3 min-h-[190px] flex-1 overflow-y-auto rounded-xl border border-border">
                         {loadingExaminers ? (
-                          <div className="flex h-full min-h-[190px] items-center justify-center gap-2 text-xs text-slate-500"><Loader2 size={17} className="animate-spin" /> Loading examiners...</div>
+                          <div className="flex h-full min-h-[190px] items-center justify-center gap-2 text-xs text-muted"><Loader2 size={17} className="animate-spin" /> Loading examiners...</div>
                         ) : !selectedDepartment ? (
-                          <div className="flex h-full min-h-[190px] flex-col items-center justify-center px-4 text-center text-slate-400"><Search size={22} className="mb-2" /><p className="text-xs">Select a department to view examiners.</p></div>
+                          <div className="flex h-full min-h-[190px] flex-col items-center justify-center px-4 text-center text-muted"><Search size={22} className="mb-2" /><p className="text-xs">Select a department to view examiners.</p></div>
                         ) : departmentExaminers.length === 0 ? (
-                          <div className="flex h-full min-h-[190px] items-center justify-center px-4 text-center text-xs text-slate-500">No active examiners found in this department.</div>
+                          <div className="flex h-full min-h-[190px] items-center justify-center px-4 text-center text-xs text-muted">No active examiners found in this department.</div>
                         ) : (
                           <div className="divide-y divide-slate-100">
                             {departmentExaminers.map((examiner) => {
                               const examinerDbId = Number(examiner.id);
                               const isSelected = selectedExaminerIds.includes(examinerDbId);
                               return (
-                                <label key={examiner.id} className="flex cursor-pointer items-start gap-3 px-4 py-3.5 transition hover:bg-slate-50">
-                                  <input type="checkbox" checked={isSelected} onChange={() => toggleExaminerSelection(examinerDbId)} className="mt-0.5 h-4 w-4 rounded border-slate-300 accent-[#176bb0]" />
+                                <label key={examiner.id} className="flex cursor-pointer items-start gap-3 px-4 py-3.5 transition hover:bg-surface">
+                                  <input type="checkbox" checked={isSelected} onChange={() => toggleExaminerSelection(examinerDbId)} className="mt-0.5 h-4 w-4 rounded border-border accent-[#176bb0]" />
                                   <span className="min-w-0 flex-1">
-                                    <span className="block truncate text-xs font-semibold text-slate-800">{examiner.full_name || examiner.name || "Unnamed examiner"}</span>
-                                    <span className="mt-1 block text-[11px] text-slate-500">{examiner.examiner_id || examiner.examinerId || ""}</span>
-                                    <span className="mt-0.5 block break-all text-[11px] text-slate-500">{examiner.email || ""}</span>
+                                    <span className="block truncate text-xs font-semibold text-text">{examiner.full_name || examiner.name || "Unnamed examiner"}</span>
+                                    <span className="mt-1 block text-[11px] text-muted">{examiner.examiner_id || examiner.examinerId || ""}</span>
+                                    <span className="mt-0.5 block break-all text-[11px] text-muted">{examiner.email || ""}</span>
                                   </span>
                                 </label>
                               );
@@ -838,9 +838,9 @@ export default function AdminDashboard() {
                         )}
                       </div>
 
-                      <div className="mt-3 flex items-center justify-between rounded-lg bg-slate-50 px-3 py-2.5">
-                        <span className="text-xs text-slate-600">Selected recipients</span>
-                        <span className="text-xs font-semibold text-slate-900">{selectedExaminerIds.length}</span>
+                      <div className="mt-3 flex items-center justify-between rounded-lg bg-surface px-3 py-2.5">
+                        <span className="text-xs text-secondary">Selected recipients</span>
+                        <span className="text-xs font-semibold text-text">{selectedExaminerIds.length}</span>
                       </div>
                     </>
                   )}
@@ -848,16 +848,16 @@ export default function AdminDashboard() {
               </div>
 
               {(notificationError || notificationSuccess) && (
-                <div className={`mx-5 mb-3 rounded-lg px-3 py-2.5 text-xs sm:mx-6 ${notificationError ? "bg-red-50 text-red-700" : "bg-emerald-50 text-emerald-700"}`} role="status">
+                <div className={`mx-5 mb-3 rounded-lg px-3 py-2.5 text-xs sm:mx-6 ${notificationError ? "bg-error/10 text-red-700" : "bg-success/10 text-success"}`} role="status">
                   {notificationError || notificationSuccess}
                 </div>
               )}
 
-              <div className="flex shrink-0 flex-col-reverse gap-2 border-t border-slate-100 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-               <p className="text-[11px] text-slate-500">{notificationAudienceType === "ALL_EXAMINERS" ? "All active examiners will receive this notification." : `${selectedExaminerIds.length} examiners selected.`}</p>
+              <div className="flex shrink-0 flex-col-reverse gap-2 border-t border-border/60 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+               <p className="text-[11px] text-muted">{notificationAudienceType === "ALL_EXAMINERS" ? "All active examiners will receive this notification." : `${selectedExaminerIds.length} examiners selected.`}</p>
                 <div className="flex justify-end gap-2">
-                  <button type="button" disabled={sendingNotification} onClick={() => setShowNotificationModal(false)} className="rounded-lg border border-slate-200 px-4 py-2.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-50 disabled:opacity-50">Cancel</button>
-                 <button type="submit" disabled={sendingNotification || loadingExaminers || !notificationTitle.trim() || !notificationMessage.trim() || (notificationAudienceType === "DEPARTMENT_WISE" && selectedExaminerIds.length === 0)} className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#176bb0] px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-[#125b95] disabled:cursor-not-allowed disabled:opacity-50">
+                  <button type="button" disabled={sendingNotification} onClick={() => setShowNotificationModal(false)} className="rounded-lg border border-border px-4 py-2.5 text-xs font-semibold text-secondary transition hover:bg-surface disabled:opacity-50">Cancel</button>
+                 <button type="submit" disabled={sendingNotification || loadingExaminers || !notificationTitle.trim() || !notificationMessage.trim() || (notificationAudienceType === "DEPARTMENT_WISE" && selectedExaminerIds.length === 0)} className="inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-xs font-semibold text-text transition hover:bg-accent disabled:cursor-not-allowed disabled:opacity-50">
                     {sendingNotification ? <Loader2 size={15} className="animate-spin" /> : <Send size={15} />}
                     {sendingNotification ? "Sending..." : "Send Notification"}
                  </button>
@@ -869,49 +869,49 @@ export default function AdminDashboard() {
 
         {showEventModal && (
           <div className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-slate-950/50 p-4" onMouseDown={(e) => { if (e.target === e.currentTarget && !creatingEvent) setShowEventModal(false); }}>
-            <form onSubmit={createEvent} className="my-8 w-full max-w-2xl rounded-2xl bg-white shadow-2xl">
-              <div className="flex items-center justify-between border-b border-slate-100 px-6 py-4">
+            <form onSubmit={createEvent} className="my-8 w-full max-w-2xl rounded-2xl bg-surface shadow-2xl">
+              <div className="flex items-center justify-between border-b border-border/60 px-6 py-4">
                 <div>
-                  <h2 className="text-lg font-semibold text-slate-900">Create examination event</h2>
-                  <p className="mt-1 text-xs text-slate-500">Schedule an event and notify the selected examiners.</p>
+                  <h2 className="text-lg font-semibold text-text">Create examination event</h2>
+                  <p className="mt-1 text-xs text-muted">Schedule an event and notify the selected examiners.</p>
                 </div>
-                <button type="button" disabled={creatingEvent} onClick={() => setShowEventModal(false)} className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 disabled:opacity-50" aria-label="Close"><X size={18} /></button>
+                <button type="button" disabled={creatingEvent} onClick={() => setShowEventModal(false)} className="rounded-lg p-2 text-muted hover:bg-surface-elevated disabled:opacity-50" aria-label="Close"><X size={18} /></button>
               </div>
 
               <div className="space-y-4 px-6 py-5">
                 <label className="block">
-                  <span className="mb-1.5 block text-xs font-semibold text-slate-700">Event title *</span>
-                  <input required value={newEvent.title} onChange={(e) => setNewEvent({ ...newEvent, title: e.target.value })} placeholder="e.g. Centre Allocation Deadline" className="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-[#1d5b88] focus:ring-2 focus:ring-blue-100" />
+                  <span className="mb-1.5 block text-xs font-semibold text-secondary">Event title *</span>
+                  <input required value={newEvent.title} onChange={(e) => setNewEvent({ ...newEvent, title: e.target.value })} placeholder="e.g. Centre Allocation Deadline" className="w-full rounded-lg border border-border px-3 py-2.5 text-sm outline-none focus:border-border focus:ring-2 focus:ring-blue-100" />
                 </label>
 
                 <div className="grid gap-4 sm:grid-cols-3">
                   <label className="block">
-                    <span className="mb-1.5 block text-xs font-semibold text-slate-700">Date *</span>
-                    <input required type="date" value={newEvent.date} onChange={(e) => setNewEvent({ ...newEvent, date: e.target.value })} className="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-[#1d5b88]" />
+                    <span className="mb-1.5 block text-xs font-semibold text-secondary">Date *</span>
+                    <input required type="date" value={newEvent.date} onChange={(e) => setNewEvent({ ...newEvent, date: e.target.value })} className="w-full rounded-lg border border-border px-3 py-2.5 text-sm outline-none focus:border-border" />
                   </label>
                   <label className="block">
-                    <span className="mb-1.5 block text-xs font-semibold text-slate-700">Start time *</span>
-                    <input required type="time" value={newEvent.startTime} onChange={(e) => setNewEvent({ ...newEvent, startTime: e.target.value })} className="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-[#1d5b88]" />
+                    <span className="mb-1.5 block text-xs font-semibold text-secondary">Start time *</span>
+                    <input required type="time" value={newEvent.startTime} onChange={(e) => setNewEvent({ ...newEvent, startTime: e.target.value })} className="w-full rounded-lg border border-border px-3 py-2.5 text-sm outline-none focus:border-border" />
                   </label>
                   <label className="block">
-                    <span className="mb-1.5 block text-xs font-semibold text-slate-700">End time *</span>
-                    <input required type="time" value={newEvent.endTime} min={newEvent.startTime} onChange={(e) => setNewEvent({ ...newEvent, endTime: e.target.value })} className="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-[#1d5b88]" />
+                    <span className="mb-1.5 block text-xs font-semibold text-secondary">End time *</span>
+                    <input required type="time" value={newEvent.endTime} min={newEvent.startTime} onChange={(e) => setNewEvent({ ...newEvent, endTime: e.target.value })} className="w-full rounded-lg border border-border px-3 py-2.5 text-sm outline-none focus:border-border" />
                   </label>
                 </div>
 
                 <label className="block">
-                  <span className="mb-1.5 block text-xs font-semibold text-slate-700">Notify recipients *</span>
-                  <select value={newEvent.audienceType} onChange={(e) => { setNewEvent({ ...newEvent, audienceType: e.target.value }); setEventDepartment(""); setEventDepartmentExaminers([]); setEventSelectedExaminerIds([]); setEventError(""); }} className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-[#1d5b88]">
+                  <span className="mb-1.5 block text-xs font-semibold text-secondary">Notify recipients *</span>
+                  <select value={newEvent.audienceType} onChange={(e) => { setNewEvent({ ...newEvent, audienceType: e.target.value }); setEventDepartment(""); setEventDepartmentExaminers([]); setEventSelectedExaminerIds([]); setEventError(""); }} className="w-full rounded-lg border border-border bg-surface px-3 py-2.5 text-sm outline-none focus:border-border">
                     <option value="ALL_EXAMINERS">All Examiners</option>
                     <option value="SELECTED_EXAMINERS">Department-wise selected examiners</option>
                   </select>
                 </label>
 
                 {newEvent.audienceType === "SELECTED_EXAMINERS" && (
-                  <div className="space-y-3 rounded-xl border border-slate-200 p-4">
+                  <div className="space-y-3 rounded-xl border border-border p-4">
                     <label className="block">
-                      <span className="mb-1.5 block text-xs font-semibold text-slate-700">Department *</span>
-                      <select value={eventDepartment} onChange={handleEventDepartmentChange} className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-[#1d5b88]">
+                      <span className="mb-1.5 block text-xs font-semibold text-secondary">Department *</span>
+                      <select value={eventDepartment} onChange={handleEventDepartmentChange} className="w-full rounded-lg border border-border bg-surface px-3 py-2.5 text-sm outline-none focus:border-border">
                         <option value="">Select department</option>
                         {DEPARTMENTS.map((department) => <option key={department} value={department}>{department}</option>)}
                       </select>
@@ -919,33 +919,33 @@ export default function AdminDashboard() {
 
                     <div className="flex items-center justify-between gap-3">
                       <div>
-                        <p className="text-xs font-semibold text-slate-800">Available examiners</p>
-                        <p className="mt-0.5 text-[11px] text-slate-500">{eventDepartmentExaminers.length} examiner{eventDepartmentExaminers.length === 1 ? "" : "s"} found</p>
+                        <p className="text-xs font-semibold text-text">Available examiners</p>
+                        <p className="mt-0.5 text-[11px] text-muted">{eventDepartmentExaminers.length} examiner{eventDepartmentExaminers.length === 1 ? "" : "s"} found</p>
                       </div>
                       {eventDepartmentExaminers.length > 0 && (
-                        <button type="button" onClick={toggleSelectAllEventExaminers} className="text-xs font-semibold text-[#176bb0] hover:text-[#125b95]">
+                        <button type="button" onClick={toggleSelectAllEventExaminers} className="text-xs font-semibold text-accent hover:text-accent">
                           {eventDepartmentExaminers.every((examiner) => eventSelectedExaminerIds.includes(Number(examiner.id))) ? "Deselect All" : "Select All"}
                         </button>
                       )}
                     </div>
 
-                    <div className="max-h-48 overflow-y-auto rounded-lg border border-slate-200">
+                    <div className="max-h-48 overflow-y-auto rounded-lg border border-border">
                       {loadingEventExaminers ? (
-                        <div className="flex min-h-24 items-center justify-center gap-2 text-xs text-slate-500"><Loader2 size={16} className="animate-spin" /> Loading examiners...</div>
+                        <div className="flex min-h-24 items-center justify-center gap-2 text-xs text-muted"><Loader2 size={16} className="animate-spin" /> Loading examiners...</div>
                       ) : !eventDepartment ? (
-                        <p className="p-5 text-center text-xs text-slate-500">Select a department to load examiners.</p>
+                        <p className="p-5 text-center text-xs text-muted">Select a department to load examiners.</p>
                       ) : eventDepartmentExaminers.length === 0 ? (
-                        <p className="p-5 text-center text-xs text-slate-500">No active examiners found in this department.</p>
+                        <p className="p-5 text-center text-xs text-muted">No active examiners found in this department.</p>
                       ) : (
                         <div className="divide-y divide-slate-100">
                           {eventDepartmentExaminers.map((examiner) => {
                             const examinerDbId = Number(examiner.id);
                             return (
-                              <label key={examiner.id} className="flex cursor-pointer items-start gap-3 px-3 py-2.5 hover:bg-slate-50">
+                              <label key={examiner.id} className="flex cursor-pointer items-start gap-3 px-3 py-2.5 hover:bg-surface">
                                 <input type="checkbox" checked={eventSelectedExaminerIds.includes(examinerDbId)} onChange={() => toggleEventExaminerSelection(examinerDbId)} className="mt-0.5 h-4 w-4 accent-[#176bb0]" />
                                 <span className="min-w-0 flex-1">
-                                  <span className="block text-xs font-semibold text-slate-800">{examiner.full_name || examiner.name || "Unnamed examiner"}</span>
-                                  <span className="mt-0.5 block text-[11px] text-slate-500">{examiner.examiner_id || examiner.examinerId || ""} {examiner.email ? `· ${examiner.email}` : ""}</span>
+                                  <span className="block text-xs font-semibold text-text">{examiner.full_name || examiner.name || "Unnamed examiner"}</span>
+                                  <span className="mt-0.5 block text-[11px] text-muted">{examiner.examiner_id || examiner.examinerId || ""} {examiner.email ? `Â· ${examiner.email}` : ""}</span>
                                 </span>
                               </label>
                             );
@@ -953,21 +953,21 @@ export default function AdminDashboard() {
                         </div>
                       )}
                     </div>
-                    <p className="text-right text-[11px] text-slate-500">{eventSelectedExaminerIds.length} examiner(s) selected</p>
+                    <p className="text-right text-[11px] text-muted">{eventSelectedExaminerIds.length} examiner(s) selected</p>
                   </div>
                 )}
 
                 <label className="block">
-                  <span className="mb-1.5 block text-xs font-semibold text-slate-700">Notification message</span>
-                  <textarea rows="3" value={newEvent.message} onChange={(e) => setNewEvent({ ...newEvent, message: e.target.value })} placeholder="Add instructions or details for recipients..." className="w-full resize-y rounded-lg border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-[#1d5b88]" />
+                  <span className="mb-1.5 block text-xs font-semibold text-secondary">Notification message</span>
+                  <textarea rows="3" value={newEvent.message} onChange={(e) => setNewEvent({ ...newEvent, message: e.target.value })} placeholder="Add instructions or details for recipients..." className="w-full resize-y rounded-lg border border-border px-3 py-2.5 text-sm outline-none focus:border-border" />
                 </label>
 
-                {eventError && <p role="alert" className="rounded-lg bg-red-50 px-3 py-2.5 text-xs text-red-700">{eventError}</p>}
+                {eventError && <p role="alert" className="rounded-lg bg-error/10 px-3 py-2.5 text-xs text-red-700">{eventError}</p>}
               </div>
 
-              <div className="flex justify-end gap-3 border-t border-slate-100 px-6 py-4">
-                <button type="button" disabled={creatingEvent} onClick={() => setShowEventModal(false)} className="rounded-lg border border-slate-200 px-4 py-2.5 text-sm font-medium text-slate-600 hover:bg-slate-50 disabled:opacity-50">Cancel</button>
-                <button type="submit" disabled={creatingEvent || loadingEventExaminers} className="inline-flex items-center gap-2 rounded-lg bg-[#176bb0] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#125b95] disabled:cursor-not-allowed disabled:opacity-60">
+              <div className="flex justify-end gap-3 border-t border-border/60 px-6 py-4">
+                <button type="button" disabled={creatingEvent} onClick={() => setShowEventModal(false)} className="rounded-lg border border-border px-4 py-2.5 text-sm font-medium text-secondary hover:bg-surface disabled:opacity-50">Cancel</button>
+                <button type="submit" disabled={creatingEvent || loadingEventExaminers} className="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-text hover:bg-accent disabled:cursor-not-allowed disabled:opacity-60">
                   {creatingEvent ? <Loader2 size={15} className="animate-spin" /> : <Send size={15} />}
                   {creatingEvent ? "Creating..." : "Create event & notify"}
                 </button>
@@ -1004,10 +1004,10 @@ export default function AdminDashboard() {
     return (
       <div className="space-y-5">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-[#071a3d]">
+          <h1 className="text-2xl font-semibold tracking-tight text-accent">
             Activity Log
           </h1>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-muted">
             Review administrative activities in the N.E.T.R.A. portal.
           </p>
         </div>
@@ -1021,7 +1021,7 @@ export default function AdminDashboard() {
           <div className="overflow-x-auto">
             <table className="w-full min-w-[650px] text-left">
               <thead>
-                <tr className="border-b border-slate-100 bg-[#fbfcfe] text-xs text-slate-500">
+                <tr className="border-b border-border/60 bg-accent text-xs text-muted">
                   <th className="px-5 py-3 font-medium">Date</th>
                   <th className="px-5 py-3 font-medium">Time</th>
                   <th className="px-5 py-3 font-medium">Activity</th>
@@ -1033,19 +1033,19 @@ export default function AdminDashboard() {
                 {activityData.map((item, index) => (
                   <tr
                     key={index}
-                    className="border-b border-slate-100 last:border-0"
+                    className="border-b border-border/60 last:border-0"
                   >
-                    <td className="px-5 py-4 text-xs text-slate-600">
+                    <td className="px-5 py-4 text-xs text-secondary">
                       {item.date}
                     </td>
-                    <td className="px-5 py-4 text-xs text-slate-500">
+                    <td className="px-5 py-4 text-xs text-muted">
                       {item.time}
                     </td>
-                    <td className="px-5 py-4 text-xs font-medium text-slate-800">
+                    <td className="px-5 py-4 text-xs font-medium text-text">
                       {item.action}
                     </td>
                     <td className="px-5 py-4">
-                      <span className="rounded-md bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-700">
+                      <span className="rounded-md bg-success/10 px-2.5 py-1 text-xs font-medium text-success">
                         {item.result}
                       </span>
                     </td>
@@ -1074,7 +1074,7 @@ export default function AdminDashboard() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f4f7fa] text-slate-900">
+    <div className="min-h-screen bg-bg text-text">
       <div className="flex min-h-screen">
         {Sidebar()}
         <div className="flex min-w-0 flex-1 flex-col">

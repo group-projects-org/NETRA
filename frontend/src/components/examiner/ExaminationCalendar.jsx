@@ -134,27 +134,27 @@ export default function ExaminationCalendar({ officialEvents = [], loading = fal
 
   return (
     <>
-    <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-[0_2px_10px_rgba(15,23,42,0.03)]">
-      <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
+    <section className="overflow-hidden rounded-xl border border-border bg-surface shadow-[0_2px_10px_rgba(15,23,42,0.03)]">
+      <div className="flex items-center justify-between border-b border-border/60 px-5 py-4">
         <div className="flex items-center gap-2.5">
-          <CalendarDays size={19} className="text-[#1d5b88]" />
-          <h2 className="text-[15px] font-semibold text-slate-900">Examination Calendar</h2>
+          <CalendarDays size={19} className="text-accent" />
+          <h2 className="text-[15px] font-semibold text-text">Examination Calendar</h2>
         </div>
-        {loading && <span className="text-[11px] text-slate-400">Syncing...</span>}
+        {loading && <span className="text-[11px] text-muted">Syncing...</span>}
       </div>
 
       <div className="p-4">
         {error && (
-          <p className="mb-3 rounded-lg bg-red-50 px-3 py-2 text-xs text-red-600">{error}</p>
+          <p className="mb-3 rounded-lg bg-error/10 px-3 py-2 text-xs text-error">{error}</p>
         )}
 
         <div className="mb-4 flex items-center justify-between">
-          <h3 className="text-sm font-semibold text-slate-800">{monthLabel}</h3>
+          <h3 className="text-sm font-semibold text-text">{monthLabel}</h3>
           <div className="flex gap-1">
-            <button type="button" aria-label="Previous month" onClick={() => changeMonth(-1)} className="rounded-lg border border-slate-200 p-1.5 hover:bg-slate-50">
+            <button type="button" aria-label="Previous month" onClick={() => changeMonth(-1)} className="rounded-lg border border-border p-1.5 hover:bg-surface">
               <ChevronLeft size={16} />
             </button>
-            <button type="button" aria-label="Next month" onClick={() => changeMonth(1)} className="rounded-lg border border-slate-200 p-1.5 hover:bg-slate-50">
+            <button type="button" aria-label="Next month" onClick={() => changeMonth(1)} className="rounded-lg border border-border p-1.5 hover:bg-surface">
               <ChevronRight size={16} />
             </button>
           </div>
@@ -162,7 +162,7 @@ export default function ExaminationCalendar({ officialEvents = [], loading = fal
 
         <div className="grid grid-cols-7 gap-y-2">
           {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((day) => (
-            <div key={day} className="py-1 text-center text-[10px] font-medium text-slate-400">{day}</div>
+            <div key={day} className="py-1 text-center text-[10px] font-medium text-muted">{day}</div>
           ))}
 
           {days.map((day, index) => {
@@ -181,29 +181,29 @@ export default function ExaminationCalendar({ officialEvents = [], loading = fal
                   setShowForm(false);
                   setActiveEventDetail(null);
                 }}
-                className={`relative mx-auto flex h-8 w-8 items-center justify-center rounded-lg text-xs transition ${selected ? "bg-[#176bb0] font-semibold text-white" : "text-slate-700 hover:bg-blue-50"}`}
+                className={`relative mx-auto flex h-8 w-8 items-center justify-center rounded-lg text-xs transition ${selected ? "bg-accent font-semibold text-text" : "text-secondary hover:bg-accent/10"}`}
               >
                 {day}
-                {hasEvents && <span className={`absolute bottom-1 h-1 w-1 rounded-full ${selected ? "bg-white" : "bg-blue-500"}`} />}
+                {hasEvents && <span className={`absolute bottom-1 h-1 w-1 rounded-full ${selected ? "bg-surface" : "bg-accent/100"}`} />}
               </button>
             );
           })}
         </div>
 
-        <div className="mt-4 border-t border-slate-100 pt-4">
+        <div className="mt-4 border-t border-border/60 pt-4">
           <div className="mb-3 flex items-center justify-between gap-2">
-            <h4 className="text-xs font-semibold text-slate-800">
+            <h4 className="text-xs font-semibold text-text">
               {selectedDate ? new Date(`${selectedDate}T12:00:00`).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : "Select a date"}
             </h4>
-            <button type="button" disabled={!selectedDate} onClick={() => setShowForm((current) => !current)} className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#1264a3] disabled:opacity-40">
+            <button type="button" disabled={!selectedDate} onClick={() => setShowForm((current) => !current)} className="inline-flex items-center gap-1 text-[11px] font-semibold text-accent disabled:opacity-40">
               <Plus size={13} /> Add reminder
             </button>
           </div>
 
           {showForm && (
             <form onSubmit={addReminder} className="mb-3 flex gap-2">
-              <input value={title} onChange={(event) => setTitle(event.target.value)} placeholder="Reminder title" maxLength={100} required className="h-9 min-w-0 flex-1 rounded-lg border border-slate-200 px-3 text-xs outline-none focus:border-blue-400" />
-              <button type="submit" className="rounded-lg bg-[#176bb0] px-3 text-xs font-semibold text-white hover:bg-[#125b95]">Save</button>
+              <input value={title} onChange={(event) => setTitle(event.target.value)} placeholder="Reminder title" maxLength={100} required className="h-9 min-w-0 flex-1 rounded-lg border border-border px-3 text-xs outline-none focus:border-blue-400" />
+              <button type="submit" className="rounded-lg bg-accent px-3 text-xs font-semibold text-text hover:bg-accent">Save</button>
             </form>
           )}
 
@@ -212,15 +212,15 @@ export default function ExaminationCalendar({ officialEvents = [], loading = fal
               <div
                 key={event.id}
                 onClick={() => handleOpenOfficialEvent(event)}
-                className={`flex items-start gap-2.5 rounded-lg p-1.5 transition ${event.owner === "admin" ? "cursor-pointer hover:bg-slate-50" : ""}`}
+                className={`flex items-start gap-2.5 rounded-lg p-1.5 transition ${event.owner === "admin" ? "cursor-pointer hover:bg-surface" : ""}`}
               >
-                <span className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${event.type === "exam" ? "bg-blue-600" : event.type === "deadline" ? "bg-amber-500" : "bg-emerald-500"}`} />
+                <span className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${event.type === "exam" ? "bg-accent" : event.type === "deadline" ? "bg-amber-500" : "bg-emerald-500"}`} />
                 <div className="min-w-0 flex-1">
-                  <p className="text-xs font-medium text-slate-800">{event.title}</p>
-                  <p className="mt-1 text-[10px] capitalize text-slate-400">
+                  <p className="text-xs font-medium text-text">{event.title}</p>
+                  <p className="mt-1 text-[10px] capitalize text-muted">
                     {event.owner === "admin"
-                      ? `Official event${event.startTime ? ` · ${formatTime12Hr(event.startTime)}` : ""}`
-                      : `${event.type} · Personal reminder`}
+                      ? `Official event${event.startTime ? ` Â· ${formatTime12Hr(event.startTime)}` : ""}`
+                      : `${event.type} Â· Personal reminder`}
                   </p>
                 </div>
                 {event.owner === "examiner" && (
@@ -231,7 +231,7 @@ export default function ExaminationCalendar({ officialEvents = [], loading = fal
                       e.stopPropagation();
                       removeReminder(event.id);
                     }}
-                    className="rounded p-1 text-slate-400 hover:bg-red-50 hover:text-red-600"
+                    className="rounded p-1 text-muted hover:bg-error/10 hover:text-error"
                   >
                     <Trash2 size={14} />
                   </button>
@@ -240,7 +240,7 @@ export default function ExaminationCalendar({ officialEvents = [], loading = fal
             ))}
 
             {selectedEvents.length === 0 && (
-              <p className="rounded-lg bg-slate-50 px-3 py-4 text-center text-xs text-slate-500">No events scheduled for this date.</p>
+              <p className="rounded-lg bg-surface px-3 py-4 text-center text-xs text-muted">No events scheduled for this date.</p>
             )}
           </div>
         </div>
@@ -249,44 +249,44 @@ export default function ExaminationCalendar({ officialEvents = [], loading = fal
 
     {activeEventDetail && (
       <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/50 p-4 backdrop-blur-[2px]" onClick={() => setActiveEventDetail(null)}>
-        <div role="dialog" aria-modal="true" aria-labelledby="event-detail-title" className="w-full max-w-lg overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl" onClick={(event) => event.stopPropagation()}>
-          <div className="flex items-start justify-between border-b border-slate-100 px-5 py-4 sm:px-6">
+        <div role="dialog" aria-modal="true" aria-labelledby="event-detail-title" className="w-full max-w-lg overflow-hidden rounded-2xl border border-border bg-surface shadow-2xl" onClick={(event) => event.stopPropagation()}>
+          <div className="flex items-start justify-between border-b border-border/60 px-5 py-4 sm:px-6">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wide text-[#176bb0]">Official examination event</p>
-              <h3 id="event-detail-title" className="mt-1.5 pr-3 text-lg font-semibold leading-snug text-slate-900">{activeEventDetail.title}</h3>
+              <p className="text-xs font-semibold uppercase tracking-wide text-accent">Official examination event</p>
+              <h3 id="event-detail-title" className="mt-1.5 pr-3 text-lg font-semibold leading-snug text-text">{activeEventDetail.title}</h3>
             </div>
-            <button type="button" aria-label="Close event details" onClick={() => setActiveEventDetail(null)} className="rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700">
+            <button type="button" aria-label="Close event details" onClick={() => setActiveEventDetail(null)} className="rounded-lg p-1.5 text-muted transition hover:bg-surface-elevated hover:text-secondary">
               <X size={19} />
             </button>
           </div>
 
           <div className="space-y-4 px-5 py-5 sm:px-6">
             {detailLoading ? (
-              <div className="py-8 text-center text-sm text-slate-500">Loading event details...</div>
+              <div className="py-8 text-center text-sm text-muted">Loading event details...</div>
             ) : detailError ? (
-              <p className="rounded-lg bg-red-50 px-3 py-2.5 text-sm text-red-600">{detailError}</p>
+              <p className="rounded-lg bg-error/10 px-3 py-2.5 text-sm text-error">{detailError}</p>
             ) : (
               <>
                 <div className="grid gap-3 sm:grid-cols-2">
-                  <div className="rounded-xl bg-slate-50 p-3.5">
-                    <div className="flex items-center gap-2 text-xs font-medium text-slate-500"><CalendarDays size={15} className="text-[#176bb0]" /> Event date</div>
-                    <p className="mt-2 text-sm font-semibold text-slate-800">{activeEventDetail.date ? new Date(`${activeEventDetail.date}T12:00:00`).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" }) : "Date not available"}</p>
+                  <div className="rounded-xl bg-surface p-3.5">
+                    <div className="flex items-center gap-2 text-xs font-medium text-muted"><CalendarDays size={15} className="text-accent" /> Event date</div>
+                    <p className="mt-2 text-sm font-semibold text-text">{activeEventDetail.date ? new Date(`${activeEventDetail.date}T12:00:00`).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" }) : "Date not available"}</p>
                   </div>
-                  <div className="rounded-xl bg-slate-50 p-3.5">
-                    <div className="flex items-center gap-2 text-xs font-medium text-slate-500"><Clock size={15} className="text-[#176bb0]" /> Event time</div>
-                    <p className="mt-2 text-sm font-semibold text-slate-800">{activeEventDetail.startTime || activeEventDetail.endTime ? `${formatTime12Hr(activeEventDetail.startTime)} – ${formatTime12Hr(activeEventDetail.endTime)}` : "Time not available"}</p>
+                  <div className="rounded-xl bg-surface p-3.5">
+                    <div className="flex items-center gap-2 text-xs font-medium text-muted"><Clock size={15} className="text-accent" /> Event time</div>
+                    <p className="mt-2 text-sm font-semibold text-text">{activeEventDetail.startTime || activeEventDetail.endTime ? `${formatTime12Hr(activeEventDetail.startTime)} → ${formatTime12Hr(activeEventDetail.endTime)}` : "Time not available"}</p>
                   </div>
                 </div>
-                <div className="rounded-xl border border-blue-100 bg-[#f4f9fd] p-4">
-                  <div className="flex items-center gap-2 text-xs font-semibold text-[#0b4b7a]"><MapPin size={15} /> Instructions / Venue</div>
-                  <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-slate-600">{activeEventDetail.message || "No additional instructions provided."}</p>
+                <div className="rounded-xl border border-accent/30 bg-accent p-4">
+                  <div className="flex items-center gap-2 text-xs font-semibold text-accent"><MapPin size={15} /> Instructions / Venue</div>
+                  <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-secondary">{activeEventDetail.message || "No additional instructions provided."}</p>
                 </div>
               </>
             )}
           </div>
 
-          <div className="flex justify-end border-t border-slate-100 px-5 py-3.5 sm:px-6">
-            <button type="button" onClick={() => setActiveEventDetail(null)} className="rounded-lg bg-[#176bb0] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#125b95]">Close</button>
+          <div className="flex justify-end border-t border-border/60 px-5 py-3.5 sm:px-6">
+            <button type="button" onClick={() => setActiveEventDetail(null)} className="rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-text transition hover:bg-accent">Close</button>
           </div>
         </div>
       </div>
