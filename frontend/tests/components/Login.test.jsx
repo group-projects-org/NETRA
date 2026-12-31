@@ -12,6 +12,40 @@ vi.mock("react-router-dom", async () => {
   return { ...actual, useNavigate: () => mockNavigate };
 });
 
+vi.mock("../../src/components/common/Captchas.jsx", async () => {
+  const { forwardRef, useImperativeHandle, useState } = await import("react");
+
+  const Recaptcha = forwardRef(({ validated, onTokenChange }, ref) => {
+    const [checked, setChecked] = useState(false);
+
+    useImperativeHandle(ref, () => ({
+      reset: () => {
+        setChecked(false);
+        validated(false);
+        onTokenChange?.("");
+      },
+    }));
+
+    return (
+      <label>
+        <input
+          type="checkbox"
+          checked={checked}
+          onChange={(e) => {
+            const next = e.target.checked;
+            setChecked(next);
+            validated(next);
+            onTokenChange?.(next ? "mock-captcha-token" : "");
+          }}
+        />
+        I&apos;m not a robot
+      </label>
+    );
+  });
+
+  return { Recaptcha };
+});
+
 function renderLogin() {
   return render(
     <MemoryRouter>
@@ -348,6 +382,8 @@ describe("Login", () => {
           body: JSON.stringify({
             examinerId: "EX001",
             password: "pass123",
+            captchaVerified: true,
+            captchaToken: "mock-captcha-token",
           }),
         }),
       );

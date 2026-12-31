@@ -52,7 +52,9 @@ class TestAppMetadata:
         assert app.version == "1.0.0"
 
     def test_app_description_is_set(self):
-        assert app.description == "Backend API Service"
+        assert app.description == (
+            "Backend API Service for NETRA Secure Document & Steganography Engine"
+        )
 
 
 # ---------------------------------------------------------------------------
