@@ -31,7 +31,7 @@ def test_database_health_check_success(client):
     mock_conn.execute.return_value = mock_result
     mock_conn.__enter__.return_value = mock_conn
 
-    with patch("routes.health.engine.connect", return_value=mock_conn):
+    with patch("app.db.database.engine.connect", return_value=mock_conn):
         response = client.get("/health/db")
         assert response.status_code == 200
         data = response.json()
@@ -40,7 +40,7 @@ def test_database_health_check_success(client):
         assert data["data"] == {"result": 1}
 
 def test_database_health_check_failure(client):
-    with patch("routes.health.engine.connect", side_effect=SQLAlchemyError("Connection refused")):
+    with patch("app.db.database.engine.connect", side_effect=SQLAlchemyError("Connection refused")):
         response = client.get("/health/db")
         assert response.status_code == 503
         data = response.json()
@@ -62,7 +62,7 @@ def test_get_all_examiners_success(client):
     mock_conn.execute.return_value = mock_result
     mock_conn.__enter__.return_value = mock_conn
 
-    with patch("routes.health.engine.connect", return_value=mock_conn):
+    with patch("app.db.database.engine.connect", return_value=mock_conn):
         response = client.get("/health/examiners")
         assert response.status_code == 200
         data = response.json()
@@ -81,7 +81,7 @@ def test_get_all_examiners_empty(client):
     mock_conn.execute.return_value = mock_result
     mock_conn.__enter__.return_value = mock_conn
 
-    with patch("routes.health.engine.connect", return_value=mock_conn):
+    with patch("app.db.database.engine.connect", return_value=mock_conn):
         response = client.get("/health/examiners")
         assert response.status_code == 200
         data = response.json()
@@ -90,7 +90,7 @@ def test_get_all_examiners_empty(client):
         assert data["data"] == []
 
 def test_get_all_examiners_failure(client):
-    with patch("routes.health.engine.connect", side_effect=SQLAlchemyError("Query error")):
+    with patch("app.db.database.engine.connect", side_effect=SQLAlchemyError("Query error")):
         response = client.get("/health/examiners")
         assert response.status_code == 500
         data = response.json()

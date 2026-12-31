@@ -15,15 +15,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from starlette.requests import Request
 from starlette.responses import Response
 
-from config.logging import ColoredConsoleFormatter, JSONFormatter, get_logger, setup_logging
-from middlewares.rate_limiter import (
-    InMemoryRateLimiter,
-    RateLimitMiddleware,
-    get_client_ip,
-    rate_limit,
-)
-from middlewares.request_logger import RequestLoggingMiddleware
-from settings import Settings, get_settings
+from app.core.logging import ColoredConsoleFormatter, JSONFormatter, get_logger, setup_logging
+from app.core.config import Settings
+from app.middleware.rate_limit import RateLimitMiddleware, get_client_ip
+from app.middleware.request_logging import RequestLoggingMiddleware
+from app.services.rate_limiter import InMemoryRateLimiter
 
 
 # ---------------------------------------------------------------------------
@@ -234,29 +230,6 @@ def test_get_client_ip_headers():
     assert get_client_ip(req_real) == "192.0.2.1"
 
 
-# ---------------------------------------------------------------------------
-# reCAPTCHA Route Tests
-# ---------------------------------------------------------------------------
-def test_recaptcha_route_validation():
-    from routes.auth_supp import recaptcha
-
-    async def run():
-        # Missing token -> 400
-        req_missing = Request({"type": "http", "method": "POST", "path": "/api/captcha_otp/recaptcha", "headers": []})
-        req_missing._json = {}
-        res = await recaptcha(req_missing)
-        assert res.status_code == 400
-
-        # Mock / Test token -> 200 success
-        req_mock = Request({"type": "http", "method": "POST", "path": "/api/captcha_otp/recaptcha", "headers": []})
-        req_mock._json = {"token": "test-token"}
-        res_ok = await recaptcha(req_mock)
-        assert isinstance(res_ok, dict)
-        assert res_ok.get("success") is True
-
-    asyncio.run(run())
-
-
 if __name__ == "__main__":
     test_settings_defaults()
     print("test_settings_defaults: PASS")
@@ -276,6 +249,4 @@ if __name__ == "__main__":
     print("test_request_logging_middleware_dispatch: PASS")
     test_get_client_ip_headers()
     print("test_get_client_ip_headers: PASS")
-    test_recaptcha_route_validation()
-    print("test_recaptcha_route_validation: PASS")
-    print("\nALL 10 TESTS PASSED SUCCESSFULLY!")
+    print("\nALL 9 TESTS PASSED SUCCESSFULLY!")

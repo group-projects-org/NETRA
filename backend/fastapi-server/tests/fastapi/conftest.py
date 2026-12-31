@@ -2,7 +2,7 @@
 Shared fixtures for FastAPI backend tests.
 
 Environment variables are set BEFORE any application modules are imported
-so that common.database does not raise RuntimeError for missing vars.
+so that app.db.database does not raise RuntimeError for missing vars.
 """
 
 import os

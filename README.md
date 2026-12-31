@@ -59,7 +59,7 @@ python -m pip install -r requirements.txt
 Copy-Item .env.example .env
 ```
 
-Set `FRONTEND_URL` and `NODE_API_URL` in `backend/fastapi-server/.env` to the deployed frontend and Node.js API origins. The FastAPI application does not require the MySQL configuration used by the Node.js API. Start it from `backend/fastapi-server`:
+Set `FRONTEND_URL` and `NODE_API_URL` in `backend/fastapi-server/.env` to the deployed frontend and Node.js API origins. Also set the `DB_*` values: the server does not start without `DB_HOST`, `DB_USER` and `DB_NAME`. Start it from `backend/fastapi-server`:
 
 ```powershell
 python -m uvicorn main:app --reload --host 127.0.0.1 --port 8000
