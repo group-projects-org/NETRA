@@ -1,0 +1,66 @@
+.hero-cipher-area {
+  --cursor-x: 50%;
+  --cursor-y: 38%;
+  --decrypt-radius: 175px;
+  --lens-opacity: 0;
+  position: relative;
+}
+
+.hero-cipher-lens {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--lens-opacity);
+  background: radial-gradient(
+    circle var(--decrypt-radius) at var(--cursor-x) var(--cursor-y),
+    rgba(69, 197, 232, 0.14),
+    rgba(69, 197, 232, 0.04) 65%,
+    transparent 100%
+  );
+  transition: opacity 0.25s ease;
+  z-index: 2;
+}
+
+.hero-cipher-ring {
+  position: absolute;
+  left: var(--cursor-x);
+  top: var(--cursor-y);
+  width: calc(var(--decrypt-radius) * 2);
+  height: calc(var(--decrypt-radius) * 2);
+  transform: translate(-50%, -50%);
+  border-radius: 9999px;
+  border: 1px dashed rgba(69, 197, 232, 0.35);
+  box-shadow:
+    inset 0 0 24px rgba(69, 197, 232, 0.08),
+    0 0 20px rgba(69, 197, 232, 0.08);
+  pointer-events: none;
+  opacity: var(--lens-opacity);
+  transition: opacity 0.25s ease;
+  z-index: 3;
+}
+
+.cipher-glyph {
+  display: inline;
+  font-family: var(--font-mono);
+  opacity: 0.85;
+  transition: opacity 0.12s ease, text-shadow 0.12s ease;
+}
+
+.cipher-tone-accent .cipher-glyph:not(.cipher-glyph--decrypted) {
+  color: var(--color-accent);
+  opacity: 0.78;
+}
+
+.cipher-glyph--decrypted {
+  font-family: inherit;
+  color: inherit;
+  opacity: 1;
+  text-shadow: 0 0 12px rgba(69, 197, 232, 0.28);
+}
+
+.text-gradient .cipher-glyph--decrypted {
+  background: linear-gradient(110deg, #f4f3ee 5%, #9ddff2 85%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}

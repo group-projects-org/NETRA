@@ -293,7 +293,7 @@ export default function SchedulePage({ schedules = [], setSchedules }) {
               distributionType === "ALL"
                 ? "All Active Examiners"
                 : `${selectedDepartment} (${selectedExaminerIds.length} Examiners)`,
-            duration: `${marksNum} Marks • ${totals.all} Questions`,
+            duration: `${marksNum} Marks â€¢ ${totals.all} Questions`,
           },
           ...prev,
         ]);
@@ -315,17 +315,17 @@ export default function SchedulePage({ schedules = [], setSchedules }) {
   };
 
   const inputCls =
-    "mt-1.5 h-10 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 text-sm text-slate-800 outline-none transition focus:border-[#1d5b88] focus:bg-white focus:ring-2 focus:ring-blue-100";
+    "mt-1.5 h-10 w-full rounded-lg border border-border bg-surface px-3 text-sm text-text outline-none transition focus:border-border focus:bg-surface focus:ring-2 focus:ring-blue-100";
 
   return (
     <div className="w-full space-y-6">
       {/* Top Page Header */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-4">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-[#071a3d]">
+          <h1 className="text-2xl font-semibold tracking-tight text-accent">
             Exam Schedule &amp; Question Blueprints
           </h1>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-muted">
             Configure examination schedules, topic-wise question distributions, and examiner assignments.
           </p>
         </div>
@@ -336,7 +336,7 @@ export default function SchedulePage({ schedules = [], setSchedules }) {
             setShowForm((prev) => !prev);
             setFormError("");
           }}
-          className="inline-flex items-center gap-2 rounded-lg bg-[#176bb0] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#125b95]"
+          className="inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-text shadow-sm transition hover:bg-accent"
         >
           {showForm ? <X size={17} /> : <Plus size={17} />}
           {showForm ? "Close Form" : "Add Exam"}
@@ -345,15 +345,15 @@ export default function SchedulePage({ schedules = [], setSchedules }) {
 
       {/* Success Feedback */}
       {successInfo && (
-        <div className="flex items-start justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-emerald-900">
+        <div className="flex items-start justify-between gap-3 rounded-xl border border-success/40 bg-success/10 p-4 text-emerald-900">
           <div className="flex items-start gap-3">
-            <CheckCircle2 size={20} className="mt-0.5 shrink-0 text-emerald-600" />
+            <CheckCircle2 size={20} className="mt-0.5 shrink-0 text-success" />
             <div className="text-sm">
               <p className="font-semibold">{successInfo.message}</p>
               {(successInfo.blueprintId != null || successInfo.assignedExaminerCount != null) && (
-                <p className="mt-1 text-xs text-emerald-700">
+                <p className="mt-1 text-xs text-success">
                   {successInfo.blueprintId != null && `Blueprint ID: #${successInfo.blueprintId}`}
-                  {successInfo.blueprintId != null && successInfo.assignedExaminerCount != null && " • "}
+                  {successInfo.blueprintId != null && successInfo.assignedExaminerCount != null && " â€¢ "}
                   {successInfo.assignedExaminerCount != null &&
                     `Assigned Examiners: ${successInfo.assignedExaminerCount}`}
                 </p>
@@ -363,7 +363,7 @@ export default function SchedulePage({ schedules = [], setSchedules }) {
           <button
             type="button"
             onClick={() => setSuccessInfo(null)}
-            className="text-emerald-700 hover:text-emerald-900"
+            className="text-success hover:text-emerald-900"
           >
             <X size={16} />
           </button>
@@ -374,18 +374,18 @@ export default function SchedulePage({ schedules = [], setSchedules }) {
       {showForm && (
         <form
           onSubmit={handleCreateBlueprint}
-          className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-[0_4px_20px_rgba(15,23,42,0.05)]"
+          className="overflow-hidden rounded-xl border border-border bg-surface shadow-[0_4px_20px_rgba(15,23,42,0.05)]"
         >
-          <div className="flex items-center justify-between border-b border-slate-100 bg-[#f8fbff] px-6 py-4">
+          <div className="flex items-center justify-between border-b border-border/60 bg-accent px-6 py-4">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#176bb0] text-white">
+              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-bg text-text">
                 <BookOpen size={18} />
               </div>
               <div>
-                <h2 className="text-base font-semibold text-[#071a3d]">
+                <h2 className="text-base font-semibold text-accent">
                   Create Examination &amp; Question Blueprint
                 </h2>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-muted">
                   Define paper structure, marks, submission deadline, and target examiners.
                 </p>
               </div>
@@ -394,7 +394,7 @@ export default function SchedulePage({ schedules = [], setSchedules }) {
 
           <div className="space-y-6 p-6">
             {formError && (
-              <div className="flex items-center gap-2.5 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-xs font-medium text-red-700">
+              <div className="flex items-center gap-2.5 rounded-lg border border-error/40 bg-error/10 px-4 py-3 text-xs font-medium text-red-700">
                 <AlertCircle size={16} className="shrink-0" />
                 <span>{formError}</span>
               </div>
@@ -402,13 +402,13 @@ export default function SchedulePage({ schedules = [], setSchedules }) {
 
             {/* Section 1: Exam Details */}
             <div>
-              <h3 className="mb-3.5 text-xs font-semibold uppercase tracking-wider text-[#1d5b88]">
+              <h3 className="mb-3.5 text-xs font-semibold uppercase tracking-wider text-accent">
                 1. Exam Details
               </h3>
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 <div>
-                  <label className="text-xs font-semibold text-slate-700">
-                    Examination Name <span className="text-red-500">*</span>
+                  <label className="text-xs font-semibold text-secondary">
+                    Examination Name <span className="text-error">*</span>
                   </label>
                   <input
                     value={examName}
@@ -419,8 +419,8 @@ export default function SchedulePage({ schedules = [], setSchedules }) {
                 </div>
 
                 <div>
-                  <label className="text-xs font-semibold text-slate-700">
-                    Subject <span className="text-red-500">*</span>
+                  <label className="text-xs font-semibold text-secondary">
+                    Subject <span className="text-error">*</span>
                   </label>
                   <input
                     value={subject}
@@ -431,8 +431,8 @@ export default function SchedulePage({ schedules = [], setSchedules }) {
                 </div>
 
                 <div>
-                  <label className="text-xs font-semibold text-slate-700">
-                    Total Marks <span className="text-red-500">*</span>
+                  <label className="text-xs font-semibold text-secondary">
+                    Total Marks <span className="text-error">*</span>
                   </label>
                   <input
                     type="number"
@@ -446,8 +446,8 @@ export default function SchedulePage({ schedules = [], setSchedules }) {
                 </div>
 
                 <div>
-                  <label className="text-xs font-semibold text-slate-700">
-                    Deadline Date <span className="text-red-500">*</span>
+                  <label className="text-xs font-semibold text-secondary">
+                    Deadline Date <span className="text-error">*</span>
                   </label>
                   <input
                     type="date"
@@ -458,8 +458,8 @@ export default function SchedulePage({ schedules = [], setSchedules }) {
                 </div>
 
                 <div>
-                  <label className="text-xs font-semibold text-slate-700">
-                    Deadline Time <span className="text-red-500">*</span>
+                  <label className="text-xs font-semibold text-secondary">
+                    Deadline Time <span className="text-error">*</span>
                   </label>
                   <input
                     type="time"
@@ -470,22 +470,22 @@ export default function SchedulePage({ schedules = [], setSchedules }) {
                   />
                 </div>
               </div>
-              <div className="mt-5 rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+              <div className="mt-5 rounded-xl border border-border bg-surface/70 p-4">
                 <div className="flex flex-wrap items-start justify-between gap-3">
-                  <div><h4 className="text-sm font-semibold text-slate-800">Question marking policy</h4><p className="mt-1 text-xs text-slate-500">The examiner will follow these marks while creating questions.</p></div>
-                  <span className={`rounded-full px-3 py-1 text-xs font-semibold ${calculatedMarks === Number(totalMarks) && Number(totalMarks) > 0 ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-700"}`}>Calculated: {calculatedMarks} / {Number(totalMarks) || 0} marks</span>
+                  <div><h4 className="text-sm font-semibold text-text">Question marking policy</h4><p className="mt-1 text-xs text-muted">The examiner will follow these marks while creating questions.</p></div>
+                  <span className={`rounded-full px-3 py-1 text-xs font-semibold ${calculatedMarks === Number(totalMarks) && Number(totalMarks) > 0 ? "bg-success/10 text-success" : "bg-warning/10 text-warning"}`}>Calculated: {calculatedMarks} / {Number(totalMarks) || 0} marks</span>
                 </div>
                 <div className="mt-4 grid gap-4 sm:grid-cols-2">
-                  <div><label className="text-xs font-semibold text-slate-700">Marking mode</label><select value={marksMode} onChange={(e) => setMarksMode(e.target.value)} className={inputCls}><option value="UNIFORM">Uniform marks per question</option><option value="DIFFICULTY_BASED">Marks by difficulty</option></select></div>
-                  {marksMode === "UNIFORM" ? <div><label className="text-xs font-semibold text-slate-700">Marks per question</label><input type="number" min="1" step="1" value={marksPerQuestion} onChange={(e) => setMarksPerQuestion(e.target.value)} className={inputCls}/></div> : <div className="grid grid-cols-3 gap-2 sm:col-span-1"><div><label className="text-xs font-semibold text-slate-700">Easy</label><input type="number" min="1" step="1" value={easyMarks} onChange={(e) => setEasyMarks(e.target.value)} className={inputCls}/></div><div><label className="text-xs font-semibold text-slate-700">Medium</label><input type="number" min="1" step="1" value={mediumMarks} onChange={(e) => setMediumMarks(e.target.value)} className={inputCls}/></div><div><label className="text-xs font-semibold text-slate-700">Hard</label><input type="number" min="1" step="1" value={hardMarks} onChange={(e) => setHardMarks(e.target.value)} className={inputCls}/></div></div>}
+                  <div><label className="text-xs font-semibold text-secondary">Marking mode</label><select value={marksMode} onChange={(e) => setMarksMode(e.target.value)} className={inputCls}><option value="UNIFORM">Uniform marks per question</option><option value="DIFFICULTY_BASED">Marks by difficulty</option></select></div>
+                  {marksMode === "UNIFORM" ? <div><label className="text-xs font-semibold text-secondary">Marks per question</label><input type="number" min="1" step="1" value={marksPerQuestion} onChange={(e) => setMarksPerQuestion(e.target.value)} className={inputCls}/></div> : <div className="grid grid-cols-3 gap-2 sm:col-span-1"><div><label className="text-xs font-semibold text-secondary">Easy</label><input type="number" min="1" step="1" value={easyMarks} onChange={(e) => setEasyMarks(e.target.value)} className={inputCls}/></div><div><label className="text-xs font-semibold text-secondary">Medium</label><input type="number" min="1" step="1" value={mediumMarks} onChange={(e) => setMediumMarks(e.target.value)} className={inputCls}/></div><div><label className="text-xs font-semibold text-secondary">Hard</label><input type="number" min="1" step="1" value={hardMarks} onChange={(e) => setHardMarks(e.target.value)} className={inputCls}/></div></div>}
                 </div>
-                <p className="mt-3 text-xs text-slate-500">Marks are calculated from the topic-wise question counts below. The calculated value must equal Total Marks before creation.</p>
+                <p className="mt-3 text-xs text-muted">Marks are calculated from the topic-wise question counts below. The calculated value must equal Total Marks before creation.</p>
               </div>
             </div>
 
             {/* Section 2: Distribution */}
-            <div className="border-t border-slate-100 pt-6">
-              <h3 className="mb-3.5 text-xs font-semibold uppercase tracking-wider text-[#1d5b88]">
+            <div className="border-t border-border/60 pt-6">
+              <h3 className="mb-3.5 text-xs font-semibold uppercase tracking-wider text-accent">
                 2. Examiner Distribution
               </h3>
 
@@ -495,22 +495,22 @@ export default function SchedulePage({ schedules = [], setSchedules }) {
                   onClick={() => handleDistributionChange("ALL")}
                   className={`flex items-start gap-3 rounded-xl border p-4 text-left transition ${
                     distributionType === "ALL"
-                      ? "border-[#176bb0] bg-[#f3f8fe] ring-2 ring-blue-100"
-                      : "border-slate-200 bg-white hover:bg-slate-50"
+                      ? "border-border bg-accent ring-2 ring-blue-100"
+                      : "border-border bg-surface hover:bg-surface"
                   }`}
                 >
                   <div
                     className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${
                       distributionType === "ALL"
-                        ? "bg-[#176bb0] text-white"
-                        : "bg-slate-100 text-slate-600"
+                        ? "bg-bg text-text"
+                        : "bg-surface-elevated text-secondary"
                     }`}
                   >
                     <Users size={16} />
                   </div>
                   <div>
-                    <p className="text-sm font-semibold text-slate-900">All Active Examiners</p>
-                    <p className="mt-0.5 text-xs text-slate-500">
+                    <p className="text-sm font-semibold text-text">All Active Examiners</p>
+                    <p className="mt-0.5 text-xs text-muted">
                       Assign automatically to all active examiners across departments.
                     </p>
                   </div>
@@ -521,22 +521,22 @@ export default function SchedulePage({ schedules = [], setSchedules }) {
                   onClick={() => handleDistributionChange("DEPARTMENT")}
                   className={`flex items-start gap-3 rounded-xl border p-4 text-left transition ${
                     distributionType === "DEPARTMENT"
-                      ? "border-[#176bb0] bg-[#f3f8fe] ring-2 ring-blue-100"
-                      : "border-slate-200 bg-white hover:bg-slate-50"
+                      ? "border-border bg-accent ring-2 ring-blue-100"
+                      : "border-border bg-surface hover:bg-surface"
                   }`}
                 >
                   <div
                     className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${
                       distributionType === "DEPARTMENT"
-                        ? "bg-[#176bb0] text-white"
-                        : "bg-slate-100 text-slate-600"
+                        ? "bg-bg text-text"
+                        : "bg-surface-elevated text-secondary"
                     }`}
                   >
                     <Building2 size={16} />
                   </div>
                   <div>
-                    <p className="text-sm font-semibold text-slate-900">Department-wise</p>
-                    <p className="mt-0.5 text-xs text-slate-500">
+                    <p className="text-sm font-semibold text-text">Department-wise</p>
+                    <p className="mt-0.5 text-xs text-muted">
                       Choose a department and select specific active examiners.
                     </p>
                   </div>
@@ -544,16 +544,16 @@ export default function SchedulePage({ schedules = [], setSchedules }) {
               </div>
 
               {distributionType === "DEPARTMENT" && (
-                <div className="mt-4 space-y-4 rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+                <div className="mt-4 space-y-4 rounded-xl border border-border bg-surface/70 p-4">
                   <div className="grid gap-4 md:grid-cols-2 md:items-end">
                     <div>
-                      <label className="text-xs font-semibold text-slate-700">
-                        Department <span className="text-red-500">*</span>
+                      <label className="text-xs font-semibold text-secondary">
+                        Department <span className="text-error">*</span>
                       </label>
                       <select
                         value={selectedDepartment}
                         onChange={handleDepartmentChange}
-                        className="mt-1.5 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none focus:border-[#1d5b88] focus:ring-2 focus:ring-blue-100"
+                        className="mt-1.5 h-10 w-full rounded-lg border border-border bg-surface px-3 text-sm text-secondary outline-none focus:border-border focus:ring-2 focus:ring-blue-100"
                       >
                         <option value="">Select department</option>
                         {DEPARTMENTS.map((department) => (
@@ -564,9 +564,9 @@ export default function SchedulePage({ schedules = [], setSchedules }) {
                       </select>
                     </div>
 
-                    <div className="flex items-center justify-between rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-xs">
-                      <span className="text-slate-600">Selected examiners</span>
-                      <span className="rounded bg-[#eef5fc] px-2.5 py-0.5 font-semibold text-[#174b85]">
+                    <div className="flex items-center justify-between rounded-lg border border-border bg-surface px-3.5 py-2.5 text-xs">
+                      <span className="text-secondary">Selected examiners</span>
+                      <span className="rounded bg-accent px-2.5 py-0.5 font-semibold text-accent">
                         {selectedExaminerIds.length}
                       </span>
                     </div>
@@ -574,8 +574,8 @@ export default function SchedulePage({ schedules = [], setSchedules }) {
 
                   <div className="flex items-center justify-between gap-3">
                     <div>
-                      <h4 className="text-xs font-semibold text-slate-800">Available Examiners</h4>
-                      <p className="mt-0.5 text-[11px] text-slate-500">
+                      <h4 className="text-xs font-semibold text-text">Available Examiners</h4>
+                      <p className="mt-0.5 text-[11px] text-muted">
                         {departmentExaminers.length} examiner{departmentExaminers.length === 1 ? "" : "s"} found
                       </p>
                     </div>
@@ -583,7 +583,7 @@ export default function SchedulePage({ schedules = [], setSchedules }) {
                       <button
                         type="button"
                         onClick={toggleSelectAllExaminers}
-                        className="text-xs font-semibold text-[#176bb0] hover:text-[#125b95]"
+                        className="text-xs font-semibold text-accent hover:text-accent"
                       >
                         {departmentExaminers.every((examiner) =>
                           selectedExaminerIds.includes(Number(examiner.id))
@@ -595,24 +595,24 @@ export default function SchedulePage({ schedules = [], setSchedules }) {
                   </div>
 
                   {examinerError && (
-                    <div className="rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs text-red-700">
+                    <div className="rounded-lg border border-error/40 bg-error/10 px-3.5 py-2.5 text-xs text-red-700">
                       {examinerError}
                     </div>
                   )}
 
-                  <div className="max-h-60 overflow-y-auto rounded-xl border border-slate-200 bg-white">
+                  <div className="max-h-60 overflow-y-auto rounded-xl border border-border bg-surface">
                     {loadingExaminers ? (
-                      <div className="flex min-h-[140px] items-center justify-center gap-2 text-xs text-slate-500">
-                        <Loader2 size={17} className="animate-spin text-[#176bb0]" />
+                      <div className="flex min-h-[140px] items-center justify-center gap-2 text-xs text-muted">
+                        <Loader2 size={17} className="animate-spin text-accent" />
                         Loading examiners...
                       </div>
                     ) : !selectedDepartment ? (
-                      <div className="flex min-h-[140px] flex-col items-center justify-center px-4 text-center text-slate-400">
+                      <div className="flex min-h-[140px] flex-col items-center justify-center px-4 text-center text-muted">
                         <Search size={20} className="mb-2" />
                         <p className="text-xs">Select a department to view examiners.</p>
                       </div>
                     ) : departmentExaminers.length === 0 ? (
-                      <div className="flex min-h-[140px] items-center justify-center px-4 text-center text-xs text-slate-500">
+                      <div className="flex min-h-[140px] items-center justify-center px-4 text-center text-xs text-muted">
                         No active examiners found in this department.
                       </div>
                     ) : (
@@ -623,26 +623,26 @@ export default function SchedulePage({ schedules = [], setSchedules }) {
                           return (
                             <label
                               key={examiner.id}
-                              className={`flex cursor-pointer items-start gap-3 px-4 py-3.5 transition hover:bg-slate-50 ${
-                                isSelected ? "bg-[#f4f9fe]" : ""
+                              className={`flex cursor-pointer items-start gap-3 px-4 py-3.5 transition hover:bg-surface ${
+                                isSelected ? "bg-accent" : ""
                               }`}
                             >
                               <input
                                 type="checkbox"
                                 checked={isSelected}
                                 onChange={() => toggleExaminerSelection(examinerDbId)}
-                                className="mt-0.5 h-4 w-4 rounded border-slate-300 accent-[#176bb0]"
+                                className="mt-0.5 h-4 w-4 rounded border-border accent-[#176bb0]"
                               />
                               <span className="min-w-0 flex-1">
-                                <span className="block truncate text-xs font-semibold text-slate-800">
+                                <span className="block truncate text-xs font-semibold text-text">
                                   {examiner.full_name || examiner.name || "Unnamed examiner"}
                                 </span>
-                                <span className="mt-0.5 block font-mono text-[11px] text-[#1d5b88]">
+                                <span className="mt-0.5 block font-mono text-[11px] text-accent">
                                   {examiner.examiner_id || examiner.examinerId || ""}
                                 </span>
-                                <span className="mt-0.5 block break-all text-[11px] text-slate-500">
+                                <span className="mt-0.5 block break-all text-[11px] text-muted">
                                   {examiner.department || selectedDepartment}
-                                  {examiner.email ? ` • ${examiner.email}` : ""}
+                                  {examiner.email ? ` â€¢ ${examiner.email}` : ""}
                                 </span>
                               </span>
                             </label>
@@ -656,11 +656,11 @@ export default function SchedulePage({ schedules = [], setSchedules }) {
             </div>
 
             {/* Section 3: Topic-wise Question Distribution */}
-            <div className="border-t border-slate-100 pt-6">
+            <div className="border-t border-border/60 pt-6">
               <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <Layers size={16} className="text-[#1d5b88]" />
-                  <h3 className="text-xs font-semibold uppercase tracking-wider text-[#1d5b88]">
+                  <Layers size={16} className="text-accent" />
+                  <h3 className="text-xs font-semibold uppercase tracking-wider text-accent">
                     3. Topic-wise Question Distribution
                   </h3>
                 </div>
@@ -668,7 +668,7 @@ export default function SchedulePage({ schedules = [], setSchedules }) {
                 <button
                   type="button"
                   onClick={() => setSections((prev) => [...prev, newTopic()])}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#176bb0] bg-[#f4f9fe] px-3 py-1.5 text-xs font-semibold text-[#176bb0] transition hover:bg-[#e5f0fc]"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-accent px-3 py-1.5 text-xs font-semibold text-accent transition hover:bg-accent"
                 >
                   <Plus size={14} />
                   Add Topic
@@ -679,53 +679,53 @@ export default function SchedulePage({ schedules = [], setSchedules }) {
                 {sections.map((sec, idx) => (
                   <div
                     key={sec.id}
-                    className="grid gap-3 rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 sm:grid-cols-2 lg:grid-cols-[minmax(0,2.2fr)_repeat(3,minmax(0,1fr))_auto] lg:items-end"
+                    className="grid gap-3 rounded-xl border border-border bg-surface/70 p-3.5 sm:grid-cols-2 lg:grid-cols-[minmax(0,2.2fr)_repeat(3,minmax(0,1fr))_auto] lg:items-end"
                   >
                     <div className="sm:col-span-2 lg:col-span-1">
-                      <label className="text-xs font-semibold text-slate-700">
-                        Topic #{idx + 1} Name <span className="text-red-500">*</span>
+                      <label className="text-xs font-semibold text-secondary">
+                        Topic #{idx + 1} Name <span className="text-error">*</span>
                       </label>
                       <input
                         value={sec.topicName}
                         onChange={(e) => updateSection(sec.id, "topicName", e.target.value)}
                         placeholder="e.g. Mechanics"
-                        className="mt-1.5 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-800 outline-none focus:border-[#1d5b88]"
+                        className="mt-1.5 h-10 w-full rounded-lg border border-border bg-surface px-3 text-sm text-text outline-none focus:border-border"
                       />
                     </div>
 
                     <div>
-                      <label className="text-xs font-semibold text-slate-700">Easy Questions</label>
+                      <label className="text-xs font-semibold text-secondary">Easy Questions</label>
                       <input
                         type="number"
                         min="0"
                         step="1"
                         value={sec.easyQuestions}
                         onChange={(e) => updateSection(sec.id, "easyQuestions", e.target.value)}
-                        className="mt-1.5 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-800 outline-none focus:border-[#1d5b88]"
+                        className="mt-1.5 h-10 w-full rounded-lg border border-border bg-surface px-3 text-sm text-text outline-none focus:border-border"
                       />
                     </div>
 
                     <div>
-                      <label className="text-xs font-semibold text-slate-700">Medium Questions</label>
+                      <label className="text-xs font-semibold text-secondary">Medium Questions</label>
                       <input
                         type="number"
                         min="0"
                         step="1"
                         value={sec.mediumQuestions}
                         onChange={(e) => updateSection(sec.id, "mediumQuestions", e.target.value)}
-                        className="mt-1.5 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-800 outline-none focus:border-[#1d5b88]"
+                        className="mt-1.5 h-10 w-full rounded-lg border border-border bg-surface px-3 text-sm text-text outline-none focus:border-border"
                       />
                     </div>
 
                     <div>
-                      <label className="text-xs font-semibold text-slate-700">Hard Questions</label>
+                      <label className="text-xs font-semibold text-secondary">Hard Questions</label>
                       <input
                         type="number"
                         min="0"
                         step="1"
                         value={sec.hardQuestions}
                         onChange={(e) => updateSection(sec.id, "hardQuestions", e.target.value)}
-                        className="mt-1.5 h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-800 outline-none focus:border-[#1d5b88]"
+                        className="mt-1.5 h-10 w-full rounded-lg border border-border bg-surface px-3 text-sm text-text outline-none focus:border-border"
                       />
                     </div>
 
@@ -734,7 +734,7 @@ export default function SchedulePage({ schedules = [], setSchedules }) {
                       disabled={sections.length <= 1}
                       onClick={() => setSections((prev) => prev.filter((s) => s.id !== sec.id))}
                       title="Remove Topic"
-                      className="flex h-10 items-center justify-center gap-1.5 rounded-lg border border-red-200 bg-red-50 px-3 text-xs font-medium text-red-600 transition hover:bg-red-100 disabled:cursor-not-allowed disabled:opacity-40"
+                      className="flex h-10 items-center justify-center gap-1.5 rounded-lg border border-error/40 bg-error/10 px-3 text-xs font-medium text-error transition hover:bg-red-100 disabled:cursor-not-allowed disabled:opacity-40"
                     >
                       <Trash2 size={15} />
                       <span className="lg:hidden">Remove</span>
@@ -744,34 +744,34 @@ export default function SchedulePage({ schedules = [], setSchedules }) {
               </div>
 
               {/* Total Questions Summary */}
-              <div className="mt-4 grid grid-cols-2 gap-3 rounded-xl border border-[#dce8f2] bg-[#f6faff] px-4 py-3 text-xs sm:grid-cols-4">
+              <div className="mt-4 grid grid-cols-2 gap-3 rounded-xl border border-border bg-accent px-4 py-3 text-xs sm:grid-cols-4">
                 <div>
-                  <span className="text-slate-500">Easy</span>
-                  <p className="mt-0.5 text-base font-bold text-slate-800">{totals.easy}</p>
+                  <span className="text-muted">Easy</span>
+                  <p className="mt-0.5 text-base font-bold text-text">{totals.easy}</p>
                 </div>
                 <div>
-                  <span className="text-slate-500">Medium</span>
-                  <p className="mt-0.5 text-base font-bold text-slate-800">{totals.medium}</p>
+                  <span className="text-muted">Medium</span>
+                  <p className="mt-0.5 text-base font-bold text-text">{totals.medium}</p>
                 </div>
                 <div>
-                  <span className="text-slate-500">Hard</span>
-                  <p className="mt-0.5 text-base font-bold text-slate-800">{totals.hard}</p>
+                  <span className="text-muted">Hard</span>
+                  <p className="mt-0.5 text-base font-bold text-text">{totals.hard}</p>
                 </div>
-                <div className="sm:border-l sm:border-[#dce8f2] sm:pl-4">
-                  <span className="font-semibold text-[#1d5b88]">Total Questions</span>
-                  <p className="mt-0.5 text-base font-bold text-[#071a3d]">{totals.all}</p>
+                <div className="sm:border-l sm:border-border sm:pl-4">
+                  <span className="font-semibold text-accent">Total Questions</span>
+                  <p className="mt-0.5 text-base font-bold text-accent">{totals.all}</p>
                 </div>
               </div>
             </div>
           </div>
 
           {/* Form Action Footer */}
-          <div className="flex flex-wrap items-center justify-end gap-3 border-t border-slate-200 bg-slate-50 px-6 py-4">
+          <div className="flex flex-wrap items-center justify-end gap-3 border-t border-border bg-surface px-6 py-4">
             <button
               type="button"
               disabled={submitting}
               onClick={() => setShowForm(false)}
-              className="rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100 disabled:opacity-50"
+              className="rounded-lg border border-border bg-surface px-4 py-2.5 text-sm font-medium text-secondary hover:bg-surface-elevated disabled:opacity-50"
             >
               Cancel
             </button>
@@ -779,7 +779,7 @@ export default function SchedulePage({ schedules = [], setSchedules }) {
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex items-center gap-2 rounded-lg bg-[#176bb0] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#125b95] disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-text shadow-sm transition hover:bg-accent disabled:cursor-not-allowed disabled:opacity-60"
             >
               {submitting ? <Loader2 size={16} className="animate-spin" /> : <Send size={16} />}
               {submitting ? "Creating Blueprint..." : "Create & Assign Blueprint"}
@@ -789,14 +789,14 @@ export default function SchedulePage({ schedules = [], setSchedules }) {
       )}
 
       {/* Scheduled Examinations & Blueprints List */}
-      <div className="rounded-xl border border-slate-200 bg-white shadow-[0_2px_10px_rgba(15,23,42,0.03)]">
-        <div className="flex items-center gap-2.5 border-b border-slate-100 px-5 py-4">
-          <Clock3 size={19} className="text-[#1d5b88]" />
-          <h2 className="text-[15px] font-semibold text-slate-900">Created Blueprints</h2>
+      <div className="rounded-xl border border-border bg-surface shadow-[0_2px_10px_rgba(15,23,42,0.03)]">
+        <div className="flex items-center gap-2.5 border-b border-border/60 px-5 py-4">
+          <Clock3 size={19} className="text-accent" />
+          <h2 className="text-[15px] font-semibold text-text">Created Blueprints</h2>
         </div>
 
         {schedules.length === 0 ? (
-          <div className="p-10 text-center text-sm text-slate-400">
+          <div className="p-10 text-center text-sm text-muted">
             No examinations scheduled yet. Click &ldquo;Add Exam&rdquo; to create a question blueprint.
           </div>
         ) : (
@@ -807,14 +807,14 @@ export default function SchedulePage({ schedules = [], setSchedules }) {
                 className="flex flex-wrap items-center justify-between gap-4 p-5"
               >
                 <div>
-                  <div className="text-sm font-semibold text-slate-800">
+                  <div className="text-sm font-semibold text-text">
                     {schedule.examination}
                   </div>
-                  <div className="mt-1.5 text-xs text-slate-500">
-                    Deadline: {schedule.date} • {schedule.time}
+                  <div className="mt-1.5 text-xs text-muted">
+                    Deadline: {schedule.date} â€¢ {schedule.time}
                   </div>
-                  <div className="mt-1 text-xs text-slate-500">
-                    Distribution: {schedule.slot} • {schedule.duration}
+                  <div className="mt-1 text-xs text-muted">
+                    Distribution: {schedule.slot} â€¢ {schedule.duration}
                   </div>
                 </div>
 

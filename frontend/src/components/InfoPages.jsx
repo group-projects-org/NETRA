@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import Header from "./Header";
+import Footer from "./Footer";
+import { Link } from "react-router-dom";
 import {
-  ShieldCheck,
   LockKeyhole,
   Clock3,
   Printer,
@@ -61,103 +62,10 @@ const features = [
   },
 ];
 
-/*const workflow = [
-  {
-    number: "01",
-    title: "Prepare the examination paper",
-    text: "The paper is prepared by the responsible team and entered into the examination workflow.",
-    note: "PREPARATION",
-  },
-  {
-    number: "02",
-    title: "Protect and schedule access",
-    text: "The system's intended security flow applies protection and uses configured access timing for authorised users.",
-    note: "PROTECTION",
-  },
-  {
-    number: "03",
-    title: "Retrieve at the examination centre",
-    text: "Authorised personnel retrieve the required paper for the relevant examination session and follow the centre's printing procedure.",
-    note: "DISTRIBUTION",
-  },
-  {
-    number: "04",
-    title: "Review records if an incident occurs",
-    text: "Available activity records and forensic markings may support a review if a paper is suspected to have leaked.",
-    note: "INVESTIGATION",
-  },
-];*/
-
-function Navbar() {
-  const navigate = useNavigate();
-  const location = useLocation();
-  const links = [
-  { label: "Home", to: "/" },
-  { label: "How It Works", to: "/how-it-works" },
-  { label: "Features", to: "/features" },
-  { label: "About Us", to: "/about" },
-  { label: "Contact", to: "/contact" },
-];
-
-  return (
-    <header className="border-b border-white/10 bg-[#07111d]">
-      <nav className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-8 gap-y-4 px-5 py-4 sm:px-8">
-        <Link to="/" className="flex shrink-0 items-center gap-3" aria-label="NETRA home">
-          <span className="flex h-10 w-10 items-center justify-center border border-sky-300/30 bg-sky-300/[0.07] text-sky-300">
-            <ShieldCheck size={23} strokeWidth={1.6} />
-          </span>
-          <span>
-            <span className="block text-lg font-semibold tracking-[0.16em] text-white">N.E.T.R.A.</span>
-            <span className="mt-0.5 hidden text-[9px] tracking-[0.12em] text-slate-400 sm:block">NODAL ENCRYPTED TRANSMISSION & RETRIEVAL</span>
-          </span>
-        </Link>
-
-        <div className="order-3 flex w-full items-center gap-x-5 gap-y-2 overflow-x-auto border-t border-white/[0.07] pt-3 text-sm md:order-2 md:w-auto md:border-0 md:pt-0">
-          {links.map(({ label, to }) => {
-            const active = location.pathname === to;
-            return (
-              <Link
-                key={to}
-                to={to}
-                aria-current={active ? "page" : undefined}
-                className={`whitespace-nowrap border-b pb-2 transition-colors md:pb-1 ${
-                  active
-                    ? "border-sky-300 text-white"
-                    : "border-transparent text-slate-400 hover:border-white/30 hover:text-white"
-                }`}
-              >
-                {label}
-              </Link>
-            );
-          })}
-        </div>
-
-        <button
-          onClick={() => navigate("/login")}
-          className="order-2 border border-white/20 px-4 py-2 text-sm font-medium text-white transition hover:border-sky-300/60 hover:bg-white/[0.04] md:order-3"
-        >
-          Login <ArrowRight className="ml-1 inline" size={14} />
-        </button>
-      </nav>
-    </header>
-  );
-}
-
-function Footer() {
-  return (
-    <footer className="border-t border-white/10 bg-[#050c15] px-5 py-6 sm:px-8">
-      <div className="mx-auto flex max-w-7xl flex-col justify-between gap-3 text-xs text-slate-500 sm:flex-row sm:items-center">
-        <p>© {new Date().getFullYear()} N.E.T.R.A. · Examination security workflow</p>
-        <p>Confidentiality · Controlled access · Traceability</p>
-      </div>
-    </footer>
-  );
-}
-
 function Layout({ children }) {
   return (
-    <div className="min-h-screen bg-[#07111d] text-white">
-      <Navbar />
+    <div className="min-h-screen bg-bg text-text">
+      <Header />
       <main>{children}</main>
       <Footer />
     </div>
@@ -176,14 +84,14 @@ function SectionLabel({ children }) {
 function PageIntro({ index, label, title, description }) {
   return (
     <div className="grid gap-8 border-b border-white/10 pb-10 md:grid-cols-[150px_minmax(0,1fr)] md:gap-12 md:pb-12">
-      <div className="flex items-start gap-3 text-xs tracking-[0.16em] text-slate-500 md:block">
+      <div className="flex items-start gap-3 text-xs tracking-[0.16em] text-muted md:block">
         <span className="text-sky-300">{index}</span>
         <span className="hidden md:inline">/</span>
         <span>{label}</span>
       </div>
       <div className="max-w-4xl">
-        <h1 className="text-3xl font-semibold leading-tight tracking-[-0.035em] text-white sm:text-4xl lg:text-5xl">{title}</h1>
-        <p className="mt-5 max-w-3xl text-base leading-7 text-slate-400 sm:text-lg sm:leading-8">{description}</p>
+        <h1 className="text-3xl font-semibold leading-tight tracking-[-0.035em] text-text sm:text-4xl lg:text-5xl">{title}</h1>
+        <p className="mt-5 max-w-3xl text-base leading-7 text-muted sm:text-lg sm:leading-8">{description}</p>
       </div>
     </div>
   );
@@ -197,17 +105,17 @@ export function About() {
           index="01"
           label="ABOUT THE PROJECT"
           title={<>A controlled route for sensitive examination material.</>}
-          description="N.E.T.R.A. — Nodal Encrypted Transmission & Retrieval for Assessments — is a project focused on protecting examination-paper handling through access control, secure retrieval and forensic traceability."
+          description="N.E.T.R.A. â€” Nodal Encrypted Transmission & Retrieval for Assessments â€” is a project focused on protecting examination-paper handling through access control, secure retrieval and forensic traceability."
         />
 
         <div className="grid gap-12 py-12 md:grid-cols-[1.05fr_0.95fr] md:gap-20 md:py-16">
           <div>
             <SectionLabel>Why this matters</SectionLabel>
             <h2 className="max-w-xl text-2xl font-medium leading-snug tracking-tight sm:text-3xl">Examination security is a process, not a single feature.</h2>
-            <p className="mt-5 max-w-2xl leading-7 text-slate-400">
+            <p className="mt-5 max-w-2xl leading-7 text-muted">
               Question papers pass through several stages before an examination begins. Each hand-off creates a need to control who can access the material, when it becomes available and how activity can be reviewed later.
             </p>
-            <p className="mt-4 max-w-2xl leading-7 text-slate-400">
+            <p className="mt-4 max-w-2xl leading-7 text-muted">
               NETRA brings these concerns into one proposed workflow. Its effectiveness depends on the implemented modules, deployment configuration and the procedures followed by the people using it.
             </p>
           </div>
@@ -221,8 +129,8 @@ export function About() {
               <div key={number} className="grid grid-cols-[42px_1fr] gap-4 border-b border-white/10 py-5 last:border-b-0">
                 <span className="pt-1 text-xs tracking-widest text-sky-300">{number}</span>
                 <div>
-                  <h3 className="font-medium text-white">{title}</h3>
-                  <p className="mt-1.5 text-sm leading-6 text-slate-400">{text}</p>
+                  <h3 className="font-medium text-text">{title}</h3>
+                  <p className="mt-1.5 text-sm leading-6 text-muted">{text}</p>
                 </div>
               </div>
             ))}
@@ -231,10 +139,10 @@ export function About() {
 
         <div className="flex flex-col justify-between gap-6 border-t border-white/10 pt-7 sm:flex-row sm:items-center">
           <div>
-            <p className="text-sm font-medium text-white">Explore the system workflow</p>
-            <p className="mt-1 text-sm text-slate-500">See how the stages fit together.</p>
+            <p className="text-sm font-medium text-text">Explore the system workflow</p>
+            <p className="mt-1 text-sm text-muted">See how the stages fit together.</p>
           </div>
-          <Link to="/how-it-works" className="inline-flex items-center gap-2 self-start border border-white/20 px-4 py-3 text-sm text-white transition hover:border-sky-300/50 hover:text-sky-200 sm:self-auto">
+          <Link to="/how-it-works" className="inline-flex items-center gap-2 self-start border border-white/20 px-4 py-3 text-sm text-text transition hover:border-sky-300/50 hover:text-sky-200 sm:self-auto">
             View workflow <ChevronRight size={16} />
           </Link>
         </div>
@@ -297,15 +205,15 @@ export function HowItWorks() {
               NETRA / SYSTEM WORKFLOW
             </p>
 
-            <h1 className="text-4xl font-semibold leading-tight tracking-tight text-white sm:text-6xl">
+            <h1 className="text-4xl font-semibold leading-tight tracking-tight text-text sm:text-6xl">
               Five stages.
               <br />
-              <span className="text-slate-400">
+              <span className="text-muted">
                 One accountable workflow.
               </span>
             </h1>
 
-            <p className="mt-7 max-w-2xl text-base leading-8 text-slate-300">
+            <p className="mt-7 max-w-2xl text-base leading-8 text-secondary">
               NETRA is designed to support the secure handling of examination
               papers, from preparation and controlled distribution to
               traceability when a potential leak needs investigation.
@@ -314,26 +222,26 @@ export function HowItWorks() {
 
           <div className="mt-14 grid gap-3 border-y border-white/15 py-5 sm:grid-cols-3">
             <div>
-              <p className="text-xs uppercase tracking-wider text-slate-500">
+              <p className="text-xs uppercase tracking-wider text-muted">
                 Process
               </p>
-              <p className="mt-2 text-sm font-medium text-white">
+              <p className="mt-2 text-sm font-medium text-text">
                 Preparation to investigation
               </p>
             </div>
             <div>
-              <p className="text-xs uppercase tracking-wider text-slate-500">
+              <p className="text-xs uppercase tracking-wider text-muted">
                 Primary focus
               </p>
-              <p className="mt-2 text-sm font-medium text-white">
+              <p className="mt-2 text-sm font-medium text-text">
                 Confidentiality and access control
               </p>
             </div>
             <div>
-              <p className="text-xs uppercase tracking-wider text-slate-500">
+              <p className="text-xs uppercase tracking-wider text-muted">
                 Supporting evidence
               </p>
-              <p className="mt-2 text-sm font-medium text-white">
+              <p className="mt-2 text-sm font-medium text-text">
                 Available audit and watermark data
               </p>
             </div>
@@ -352,20 +260,20 @@ export function HowItWorks() {
                 </div>
 
                 <div>
-                  <p className="text-[11px] font-semibold tracking-[0.18em] text-slate-500">
+                  <p className="text-[11px] font-semibold tracking-[0.18em] text-muted">
                     {stage.label}
                   </p>
-                  <h2 className="mt-3 text-xl font-semibold text-white sm:text-2xl">
+                  <h2 className="mt-3 text-xl font-semibold text-text sm:text-2xl">
                     {stage.title}
                   </h2>
-                  <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-400">
+                  <p className="mt-3 max-w-2xl text-sm leading-7 text-muted">
                     {stage.description}
                   </p>
                 </div>
 
                 <div className="flex items-start sm:justify-end">
                   <div className="border-l-2 border-sky-300/40 py-1 pl-4">
-                    <p className="text-[10px] uppercase tracking-wider text-slate-500">
+                    <p className="text-[10px] uppercase tracking-wider text-muted">
                       Stage outcome
                     </p>
                     <p className="mt-2 text-sm text-slate-200">
@@ -382,7 +290,7 @@ export function HowItWorks() {
               <p className="text-xs font-semibold uppercase tracking-[0.15em] text-sky-300">
                 Implementation note
               </p>
-              <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-400">
+              <p className="mt-3 max-w-2xl text-sm leading-7 text-muted">
                 This is the intended high-level workflow. Actual steps and
                 security controls depend on the modules implemented and
                 configured in the deployed system.
@@ -391,7 +299,7 @@ export function HowItWorks() {
 
             <Link
               to="/features"
-              className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-white transition hover:text-sky-300"
+              className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-text transition hover:text-sky-300"
             >
               Explore features <ArrowRight size={17} />
             </Link>
@@ -415,7 +323,7 @@ export function FeaturesPage() {
         />
 
         <div className="py-8 sm:py-12">
-          <div className="hidden grid-cols-[64px_minmax(180px,0.8fr)_150px_minmax(0,1.4fr)] gap-6 border-b border-white/15 pb-3 text-[10px] uppercase tracking-[0.18em] text-slate-500 md:grid">
+          <div className="hidden grid-cols-[64px_minmax(180px,0.8fr)_150px_minmax(0,1.4fr)] gap-6 border-b border-white/15 pb-3 text-[10px] uppercase tracking-[0.18em] text-muted md:grid">
             <span>No.</span><span>Capability</span><span>Focus</span><span>Purpose</span>
           </div>
           {features.map(({ number, icon: Icon, title, tag, text }) => (
@@ -423,17 +331,17 @@ export function FeaturesPage() {
               <span className="text-xs tracking-widest text-sky-300">{number}</span>
               <div className="flex items-start gap-3">
                 <Icon size={19} strokeWidth={1.6} className="mt-0.5 shrink-0 text-sky-300" />
-                <h2 className="font-medium text-white">{title}</h2>
+                <h2 className="font-medium text-text">{title}</h2>
               </div>
-              <p className="text-[10px] font-medium tracking-[0.16em] text-slate-500">{tag}</p>
-              <p className="text-sm leading-7 text-slate-400">{text}</p>
+              <p className="text-[10px] font-medium tracking-[0.16em] text-muted">{tag}</p>
+              <p className="text-sm leading-7 text-muted">{text}</p>
             </article>
           ))}
         </div>
 
         <div className="flex flex-col justify-between gap-5 border-t border-white/10 pt-7 sm:flex-row sm:items-center">
-          <p className="max-w-2xl text-sm leading-6 text-slate-400">The capabilities shown describe the project's intended design; their availability depends on the modules implemented and configured.</p>
-          <Link to="/contact" className="inline-flex items-center gap-2 self-start border border-white/20 px-4 py-3 text-sm text-white transition hover:border-sky-300/50 hover:text-sky-200 sm:self-auto">
+          <p className="max-w-2xl text-sm leading-6 text-muted">The capabilities shown describe the project's intended design; their availability depends on the modules implemented and configured.</p>
+          <Link to="/contact" className="inline-flex items-center gap-2 self-start border border-white/20 px-4 py-3 text-sm text-text transition hover:border-sky-300/50 hover:text-sky-200 sm:self-auto">
             Contact the project team <ArrowRight size={15} />
           </Link>
         </div>
@@ -474,7 +382,7 @@ export function Contact() {
   }
 
   const formattedMessage = [
-    "NETRA — Project Enquiry",
+    "NETRA â€” Project Enquiry",
     "",
     `Name: ${form.name}`,
     `Email: ${form.email}`,
@@ -507,7 +415,7 @@ export function Contact() {
   }
 
   const inputClass =
-    "mt-2 w-full border border-white/15 bg-[#050c15] px-3.5 py-3 text-sm text-white outline-none transition placeholder:text-slate-600 focus:border-sky-300/70";
+    "mt-2 w-full border border-white/15 bg-accent px-3.5 py-3 text-sm text-text outline-none transition placeholder:text-secondary focus:border-sky-300/70";
 
   return (
     <Layout>
@@ -527,7 +435,7 @@ export function Contact() {
               A useful message starts with context.
             </h2>
 
-            <p className="mt-4 text-sm leading-7 text-slate-400">
+            <p className="mt-4 text-sm leading-7 text-muted">
               Tell us which part of the project your question relates to and
               what you expected to happen. That makes it easier to understand
               the issue.
@@ -540,10 +448,10 @@ export function Contact() {
                   className="mt-0.5 shrink-0 text-sky-300"
                 />
                 <div>
-                  <p className="text-sm font-medium text-white">
+                  <p className="text-sm font-medium text-text">
                     Project feedback
                   </p>
-                  <p className="mt-1 text-xs leading-5 text-slate-500">
+                  <p className="mt-1 text-xs leading-5 text-muted">
                     UI, navigation or workflow suggestions.
                   </p>
                 </div>
@@ -555,8 +463,8 @@ export function Contact() {
                   className="mt-0.5 shrink-0 text-sky-300"
                 />
                 <div>
-                  <p className="text-sm font-medium text-white">Issue report</p>
-                  <p className="mt-1 text-xs leading-5 text-slate-500">
+                  <p className="text-sm font-medium text-text">Issue report</p>
+                  <p className="mt-1 text-xs leading-5 text-muted">
                     Include the page and steps that reproduce the issue.
                   </p>
                 </div>
@@ -568,10 +476,10 @@ export function Contact() {
                   className="mt-0.5 shrink-0 text-sky-300"
                 />
                 <div>
-                  <p className="text-sm font-medium text-white">
+                  <p className="text-sm font-medium text-text">
                     Email delivery
                   </p>
-                  <p className="mt-1 text-xs leading-5 text-slate-500">
+                  <p className="mt-1 text-xs leading-5 text-muted">
                     Prepare the message here, then send it using your email app.
                   </p>
                 </div>
@@ -586,18 +494,18 @@ export function Contact() {
             <div className="mb-7 flex items-start justify-between gap-4 border-b border-white/10 pb-5">
               <div>
                 <h2 className="text-lg font-medium">Contact form</h2>
-                <p className="mt-1 text-xs text-slate-500">
+                <p className="mt-1 text-xs text-muted">
                   All fields are required.
                 </p>
               </div>
 
-              <span className="border border-white/10 px-2.5 py-1 text-[10px] tracking-wider text-slate-500">
+              <span className="border border-white/10 px-2.5 py-1 text-[10px] tracking-wider text-muted">
                 NETRA / MESSAGE
               </span>
             </div>
 
             <div className="grid gap-5 sm:grid-cols-2">
-              <label className="block text-sm text-slate-300">
+              <label className="block text-sm text-secondary">
                 Full name
                 <input
                   required
@@ -613,7 +521,7 @@ export function Contact() {
                 />
               </label>
 
-              <label className="block text-sm text-slate-300">
+              <label className="block text-sm text-secondary">
                 Email address
                 <input
                   required
@@ -628,7 +536,7 @@ export function Contact() {
               </label>
             </div>
 
-            <label className="mt-5 block text-sm text-slate-300">
+            <label className="mt-5 block text-sm text-secondary">
               Subject
               <input
                 required
@@ -642,7 +550,7 @@ export function Contact() {
               />
             </label>
 
-            <label className="mt-5 block text-sm text-slate-300">
+            <label className="mt-5 block text-sm text-secondary">
               Message
               <textarea
                 required
@@ -655,14 +563,14 @@ export function Contact() {
                 placeholder="Describe your question or feedback..."
                 className={`${inputClass} resize-y`}
               />
-              <span className="mt-1 block text-right text-xs text-slate-500">
+              <span className="mt-1 block text-right text-xs text-muted">
                 {form.message.length}/5000
               </span>
             </label>
 
             <button
               type="submit"
-              className="mt-6 inline-flex items-center gap-2 border border-sky-300/50 bg-sky-300/[0.08] px-5 py-3 text-sm font-medium text-white transition hover:bg-sky-300/[0.15]"
+              className="mt-6 inline-flex items-center gap-2 border border-sky-300/50 bg-sky-300/[0.08] px-5 py-3 text-sm font-medium text-text transition hover:bg-sky-300/[0.15]"
             >
               Prepare message <ArrowRight size={15} />
             </button>
@@ -670,7 +578,7 @@ export function Contact() {
             {submitted && (
               <div
                 role="status"
-                className="mt-6 border border-white/15 bg-white/[0.03] p-5"
+                className="mt-6 border border-white/15 bg-surface/[0.03] p-5"
               >
                 <div className="flex items-start gap-3">
                   <CheckCircle2
@@ -678,10 +586,10 @@ export function Contact() {
                     className="mt-0.5 shrink-0 text-sky-300"
                   />
                   <div>
-                    <p className="text-sm font-medium text-white">
+                    <p className="text-sm font-medium text-text">
                       Message prepared
                     </p>
-                    <p className="mt-2 text-sm leading-6 text-slate-400">
+                    <p className="mt-2 text-sm leading-6 text-muted">
                       {feedback}
                     </p>
                   </div>
@@ -691,7 +599,7 @@ export function Contact() {
                   <button
                     type="button"
                     onClick={copyMessage}
-                    className="border border-white/20 px-4 py-2.5 text-sm text-white transition hover:bg-white/[0.06]"
+                    className="border border-white/20 px-4 py-2.5 text-sm text-text transition hover:bg-surface/[0.06]"
                   >
                     Copy message
                   </button>
@@ -699,13 +607,13 @@ export function Contact() {
                   <button
                     type="button"
                     onClick={openEmailApp}
-                    className="inline-flex items-center gap-2 border border-sky-300/40 bg-sky-300/[0.08] px-4 py-2.5 text-sm text-white transition hover:bg-sky-300/[0.15]"
+                    className="inline-flex items-center gap-2 border border-sky-300/40 bg-sky-300/[0.08] px-4 py-2.5 text-sm text-text transition hover:bg-sky-300/[0.15]"
                   >
                     Open email app <ArrowRight size={14} />
                   </button>
                 </div>
 
-                <p className="mt-4 text-xs leading-5 text-slate-500">
+                <p className="mt-4 text-xs leading-5 text-muted">
                   No message is sent or stored by this page. Add the project's
                   actual email address before sending. Delivery is not confirmed
                   by opening your email app.

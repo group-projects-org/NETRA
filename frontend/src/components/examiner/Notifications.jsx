@@ -23,16 +23,16 @@ export default function Notifications({
                   item.type === "warning"
                     ? "bg-red-500"
                     : item.type === "info"
-                    ? "bg-blue-500"
+                    ? "bg-accent/100"
                     : "bg-emerald-500"
                 }`}
               />
               <div className="min-w-0 flex-1">
                 <div className="flex justify-between gap-2">
-                  <p className="text-xs font-medium text-slate-800">{item.title}</p>
-                  <span className="text-[10px] text-slate-400">{item.time}</span>
+                  <p className="text-xs font-medium text-text">{item.title}</p>
+                  <span className="text-[10px] text-muted">{item.time}</span>
                 </div>
-                <p className="mt-1 text-[11px] leading-4 text-slate-500">
+                <p className="mt-1 text-[11px] leading-4 text-muted">
                   {item.message}
                 </p>
               </div>

@@ -32,7 +32,7 @@ const getExaminerProfile = () => {
 function Card({ children, className = "" }) {
   return (
     <div
-      className={`rounded-xl border border-slate-200 bg-white shadow-[0_2px_10px_rgba(15,23,42,0.03)] ${className}`}
+      className={`rounded-xl border border-border bg-surface shadow-[0_2px_10px_rgba(15,23,42,0.03)] ${className}`}
     >
       {children}
     </div>
@@ -41,16 +41,16 @@ function Card({ children, className = "" }) {
 
 function SectionHeader({ icon: Icon, title, action, onAction }) {
   return (
-    <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
+    <div className="flex items-center justify-between border-b border-border/60 px-5 py-4">
       <div className="flex items-center gap-2.5">
-        <Icon size={19} className="text-[#1d5b88]" />
-        <h2 className="text-[15px] font-semibold text-slate-900">{title}</h2>
+        <Icon size={19} className="text-accent" />
+        <h2 className="text-[15px] font-semibold text-text">{title}</h2>
       </div>
 
       {action && (
         <button
           onClick={onAction}
-          className="flex items-center gap-1 text-xs font-medium text-[#1264a3] transition hover:text-[#0b4b7a]"
+          className="flex items-center gap-1 text-xs font-medium text-accent transition hover:text-accent"
         >
           {action}
           <ChevronRight size={14} />
@@ -63,15 +63,15 @@ function SectionHeader({ icon: Icon, title, action, onAction }) {
 function StatCard({ icon: Icon, count, title, subtitle, tone, onClick }) {
   const tones = {
     blue: {
-      icon: "bg-blue-50 text-blue-600",
+      icon: "bg-accent/10 text-accent",
       border: "hover:border-blue-200",
     },
     amber: {
-      icon: "bg-amber-50 text-amber-600",
+      icon: "bg-warning/10 text-warning",
       border: "hover:border-amber-200",
     },
     green: {
-      icon: "bg-emerald-50 text-emerald-600",
+      icon: "bg-success/10 text-success",
       border: "hover:border-emerald-200",
     },
     purple: {
@@ -82,18 +82,18 @@ function StatCard({ icon: Icon, count, title, subtitle, tone, onClick }) {
 
   const current = tones[tone];
   return (
-    <button onClick={onClick} className={`group rounded-xl border border-slate-200 bg-white p-4 text-left shadow-[0_2px_10px_rgba(15,23,42,0.025)] transition hover:-translate-y-[1px] ${current.border}`}>
+    <button onClick={onClick} className={`group rounded-xl border border-border bg-surface p-4 text-left shadow-[0_2px_10px_rgba(15,23,42,0.025)] transition hover:-translate-y-[1px] ${current.border}`}>
       <div className="flex items-start justify-between">
         <div className={`flex h-10 w-10 items-center justify-center rounded-full ${current.icon}`}>
           <Icon size={20} />
         </div>
 
-        <ChevronRight size={17} className="mt-1 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-slate-500"/>
+        <ChevronRight size={17} className="mt-1 text-secondary transition group-hover:translate-x-0.5 group-hover:text-muted"/>
       </div>
 
-      <div className="mt-3 text-[28px] font-semibold leading-none text-slate-900">{count} </div>
-      <div className="mt-2 text-sm font-semibold text-slate-900">{title}</div>
-      <div className="mt-1 text-xs text-slate-500">{subtitle}</div>
+      <div className="mt-3 text-[28px] font-semibold leading-none text-text">{count} </div>
+      <div className="mt-2 text-sm font-semibold text-text">{title}</div>
+      <div className="mt-1 text-xs text-muted">{subtitle}</div>
     </button>
   );
 }
@@ -512,15 +512,15 @@ export default function ExaminerDashboard() {
       )}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-[248px] flex-col bg-[#071c2f] text-white transition-transform duration-200 lg:static lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-50 flex w-[248px] flex-col bg-bg text-text transition-transform duration-200 lg:static lg:translate-x-0 ${
           mobileSidebar ? "translate-x-0" : "-translate-x-full"
         }`}
       >
         {/* Brand */}
         <div className="px-6 pb-6 pt-7">
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-[#16456b] shadow-lg">
-              <Shield size={24} className="text-[#8fc9e8]" />
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-accent shadow-lg">
+              <Shield size={24} className="text-accent" />
             </div>
 
             <div>
@@ -528,7 +528,7 @@ export default function ExaminerDashboard() {
                 N.E.T.R.A.
               </div>
 
-              <div className="mt-0.5 max-w-[145px] text-[9px] leading-3 text-slate-300">
+              <div className="mt-0.5 max-w-[145px] text-[9px] leading-3 text-secondary">
                 Nodal Encrypted Transmission
                 <br />
                 & Retrieval for Assessments
@@ -545,7 +545,7 @@ export default function ExaminerDashboard() {
             return (
               <button key={item.id} onClick={() => navigate(item.id)}
                 className={`mb-1 flex w-full items-center gap-3 rounded-lg px-4 py-3 text-sm transition ${
-                  isActive(item.id) ? "bg-[#164e7b] text-white shadow-sm" : "text-slate-300 hover:bg-white/5 hover:text-white"
+                  isActive(item.id) ? "bg-bg text-text shadow-sm" : "text-secondary hover:bg-surface/5 hover:text-text"
                 }`} >
                 <Icon size={19} strokeWidth={1.8} />
                 <span>{item.label}</span>
@@ -553,13 +553,13 @@ export default function ExaminerDashboard() {
             );
           })}
 
-          <div className="my-5 h-px bg-white/10" />
+          <div className="my-5 h-px bg-surface/10" />
           {secondaryNav.map((item) => {
             const Icon = item.icon;
 
             return (
               <button key={item.id} onClick={() => navigate(item.id)} className={`mb-1 flex w-full items-center gap-3 rounded-lg px-4 py-3 text-sm transition ${
-                  isActive(item.id) ? "bg-[#164e7b] text-white shadow-sm" : "text-slate-300 hover:bg-white/5 hover:text-white"
+                  isActive(item.id) ? "bg-bg text-text shadow-sm" : "text-secondary hover:bg-surface/5 hover:text-text"
                 }`} >
                 <Icon size={19} strokeWidth={1.8} />
                 <span>{item.label}</span>
@@ -567,7 +567,7 @@ export default function ExaminerDashboard() {
             );
           })}
 
-          <button onClick={handleLogout} className="mt-1 flex w-full items-center gap-3 rounded-lg px-4 py-3 text-sm text-slate-300 transition hover:bg-white/5 hover:text-white">
+          <button onClick={handleLogout} className="mt-1 flex w-full items-center gap-3 rounded-lg px-4 py-3 text-sm text-secondary transition hover:bg-surface/5 hover:text-text">
             <LogOut size={19} strokeWidth={1.8} />
             <span>Logout</span>
           </button>
@@ -576,17 +576,17 @@ export default function ExaminerDashboard() {
         {/* Sidebar footer */}
         <div className="mt-auto overflow-hidden px-7 pb-8 pt-10">
           <div className="relative h-20 opacity-30">
-            <div className="absolute -bottom-16 -left-16 h-28 w-72 rotate-[-12deg] rounded-[50%] border-t border-[#4384b4]" />
-            <div className="absolute -bottom-12 -left-20 h-24 w-80 rotate-[-12deg] rounded-[50%] border-t border-[#4384b4]" />
-            <div className="absolute -bottom-8 -left-10 h-20 w-72 rotate-[-12deg] rounded-[50%] border-t border-[#4384b4]" />
+            <div className="absolute -bottom-16 -left-16 h-28 w-72 rotate-[-12deg] rounded-[50%] border-t border-border" />
+            <div className="absolute -bottom-12 -left-20 h-24 w-80 rotate-[-12deg] rounded-[50%] border-t border-border" />
+            <div className="absolute -bottom-8 -left-10 h-20 w-72 rotate-[-12deg] rounded-[50%] border-t border-border" />
           </div>
 
           <div className="mt-1">
             <div className="text-[12px] font-semibold tracking-[0.28em]">
               N.E.T.R.A.
             </div>
-            <div className="mt-1 text-[10px] text-slate-400">
-              Secure • Transparent • Trusted
+            <div className="mt-1 text-[10px] text-muted">
+              Secure â€¢ Transparent â€¢ Trusted
             </div>
           </div>
         </div>
@@ -595,16 +595,16 @@ export default function ExaminerDashboard() {
   );
 
   const Header = () => (
-    <header className="relative flex h-[80px] shrink-0 items-center border-b border-slate-200 bg-white px-4 sm:px-6 lg:px-8">
+    <header className="relative flex h-[80px] shrink-0 items-center border-b border-border bg-surface px-4 sm:px-6 lg:px-8">
       <button onClick={() => setMobileSidebar(true)}
-        className="mr-4 rounded-lg p-2 text-slate-600 hover:bg-slate-100 lg:hidden"
+        className="mr-4 rounded-lg p-2 text-secondary hover:bg-surface-elevated lg:hidden"
       >
         <Menu size={21} />
       </button>
 
       {/* Search */}
       <div className="relative w-full max-w-[520px]">
-        <Search size={18} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#46718f]"/>
+        <Search size={18} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-accent"/>
 
         <input value={search} onChange={(e) => { setSearch(e.target.value);
          if (view !== "papers") {
@@ -612,7 +612,7 @@ export default function ExaminerDashboard() {
             }
           }}
           placeholder="Search assigned exams, subjects, topics..."
-          className="h-[42px] w-full rounded-lg border border-[#d5e0eb] bg-[#f7fafd] pl-11 pr-4 text-sm text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-[#4d83aa] focus:bg-white focus:ring-2 focus:ring-[#dbeaf5]"
+          className="h-[42px] w-full rounded-lg border border-border bg-accent pl-11 pr-4 text-sm text-secondary outline-none transition placeholder:text-muted focus:border-border focus:bg-surface focus:ring-2 focus:ring-[#dbeaf5]"
         />
       </div>
       <div className="ml-auto flex items-center gap-4">
@@ -625,38 +625,38 @@ export default function ExaminerDashboard() {
               setProfileOpen(false);
               if (willOpen) fetchNotifications();
             }}
-            className="relative rounded-lg p-2 text-slate-600 hover:bg-slate-100">
+            className="relative rounded-lg p-2 text-secondary hover:bg-surface-elevated">
             <Bell size={21} strokeWidth={1.8} />
 
             {unreadNotifications > 0 && (
-              <span className="absolute right-0.5 top-0.5 flex h-[16px] min-w-[16px] items-center justify-center rounded-full bg-red-500 px-1 text-[9px] font-semibold text-white">
+              <span className="absolute right-0.5 top-0.5 flex h-[16px] min-w-[16px] items-center justify-center rounded-full bg-red-500 px-1 text-[9px] font-semibold text-text">
                 {unreadNotifications}
               </span>
             )}
           </button>
 
           {notificationOpen && (
-            <div className="absolute right-0 top-12 z-50 w-[350px] overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xl">
-              <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3">
-                <div className="font-semibold text-slate-900">
+            <div className="absolute right-0 top-12 z-50 w-[350px] overflow-hidden rounded-xl border border-border bg-surface shadow-xl">
+              <div className="flex items-center justify-between border-b border-border/60 px-4 py-3">
+                <div className="font-semibold text-text">
                   Notifications
                 </div>
 
-                <button onClick={markNotificationsRead} disabled={unreadNotifications === 0 || markingAllRead} className="text-xs font-medium text-[#1264a3] disabled:cursor-not-allowed disabled:opacity-40">
+                <button onClick={markNotificationsRead} disabled={unreadNotifications === 0 || markingAllRead} className="text-xs font-medium text-accent disabled:cursor-not-allowed disabled:opacity-40">
                   {markingAllRead ? "Marking..." : "Mark all as read"}
                 </button>
               </div>
 
               <div className="max-h-[380px] overflow-y-auto">
                 {notificationsLoading ? (
-                  <p className="px-4 py-8 text-center text-sm text-slate-500">Loading notifications...</p>
+                  <p className="px-4 py-8 text-center text-sm text-muted">Loading notifications...</p>
                 ) : notificationsError ? (
-                  <p className="px-4 py-6 text-center text-xs text-red-600">{notificationsError}</p>
+                  <p className="px-4 py-6 text-center text-xs text-error">{notificationsError}</p>
                 ) : notifications.length === 0 ? (
-                  <p className="px-4 py-8 text-center text-sm text-slate-500">No notifications yet.</p>
+                  <p className="px-4 py-8 text-center text-sm text-muted">No notifications yet.</p>
                 ) : notifications.map((notification) => (
-                  <div key={notification.id} className={`border-b border-slate-100 px-4 py-3 last:border-0 ${
-                      notification.unread ? "bg-[#f8fbfe]" : ""
+                  <div key={notification.id} className={`border-b border-border/60 px-4 py-3 last:border-0 ${
+                      notification.unread ? "bg-accent" : ""
                     }`}>
                     <div className="flex gap-3">
                       <div
@@ -664,21 +664,21 @@ export default function ExaminerDashboard() {
                           notification.type === "warning"
                             ? "bg-red-500"
                             : notification.type === "info"
-                            ? "bg-blue-500"
+                            ? "bg-accent/100"
                             : "bg-emerald-500"
                         }`}/>
 
                       <div className="min-w-0">
                         <div className="flex justify-between gap-3">
-                          <p className="text-sm font-medium text-slate-800">
+                          <p className="text-sm font-medium text-text">
                             {notification.title}
                           </p>
-                          <span className="whitespace-nowrap text-[10px] text-slate-400">
+                          <span className="whitespace-nowrap text-[10px] text-muted">
                             {notification.time}
                           </span>
                         </div>
 
-                        <p className="mt-1 text-xs leading-5 text-slate-500">
+                        <p className="mt-1 text-xs leading-5 text-muted">
                           {notification.message}
                         </p>
                       </div>
@@ -696,36 +696,36 @@ export default function ExaminerDashboard() {
               setProfileOpen((v) => !v);
               setNotificationOpen(false);
             }}
-            className="flex items-center gap-3 rounded-lg px-1.5 py-1.5 transition hover:bg-slate-50"
+            className="flex items-center gap-3 rounded-lg px-1.5 py-1.5 transition hover:bg-surface"
           >
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#3e6484] text-sm font-semibold text-white">
+            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-accent text-sm font-semibold text-text">
               {examiner.name.charAt(0)}
             </div>
 
             <div className="hidden text-left sm:block">
-              <div className="text-sm font-semibold text-slate-900">
+              <div className="text-sm font-semibold text-text">
                 {examiner.name}
               </div>
-              <div className="text-xs text-slate-500">
-                Examiner <span className="mx-1">•</span> {examiner.id}
+              <div className="text-xs text-muted">
+                Examiner <span className="mx-1">â€¢</span> {examiner.id}
               </div>
             </div>
 
-            <ChevronDown size={16} className={`hidden text-slate-500 transition sm:block ${profileOpen ? "rotate-180" : ""}`}/>
+            <ChevronDown size={16} className={`hidden text-muted transition sm:block ${profileOpen ? "rotate-180" : ""}`}/>
           </button>
           {profileOpen && (
-            <div className="absolute right-0 top-14 z-50 w-52 rounded-xl border border-slate-200 bg-white p-2 shadow-xl">
+            <div className="absolute right-0 top-14 z-50 w-52 rounded-xl border border-border bg-surface p-2 shadow-xl">
               <button
                 onClick={() => navigate("profile")}
-                className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-slate-700 hover:bg-slate-50"
+                className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-secondary hover:bg-surface"
               >
                 <UserCircle size={17} />
                 My Profile
               </button>
 
-              <div className="my-1 h-px bg-slate-100" />
+              <div className="my-1 h-px bg-surface-elevated" />
               
-              <button onClick={handleLogout} className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-red-600 hover:bg-red-50">
+              <button onClick={handleLogout} className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-error hover:bg-red-50">
                 <LogOut size={17} />
                 Logout
               </button>
@@ -748,13 +748,13 @@ export default function ExaminerDashboard() {
     return (
       <div className="space-y-5">
         {/* Page introduction */}
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white px-6 py-5">
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-border bg-surface px-6 py-5">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#1765a0]">Examiner workspace</p>
-            <h1 className="mt-1 text-2xl font-semibold tracking-tight text-slate-900">Welcome back, {examiner.name || "Examiner"}</h1>
-            <p className="mt-1 text-sm text-slate-500">Review assigned blueprints, marking instructions and submission deadlines.</p>
+            <p className="text-xs font-semibold uppercase tracking-wider text-accent">Examiner workspace</p>
+            <h1 className="mt-1 text-2xl font-semibold tracking-tight text-text">Welcome back, {examiner.name || "Examiner"}</h1>
+            <p className="mt-1 text-sm text-muted">Review assigned blueprints, marking instructions and submission deadlines.</p>
           </div>
-          <div className="rounded-lg bg-slate-50 px-3.5 py-2 text-sm font-medium text-slate-600">
+          <div className="rounded-lg bg-surface px-3.5 py-2 text-sm font-medium text-secondary">
             {new Date().toLocaleDateString("en-IN", { weekday: "short", day: "2-digit", month: "short", year: "numeric" })}
           </div>
         </div>
@@ -776,24 +776,24 @@ export default function ExaminerDashboard() {
               <SectionHeader icon={ClipboardList} title="Assigned Tasks" />
 
               {blueprintsLoading ? (
-                <div className="p-8 text-center text-sm text-slate-500">
+                <div className="p-8 text-center text-sm text-muted">
                   Loading assigned blueprints...
                 </div>
               ) : blueprintsError ? (
                 <div className="p-6 text-center">
-                  <p className="text-sm font-medium text-red-600">{blueprintsError}</p>
+                  <p className="text-sm font-medium text-error">{blueprintsError}</p>
                   <button
                     type="button"
                     onClick={fetchAssignedBlueprints}
-                    className="mt-3 rounded-lg border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#1765a0] hover:bg-slate-50"
+                    className="mt-3 rounded-lg border border-border bg-surface px-3.5 py-1.5 text-xs font-semibold text-accent hover:bg-surface"
                   >
                     Retry
                   </button>
                 </div>
               ) : assignedBlueprints.length === 0 ? (
                 <div className="p-8 text-center">
-                  <p className="text-sm font-medium text-slate-700">No blueprints assigned yet</p>
-                  <p className="mt-1 text-xs text-slate-400">
+                  <p className="text-sm font-medium text-secondary">No blueprints assigned yet</p>
+                  <p className="mt-1 text-xs text-muted">
                     Assigned examination blueprints from the administrator will appear here.
                   </p>
                 </div>
@@ -802,40 +802,40 @@ export default function ExaminerDashboard() {
                   <div className="divide-y divide-slate-100">
                     {visibleBlueprints.map((task) => {
                       return (
-                        <div key={task.id} className="p-5 transition hover:bg-slate-50/70">
+                        <div key={task.id} className="p-5 transition hover:bg-surface/70">
                           <div className="flex flex-wrap items-start justify-between gap-3">
                             <div className="min-w-0">
                               <div className="flex flex-wrap items-center gap-2">
-                                <span className="text-xs font-semibold text-[#1765a0]">{task.code}</span>
-                                <span className="rounded-md bg-slate-100 px-2 py-1 text-[11px] font-medium text-slate-600">{task.status}</span>
+                                <span className="text-xs font-semibold text-accent">{task.code}</span>
+                                <span className="rounded-md bg-surface-elevated px-2 py-1 text-[11px] font-medium text-secondary">{task.status}</span>
                                 {task.distributionType && (
-                                  <span className="rounded-md bg-blue-50 px-2 py-1 text-[11px] font-medium text-[#1d5b88]">
+                                  <span className="rounded-md bg-accent/10 px-2 py-1 text-[11px] font-medium text-accent">
                                     {task.distributionType}
                                   </span>
                                 )}
                                 {task.department && (
-                                  <span className="rounded-md bg-slate-100 px-2 py-1 text-[11px] font-medium text-slate-600">
+                                  <span className="rounded-md bg-surface-elevated px-2 py-1 text-[11px] font-medium text-secondary">
                                     {task.department}
                                   </span>
                                 )}
                               </div>
 
-                              <h3 className="mt-2 text-sm font-semibold text-slate-900">{task.examination}</h3>
-                              <p className="mt-1 text-xs text-slate-500">
-                                Subject: <span className="font-medium text-slate-700">{task.subject}</span>
+                              <h3 className="mt-2 text-sm font-semibold text-text">{task.examination}</h3>
+                              <p className="mt-1 text-xs text-muted">
+                                Subject: <span className="font-medium text-secondary">{task.subject}</span>
                                 {task.totalMarks !== null && (
                                   <>
-                                    <span className="mx-1.5">•</span>
-                                    Total Marks: <span className="font-medium text-slate-700">{task.totalMarks}</span>
+                                    <span className="mx-1.5">â€¢</span>
+                                    Total Marks: <span className="font-medium text-secondary">{task.totalMarks}</span>
                                   </>
                                 )}
                               </p>
                             </div>
 
                             <div className="text-right">
-                              <p className="text-xs text-slate-500">Deadline</p>
-                              <p className="mt-1 flex items-center justify-end gap-1.5 text-xs font-semibold text-slate-700">
-                                <CalendarClock size={14} className="text-amber-600" />
+                              <p className="text-xs text-muted">Deadline</p>
+                              <p className="mt-1 flex items-center justify-end gap-1.5 text-xs font-semibold text-secondary">
+                                <CalendarClock size={14} className="text-warning" />
                                 {task.deadline}
                               </p>
                             </div>
@@ -843,8 +843,8 @@ export default function ExaminerDashboard() {
 
                           {/* Blueprint Sections Breakdown */}
                           {task.sections.length > 0 && (
-                            <div className="mt-4 rounded-lg border border-slate-200/80 bg-slate-50/70 p-3">
-                              <div className="mb-2 flex items-center justify-between text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+                            <div className="mt-4 rounded-lg border border-border/80 bg-surface/70 p-3">
+                              <div className="mb-2 flex items-center justify-between text-[11px] font-semibold uppercase tracking-wide text-muted">
                                 <span>Blueprint Topics ({task.sections.length})</span>
                                 <span>{task.required} Total Questions</span>
                               </div>
@@ -854,15 +854,15 @@ export default function ExaminerDashboard() {
                                     key={sec.id}
                                     className="flex flex-wrap items-center justify-between gap-2 py-2 first:pt-0 last:pb-0 text-xs"
                                   >
-                                    <span className="font-medium text-slate-800">{sec.topicName}</span>
+                                    <span className="font-medium text-text">{sec.topicName}</span>
                                     <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
-                                      <span className="rounded bg-emerald-50 px-2 py-0.5 font-medium text-emerald-700">
+                                      <span className="rounded bg-success/10 px-2 py-0.5 font-medium text-success">
                                         Easy: {sec.easyQuestions}
                                       </span>
-                                      <span className="rounded bg-amber-50 px-2 py-0.5 font-medium text-amber-700">
+                                      <span className="rounded bg-warning/10 px-2 py-0.5 font-medium text-warning">
                                         Medium: {sec.mediumQuestions}
                                       </span>
-                                      <span className="rounded bg-rose-50 px-2 py-0.5 font-medium text-rose-700">
+                                      <span className="rounded bg-error/10 px-2 py-0.5 font-medium text-rose-700">
                                         Hard: {sec.hardQuestions}
                                       </span>
                                     </div>
@@ -872,13 +872,13 @@ export default function ExaminerDashboard() {
                             </div>
                           )}
 
-                          <div className="mt-4 rounded-lg bg-blue-50/70 px-3.5 py-3 text-xs text-slate-700">
-                            <p className="font-semibold text-slate-800">Marking policy</p>
-                            {task.marksMode === "UNIFORM" ? <p className="mt-1">{task.marksPerQuestion} mark(s) for each question</p> : task.marksMode === "DIFFICULTY_BASED" ? <p className="mt-1">Easy {task.easyMarks} · Medium {task.mediumMarks} · Hard {task.hardMarks} marks per question</p> : <p className="mt-1">Refer to the assigned blueprint instructions.</p>}
+                          <div className="mt-4 rounded-lg bg-accent/10/70 px-3.5 py-3 text-xs text-secondary">
+                            <p className="font-semibold text-text">Marking policy</p>
+                            {task.marksMode === "UNIFORM" ? <p className="mt-1">{task.marksPerQuestion} mark(s) for each question</p> : task.marksMode === "DIFFICULTY_BASED" ? <p className="mt-1">Easy {task.easyMarks} Â· Medium {task.mediumMarks} Â· Hard {task.hardMarks} marks per question</p> : <p className="mt-1">Refer to the assigned blueprint instructions.</p>}
                           </div>
 
                           <div className="mt-4 flex justify-end">
-                            <button type="button" onClick={() => { setSelectedBlueprint(task); navigate("create-questions"); }} className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-[#1765a0] transition hover:border-blue-200 hover:bg-blue-50">
+                            <button type="button" onClick={() => { setSelectedBlueprint(task); navigate("create-questions"); }} className="inline-flex items-center gap-2 rounded-lg border border-border bg-surface px-3.5 py-2 text-xs font-semibold text-accent transition hover:border-accent/40 hover:bg-accent/10">
                               Create questions
                               <ChevronRight size={15} />
                             </button>
@@ -888,13 +888,13 @@ export default function ExaminerDashboard() {
                     })}
                   </div>
 
-                  <div className="flex items-center justify-between border-t border-slate-100 bg-slate-50/70 px-5 py-3">
-                    <p className="text-xs text-slate-500">
+                  <div className="flex items-center justify-between border-t border-border/60 bg-surface/70 px-5 py-3">
+                    <p className="text-xs text-muted">
                       Showing {visibleBlueprints.length} of {assignedBlueprints.length} assignments
                     </p>
 
                     {assignedBlueprints.length > 2 && (
-                      <button type="button" onClick={() => setShowAllTasks((current) => !current)} className="inline-flex items-center gap-1 text-xs font-semibold text-[#1264a3] hover:text-[#0b4b7a]">
+                      <button type="button" onClick={() => setShowAllTasks((current) => !current)} className="inline-flex items-center gap-1 text-xs font-semibold text-accent hover:text-accent">
                         {showAllTasks ? "Show fewer" : "View all assignments"}
                         <ChevronRight size={14} />
                       </button>
@@ -908,26 +908,26 @@ export default function ExaminerDashboard() {
             <Card className="overflow-hidden">
               <SectionHeader icon={History} title="Recent Notifications" />
               {notificationsLoading ? (
-                <p className="p-5 text-sm text-slate-500">Loading notifications…</p>
+                <p className="p-5 text-sm text-muted">Loading notificationsâ€¦</p>
               ) : notificationsError ? (
-                <div className="p-5 text-sm text-red-600">{notificationsError}</div>
+                <div className="p-5 text-sm text-error">{notificationsError}</div>
               ) : notifications.length === 0 ? (
-                <div className="p-6 text-center text-sm text-slate-500">No notifications to display.</div>
+                <div className="p-6 text-center text-sm text-muted">No notifications to display.</div>
               ) : (
                 <div className="divide-y divide-slate-100">
                   {notifications.slice(0, 4).map((item) => (
                     <div key={item.id} className="px-5 py-4">
                       <div className="flex items-start justify-between gap-3">
-                        <p className="text-sm font-medium text-slate-800">{item.title || item.message || item.notificationType || "Notification"}</p>
-                        {item.unread && <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-blue-600" />}
+                        <p className="text-sm font-medium text-text">{item.title || item.message || item.notificationType || "Notification"}</p>
+                        {item.unread && <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-accent" />}
                       </div>
-                      {item.description && <p className="mt-1 text-xs leading-5 text-slate-500">{item.description}</p>}
-                      <p className="mt-1 text-xs text-slate-400">{item.time}</p>
+                      {item.description && <p className="mt-1 text-xs leading-5 text-muted">{item.description}</p>}
+                      <p className="mt-1 text-xs text-muted">{item.time}</p>
                     </div>
                   ))}
                 </div>
               )}
-              <button type="button" onClick={() => { setNotificationOpen(true); fetchNotifications(); }} className="flex w-full items-center justify-center gap-1 border-t border-slate-100 px-4 py-3 text-xs font-semibold text-[#1264a3] hover:bg-slate-50">
+              <button type="button" onClick={() => { setNotificationOpen(true); fetchNotifications(); }} className="flex w-full items-center justify-center gap-1 border-t border-border/60 px-4 py-3 text-xs font-semibold text-accent hover:bg-surface">
                 Open notifications <ChevronRight size={14} />
               </button>
             </Card>
@@ -943,29 +943,29 @@ export default function ExaminerDashboard() {
 
               <div className="space-y-4 p-5">
                 {blueprintsLoading ? (
-                  <p className="py-3 text-xs text-slate-500">Loading deadlines...</p>
+                  <p className="py-3 text-xs text-muted">Loading deadlines...</p>
                 ) : pendingDeadlines.length > 0 ? (
                   pendingDeadlines.map((task) => {
                     const badge = getDeadlineBadgeParts(task.deadlineRaw);
                     return (
                       <div key={task.id} className="flex gap-3">
-                        <div className="flex h-11 w-11 shrink-0 flex-col items-center justify-center rounded-lg border border-slate-200 bg-slate-50">
-                          <span className="text-[9px] font-semibold uppercase text-slate-500">{badge.month}</span>
-                          <span className="text-sm font-bold text-slate-800">{badge.day}</span>
+                        <div className="flex h-11 w-11 shrink-0 flex-col items-center justify-center rounded-lg border border-border bg-surface">
+                          <span className="text-[9px] font-semibold uppercase text-muted">{badge.month}</span>
+                          <span className="text-sm font-bold text-text">{badge.day}</span>
                         </div>
 
                         <div className="min-w-0 flex-1">
-                          <p className="truncate text-sm font-semibold text-slate-800">{task.subject}</p>
-                          <p className="mt-1 text-xs text-slate-500">{task.examination} · Due {task.deadline}</p>
-                          <p className="mt-1 text-xs font-medium text-amber-700">
-                            {task.required} questions · {task.totalMarks ?? "—"} marks
+                          <p className="truncate text-sm font-semibold text-text">{task.subject}</p>
+                          <p className="mt-1 text-xs text-muted">{task.examination} Â· Due {task.deadline}</p>
+                          <p className="mt-1 text-xs font-medium text-warning">
+                            {task.required} questions Â· {task.totalMarks ?? "â€”"} marks
                           </p>
                         </div>
                       </div>
                     );
                   })
                 ) : (
-                  <p className="py-3 text-sm text-slate-500">No pending assignment deadlines.</p>
+                  <p className="py-3 text-sm text-muted">No pending assignment deadlines.</p>
                 )}
               </div>
             </Card>
@@ -986,30 +986,30 @@ export default function ExaminerDashboard() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-[#071a3d]">My Assignments</h1>
-          <p className="mt-1 text-sm text-slate-500">Blueprints assigned to your examiner account by the administrator.</p>
+          <h1 className="text-2xl font-semibold tracking-tight text-accent">My Assignments</h1>
+          <p className="mt-1 text-sm text-muted">Blueprints assigned to your examiner account by the administrator.</p>
         </div>
-        <button onClick={fetchAssignedBlueprints} className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">Refresh</button>
+        <button onClick={fetchAssignedBlueprints} className="rounded-lg border border-border bg-surface px-3.5 py-2 text-sm font-medium text-secondary hover:bg-surface">Refresh</button>
       </div>
       <Card className="overflow-hidden">
-        {blueprintsLoading ? <div className="p-10 text-center text-sm text-slate-500">Loading assigned blueprints…</div> :
-          blueprintsError ? <div className="p-6 text-center"><p className="text-sm text-red-600">{blueprintsError}</p><button onClick={fetchAssignedBlueprints} className="mt-3 text-sm font-semibold text-blue-700">Try again</button></div> :
-          filteredBlueprints.length === 0 ? <div className="p-10 text-center"><ClipboardList size={30} className="mx-auto text-slate-300"/><p className="mt-3 text-sm font-medium text-slate-700">{assignedBlueprints.length ? "No matching assignments" : "No assignments yet"}</p><p className="mt-1 text-sm text-slate-500">New blueprints assigned by the administrator will appear here.</p></div> :
+        {blueprintsLoading ? <div className="p-10 text-center text-sm text-muted">Loading assigned blueprintsâ€¦</div> :
+          blueprintsError ? <div className="p-6 text-center"><p className="text-sm text-error">{blueprintsError}</p><button onClick={fetchAssignedBlueprints} className="mt-3 text-sm font-semibold text-accent">Try again</button></div> :
+          filteredBlueprints.length === 0 ? <div className="p-10 text-center"><ClipboardList size={30} className="mx-auto text-secondary"/><p className="mt-3 text-sm font-medium text-secondary">{assignedBlueprints.length ? "No matching assignments" : "No assignments yet"}</p><p className="mt-1 text-sm text-muted">New blueprints assigned by the administrator will appear here.</p></div> :
           <div className="divide-y divide-slate-100">{filteredBlueprints.map((task) => (
             <div key={task.id} className="p-5 sm:p-6">
               <div className="flex flex-wrap items-start justify-between gap-3">
-                <div><p className="text-xs font-semibold text-blue-700">Blueprint #{task.id}</p><h2 className="mt-1.5 text-base font-semibold text-slate-900">{task.examination}</h2><p className="mt-1 text-sm text-slate-500">{task.subject}{task.department ? ` · ${task.department}` : ""}</p></div>
-                <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600">{task.distributionType || "Assigned"}</span>
+                <div><p className="text-xs font-semibold text-accent">Blueprint #{task.id}</p><h2 className="mt-1.5 text-base font-semibold text-text">{task.examination}</h2><p className="mt-1 text-sm text-muted">{task.subject}{task.department ? ` Â· ${task.department}` : ""}</p></div>
+                <span className="rounded-full bg-surface-elevated px-3 py-1 text-xs font-medium text-secondary">{task.distributionType || "Assigned"}</span>
               </div>
               <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-                <div className="rounded-lg border border-slate-200 p-3"><p className="text-xs text-slate-500">Questions</p><p className="mt-1 text-lg font-semibold text-slate-900">{task.required}</p></div>
-                <div className="rounded-lg border border-slate-200 p-3"><p className="text-xs text-slate-500">Total marks</p><p className="mt-1 text-lg font-semibold text-slate-900">{task.totalMarks ?? "—"}</p></div>
-                <div className="rounded-lg border border-slate-200 p-3"><p className="text-xs text-slate-500">Marking</p><p className="mt-1 text-sm font-semibold text-slate-900">{task.marksMode === "UNIFORM" ? `${task.marksPerQuestion} / question` : task.marksMode === "DIFFICULTY_BASED" ? "By difficulty" : "As specified"}</p></div>
-                <div className="rounded-lg border border-slate-200 p-3"><p className="text-xs text-slate-500">Deadline</p><p className="mt-1 text-sm font-semibold text-slate-900">{task.deadline}</p></div>
+                <div className="rounded-lg border border-border p-3"><p className="text-xs text-muted">Questions</p><p className="mt-1 text-lg font-semibold text-text">{task.required}</p></div>
+                <div className="rounded-lg border border-border p-3"><p className="text-xs text-muted">Total marks</p><p className="mt-1 text-lg font-semibold text-text">{task.totalMarks ?? "â€”"}</p></div>
+                <div className="rounded-lg border border-border p-3"><p className="text-xs text-muted">Marking</p><p className="mt-1 text-sm font-semibold text-text">{task.marksMode === "UNIFORM" ? `${task.marksPerQuestion} / question` : task.marksMode === "DIFFICULTY_BASED" ? "By difficulty" : "As specified"}</p></div>
+                <div className="rounded-lg border border-border p-3"><p className="text-xs text-muted">Deadline</p><p className="mt-1 text-sm font-semibold text-text">{task.deadline}</p></div>
               </div>
-              {task.marksMode === "DIFFICULTY_BASED" && <p className="mt-3 text-xs text-slate-600">Easy: {task.easyMarks} mark(s) · Medium: {task.mediumMarks} mark(s) · Hard: {task.hardMarks} mark(s) per question</p>}
-              <div className="mt-4 rounded-lg bg-slate-50 p-3.5"><p className="mb-2 text-xs font-semibold text-slate-600">Required question distribution</p><div className="flex flex-wrap gap-2">{task.sections.map((sec) => <span key={sec.id} className="rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-700">{sec.topicName}: E {sec.easyQuestions} · M {sec.mediumQuestions} · H {sec.hardQuestions}</span>)}</div></div>
-              <div className="mt-4 flex justify-end"><button onClick={() => { setSelectedBlueprint(task); navigate("create-questions"); }} className="inline-flex items-center gap-2 rounded-lg bg-[#176bb0] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#125b95]">Create questions <ChevronRight size={16}/></button></div>
+              {task.marksMode === "DIFFICULTY_BASED" && <p className="mt-3 text-xs text-secondary">Easy: {task.easyMarks} mark(s) Â· Medium: {task.mediumMarks} mark(s) Â· Hard: {task.hardMarks} mark(s) per question</p>}
+              <div className="mt-4 rounded-lg bg-surface p-3.5"><p className="mb-2 text-xs font-semibold text-secondary">Required question distribution</p><div className="flex flex-wrap gap-2">{task.sections.map((sec) => <span key={sec.id} className="rounded-md border border-border bg-surface px-2.5 py-1.5 text-xs text-secondary">{sec.topicName}: E {sec.easyQuestions} Â· M {sec.mediumQuestions} Â· H {sec.hardQuestions}</span>)}</div></div>
+              <div className="mt-4 flex justify-end"><button onClick={() => { setSelectedBlueprint(task); navigate("create-questions"); }} className="inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-text hover:bg-accent">Create questions <ChevronRight size={16}/></button></div>
             </div>))}</div>}
       </Card>
     </div>
@@ -1018,33 +1018,33 @@ export default function ExaminerDashboard() {
   const ActivityLog = () => (
     <div className="space-y-5">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-[#071a3d]">
+        <h1 className="text-2xl font-semibold tracking-tight text-accent">
           Activity Log
         </h1>
 
-        <p className="mt-1 text-sm text-slate-500">
+        <p className="mt-1 text-sm text-muted">
           Read-only record of activity performed on your N.E.T.R.A. account.
         </p>
       </div>
 
       <Card className="overflow-hidden">
-        <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
+        <div className="flex items-center justify-between border-b border-border/60 px-5 py-4">
           <div className="flex items-center gap-2.5">
-            <Activity size={19} className="text-[#1d5b88]" />
-            <h2 className="text-[15px] font-semibold text-slate-900">
+            <Activity size={19} className="text-accent" />
+            <h2 className="text-[15px] font-semibold text-text">
               Account Activity
             </h2>
           </div>
 
-          <span className="rounded-md bg-slate-100 px-2.5 py-1 text-[10px] font-medium text-slate-500">
+          <span className="rounded-md bg-surface-elevated px-2.5 py-1 text-[10px] font-medium text-muted">
             Read only
           </span>
         </div>
 
         <div className="p-10 text-center">
-          <History size={28} className="mx-auto text-slate-300" />
-          <p className="mt-3 text-sm font-medium text-slate-700">Activity history is not connected yet</p>
-          <p className="mt-1 text-xs text-slate-500">This page will show server-recorded examiner actions when an activity-log endpoint is available.</p>
+          <History size={28} className="mx-auto text-secondary" />
+          <p className="mt-3 text-sm font-medium text-secondary">Activity history is not connected yet</p>
+          <p className="mt-1 text-xs text-muted">This page will show server-recorded examiner actions when an activity-log endpoint is available.</p>
         </div>
       </Card>
     </div>
@@ -1081,11 +1081,11 @@ export default function ExaminerDashboard() {
     return (
       <div className="mx-auto max-w-4xl space-y-5">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-[#071a3d]">
+          <h1 className="text-2xl font-semibold tracking-tight text-accent">
             Help & Support
           </h1>
 
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-muted">
             Guidance for using the N.E.T.R.A. Examiner Portal.
           </p>
         </div>
@@ -1096,16 +1096,16 @@ export default function ExaminerDashboard() {
           <div className="divide-y divide-slate-100">
             {faqs.map(([question, answer]) => (
               <details key={question} className="group px-5 py-4">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-medium text-slate-800">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-medium text-text">
                   {question}
 
                   <ChevronDown
                     size={17}
-                    className="shrink-0 text-slate-400 transition group-open:rotate-180"
+                    className="shrink-0 text-muted transition group-open:rotate-180"
                   />
                 </summary>
 
-                <p className="mt-3 max-w-3xl text-sm leading-6 text-slate-500">
+                <p className="mt-3 max-w-3xl text-sm leading-6 text-muted">
                   {answer}
                 </p>
               </details>
@@ -1115,21 +1115,21 @@ export default function ExaminerDashboard() {
 
         <Card>
           <div className="flex gap-4 p-5">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent/10 text-accent">
               <LifeBuoy size={20} />
             </div>
 
             <div>
-              <h2 className="text-sm font-semibold text-slate-900">
+              <h2 className="text-sm font-semibold text-text">
                 Need further assistance?
               </h2>
 
-              <p className="mt-1 text-sm text-slate-500">
+              <p className="mt-1 text-sm text-muted">
                 Contact the authorized N.E.T.R.A. support team for account,
                 examination schedule or submission-related issues.
               </p>
 
-              <button className="mt-4 rounded-md border border-[#bfd2e1] bg-white px-4 py-2 text-xs font-medium text-[#1264a3] hover:bg-[#f5faff]">
+              <button className="mt-4 rounded-md border border-border bg-surface px-4 py-2 text-xs font-medium text-accent hover:bg-accent">
                 Contact Support
               </button>
             </div>
@@ -1142,19 +1142,19 @@ export default function ExaminerDashboard() {
   const LogoutView = () => (
     <div className="grid min-h-[calc(100vh-80px)] place-items-center">
       <Card className="w-full max-w-md p-8 text-center">
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-success/10 text-success">
           <CheckCircle2 size={28} />
         </div>
 
-        <h1 className="mt-4 text-xl font-semibold text-slate-900">
+        <h1 className="mt-4 text-xl font-semibold text-text">
           Session ended securely
         </h1>
 
-        <p className="mt-2 text-sm leading-6 text-slate-500">
+        <p className="mt-2 text-sm leading-6 text-muted">
           You have been signed out of the N.E.T.R.A. Examiner Portal.
         </p>
 
-        <button onClick={() => navigate("dashboard")} className="mt-6 rounded-md bg-[#176bb0] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#125b95]">
+        <button onClick={() => navigate("dashboard")} className="mt-6 rounded-md bg-accent px-5 py-2.5 text-sm font-medium text-text hover:bg-accent">
           Sign In Again
         </button>
       </Card>
@@ -1190,7 +1190,7 @@ export default function ExaminerDashboard() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f4f7fa] text-slate-900">
+    <div className="min-h-screen bg-bg text-text">
       <div className="flex h-screen overflow-hidden">
         {Sidebar()}
 

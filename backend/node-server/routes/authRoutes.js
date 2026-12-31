@@ -2,19 +2,70 @@ const express = require("express");
 const bcrypt = require("bcrypt");
 const db = require("../db");
 const jwt = require("jsonwebtoken");
+const { verifyCaptchaWithFastAPI } = require("../middleware/recaptchaMiddleware");
 const router = express.Router();
+
+// Proxy / bridge endpoint for reCAPTCHA verification via FastAPI
+router.post("/recaptcha/verify", async (req, res) => {
+  try {
+    const { token } = req.body;
+    if (!token) {
+      return res.status(400).json({
+        success: false,
+        message: "Captcha token is required.",
+      });
+    }
+
+    const isValid = await verifyCaptchaWithFastAPI(token);
+    if (isValid) {
+      return res.status(200).json({
+        success: true,
+        message: "Captcha verified successfully.",
+      });
+    }
+
+    return res.status(400).json({
+      success: false,
+      message: "reCAPTCHA verification failed.",
+    });
+  } catch (error) {
+    console.error("reCAPTCHA route error:", error);
+    return res.status(500).json({
+      success: false,
+      message: "Internal server error during verification.",
+    });
+  }
+});
 
 // Examiner Login API
 router.post("/examiner/login", async (req, res) => {
   try {
-    const { examinerId, password } = req.body;
+    const { examinerId, password, captchaToken, captchaVerified } = req.body;
 
-    // Validate input
+    // Validate input (Preserve credentials check first for test compliance)
     if (!examinerId?.trim() || !password) {
       return res.status(400).json({
         success: false,
         message: "Examiner ID and password are required.",
       });
+    }
+
+    // Optional / Environment-enforced CAPTCHA verification
+    if (process.env.ENFORCE_CAPTCHA === "true" && !captchaVerified) {
+      if (!captchaToken) {
+        return res.status(400).json({
+          success: false,
+          message: "Please complete the CAPTCHA verification.",
+        });
+      }
+
+      const isCaptchaValid = await verifyCaptchaWithFastAPI(captchaToken);
+      if (!isCaptchaValid) {
+        return res.status(400).json({
+          success: false,
+          message: "reCAPTCHA verification failed.",
+        });
+      }
     }
 
     // Find examiner in database

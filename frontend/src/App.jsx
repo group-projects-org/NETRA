@@ -5,7 +5,7 @@ import ExaminerDashboard from "./components/examiner/ExaminerDashboard";
 import UploadQuestionPaper from "./components/examiner/UploadQuestionPaper";
 import AdminDashboard from "./components/admin/AdminDashboard";
 import AddExaminer from "./components/admin/AddExaminer";
-import {About, HowItWorks,FeaturesPage,Contact} from "./components/InfoPages";
+import {About, HowItWorks, FeaturesPage,Contact} from "./components/InfoPages";
 
 function App() {
   return (
@@ -19,18 +19,10 @@ function App() {
         <Route path="/features" element={<FeaturesPage />} />
         <Route path="/contact" element={<Contact />} />
 
-        <Route
-          path="/examiner/dashboard"
-          element={<ExaminerDashboard />}
-        />
-        <Route
-          path="/admin/dashboard"
-          element={<AdminDashboard />}
-        />
-        <Route
-          path="/examiner/upload"
-          element={<UploadQuestionPaper />}
-        />
+        <Route path="/examiner/dashboard" element={<ExaminerDashboard />} />
+        <Route path="/examiner/upload" element={<UploadQuestionPaper />} />
+        
+        <Route path="/admin/dashboard" element={<AdminDashboard />} />
         <Route path="/admin/add-examiner" element={<AddExaminer />} />
       </Routes>
     </BrowserRouter>
